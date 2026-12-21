@@ -83,6 +83,15 @@
     <div class="empty">Cargando pronósticos...</div>
   </div>
 
+  <!-- ACCESO A RESULTADOS DE LOTERÍA -->
+  <section style="margin-top:30px;text-align:center;">
+    <button id="toggleResults" class="gold-btn" type="button" aria-expanded="false" aria-controls="resultsContent"
+      style="padding:15px 30px;border:1px solid #ffe6a0;border-radius:10px;background:#d6ad52;color:#111;font-weight:bold;font-size:16px;letter-spacing:1px;cursor:pointer;box-shadow:0 0 14px rgba(214,173,82,.35);">
+      🎯 RESULTADOS
+    </button>
+  </section>
+
+  <div id="resultsContent" hidden>
   <!-- ÚLTIMOS RESULTADOS DE LOTERÍA -->
   <section class="section-head" style="margin-top:30px;">
     <div>
@@ -127,6 +136,8 @@
     </div>
     <span class="vip-mark">🎯</span>
   </section>
+
+  </div>
 
   <!-- ZONA VIP -->
   <section class="vip-banner">
@@ -320,6 +331,17 @@
         .catch(error => console.error("Error PWA:", error));
     });
   }
+
+  // MOSTRAR / OCULTAR RESULTADOS DE LOTERÍA
+  const botonResultados = document.getElementById("toggleResults");
+  const contenidoResultados = document.getElementById("resultsContent");
+
+  botonResultados.addEventListener("click", () => {
+    const mostrar = contenidoResultados.hidden;
+    contenidoResultados.hidden = !mostrar;
+    botonResultados.setAttribute("aria-expanded", String(mostrar));
+    botonResultados.textContent = mostrar ? "✖ OCULTAR RESULTADOS" : "🎯 RESULTADOS";
+  });
 
   // COPIAR NÚMERO ZELLE
   const botonZelle = document.getElementById("copyZelle");
