@@ -496,3 +496,44 @@ footer{
 .visit-dot{width:8px;height:8px;border-radius:50%;background:#36d879;box-shadow:0 0 10px #36d879;animation:visitPulse 1.5s infinite}
 @keyframes visitPulse{50%{opacity:.35;transform:scale(.8)}}
 @media(prefers-reduced-motion:reduce){.visit-dot{animation:none}}
+
+
+/* BOTÓN DE CONTACTO WHATSAPP ANIMADO */
+.whatsapp-contact-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:15px 24px;
+  margin-top:12px;
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:10px;
+  background:linear-gradient(135deg,#20c963,#087f3d);
+  color:#fff;
+  font-weight:900;
+  letter-spacing:.4px;
+  text-decoration:none;
+  box-shadow:0 5px 18px rgba(37,211,102,.25);
+  animation:whatsappFloat 2.8s ease-in-out infinite;
+  transition:transform .25s ease,box-shadow .25s ease,filter .25s ease;
+}
+.whatsapp-contact-icon{
+  width:25px;
+  height:25px;
+  flex:0 0 25px;
+}
+.whatsapp-contact-btn:hover,
+.whatsapp-contact-btn:focus-visible{
+  transform:translateY(-5px) scale(1.04);
+  filter:brightness(1.14);
+  box-shadow:0 0 12px #25d366,0 0 28px rgba(37,211,102,.85),0 0 48px rgba(37,211,102,.4);
+  outline:none;
+}
+@keyframes whatsappFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-4px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .whatsapp-contact-btn{animation:none}
+  .whatsapp-contact-btn:hover,.whatsapp-contact-btn:focus-visible{transform:none}
+}
