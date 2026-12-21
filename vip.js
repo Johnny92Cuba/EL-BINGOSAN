@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
   const $ = id => document.getElementById(id);
 
@@ -34,14 +33,21 @@ document.addEventListener("DOMContentLoaded", () => {
   function mostrarPronosticos(items) {
     $("vipFeed").innerHTML = items.length
       ? items.map(x => `
-        <article class="forecast vip-card">
-          <span class="tag">${esc(x.estado)}</span>
-          <span class="tag">✦ VIP</span>
-          <h3>${esc(x.categoria)} · ${esc(x.fecha)}</h3>
-          <div class="numbers">${esc(x.numeros)}</div>
+        <article class="vip-forecast-card">
+          <div class="vip-forecast-top">
+            <span class="vip-state-tag">${esc(x.estado)}</span>
+            <span class="vip-exclusive-tag">✦ CONTENIDO VIP</span>
+          </div>
+          <div class="vip-forecast-heading">
+            <span class="vip-card-kicker">PRONÓSTICO EXCLUSIVO</span>
+            <h3>${esc(x.categoria)}</h3>
+            <span class="vip-forecast-date">${esc(x.fecha)}</span>
+          </div>
+          <div class="vip-number-display">${esc(x.numeros)}</div>
+          <div class="vip-card-footer"><span>EL BINGOSAN</span><span>JOHNNY92</span></div>
         </article>
       `).join("")
-      : '<div class="empty">Todavía no hay pronósticos VIP publicados.</div>';
+      : '<div class="empty vip-empty">Todavía no hay pronósticos VIP publicados.</div>';
   }
 
   async function cargarZonaVIP() {
