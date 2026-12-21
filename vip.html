@@ -1,26 +1,27 @@
-
 <!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050505">
   <title>Acceso VIP | EL BINGOSAN</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
+<body class="vip-page">
 <header class="top">
   <a class="brand" href="/">🔥 EL BINGOSAN <span>JOHNNY92</span></a>
   <a class="admin-link" href="/">Volver al inicio</a>
 </header>
 
-<main class="admin-main">
-  <section class="admin-title">
+<main class="admin-main vip-main">
+  <section class="admin-title vip-page-heading">
     <span class="eyebrow">✦ MEMBRESÍA EXCLUSIVA ✦</span>
     <h1>EL BINGOSAN <em>VIP</em></h1>
     <p>Pronósticos exclusivos para miembros.</p>
+    <div class="vip-heading-line"></div>
   </section>
 
-  <section id="loginBox" class="panel login-panel">
+  <section id="loginBox" class="panel login-panel vip-login-panel">
     <h2>👑 Acceso de miembros</h2>
     <form id="loginForm">
       <label>Usuario
@@ -36,7 +37,7 @@
   </section>
 
   <section id="vipArea" hidden>
-    <div class="panel">
+    <div class="panel vip-member-panel">
       <div class="admin-actions">
         <div>
           <span class="eyebrow">BIENVENIDO A LA ZONA EXCLUSIVA</span>
@@ -44,17 +45,20 @@
         </div>
         <button id="logout" class="outline-btn">Salir</button>
       </div>
-      <p>Usuario: <strong id="memberUsername"></strong></p>
-      <p>Tu membresía vence: <strong id="memberExpiry"></strong></p>
+      <div class="vip-member-details">
+        <p>Usuario: <strong id="memberUsername"></strong></p>
+        <p>Tu membresía vence: <strong id="memberExpiry"></strong></p>
+      </div>
     </div>
 
-    <section class="section-head">
+    <section class="section-head vip-section-heading">
       <div>
-        <span class="eyebrow">CONTENIDO EXCLUSIVO</span>
+        <span class="eyebrow">✦ CONTENIDO EXCLUSIVO ✦</span>
         <h2>Pronósticos VIP</h2>
       </div>
+      <span class="vip-section-mark">◆ JOHNNY92 ◆</span>
     </section>
-    <div id="vipFeed" class="feed"></div>
+    <div id="vipFeed" class="feed vip-feed"></div>
   </section>
 </main>
 
