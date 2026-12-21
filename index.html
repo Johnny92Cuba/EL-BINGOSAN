@@ -101,6 +101,48 @@
     <span class="vip-mark">💬</span>
   </section>
 
+  <!-- DONACIONES POR ZELLE -->
+  <section class="vip-banner" style="margin-top:20px;">
+    <div>
+      <span class="eyebrow">💛 GRACIAS POR TU APOYO</span>
+      <h2>APOYA A EL BINGOSAN</h2>
+
+      <p>
+        Si disfrutas de nuestros pronósticos y quieres ayudar
+        a que este proyecto siga creciendo, puedes colaborar
+        voluntariamente mediante Zelle.
+      </p>
+
+      <div style="margin-top:18px;padding:16px;background:#090909;border:1px solid #80652f;border-radius:10px;">
+        <p style="margin:0 0 8px;color:#d6ad52;font-weight:bold;">
+          DONACIONES POR ZELLE
+        </p>
+
+        <p style="font-size:22px;font-weight:bold;color:#fff;margin:8px 0;">
+          +1 786 448 8328
+        </p>
+
+        <button
+          id="copyZelle"
+          type="button"
+          style="padding:13px 20px;border:0;border-radius:8px;background:#d6ad52;color:#111;font-weight:bold;cursor:pointer;">
+          📋 COPIAR NÚMERO ZELLE
+        </button>
+
+        <p id="zelleMessage" style="font-size:13px;color:#d6ad52;margin:12px 0 0;">
+          Copia el número y úsalo en tu aplicación bancaria con Zelle.
+        </p>
+      </div>
+
+      <p style="font-size:13px;margin-top:14px;">
+        Toda colaboración es voluntaria. ¡Muchas gracias por apoyar
+        a JOHNNY92 y EL BINGOSAN!
+      </p>
+    </div>
+
+    <span class="vip-mark">💛</span>
+  </section>
+
   <!-- INSTALAR APLICACIÓN -->
   <section class="vip-banner" style="margin-top:20px;">
     <div>
@@ -169,6 +211,19 @@
         .catch(error => console.error("Error PWA:", error));
     });
   }
+
+  // COPIAR NÚMERO ZELLE
+  const botonZelle = document.getElementById("copyZelle");
+  const mensajeZelle = document.getElementById("zelleMessage");
+
+  botonZelle.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("+17864488328");
+      mensajeZelle.textContent = "¡Número Zelle copiado! Gracias por apoyar EL BINGOSAN.";
+    } catch (error) {
+      mensajeZelle.textContent = "No se pudo copiar automáticamente. Copia el número: +1 786 448 8328";
+    }
+  });
 
   // BOTÓN DE INSTALACIÓN ANDROID / CHROME
   let instalacionPendiente = null;
