@@ -1,25 +1,138 @@
+
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Administración | JOHNNY92</title><link rel="stylesheet" href="styles.css"></head>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Administración | EL BINGOSAN</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
 <body>
-<header class="top"><a class="brand" href="/">🔥 EL BINGOSAN <span>JOHNNY92</span></a><a class="admin-link" href="/">Ver página pública</a></header>
+
+<header class="top">
+  <a class="brand" href="/">🔥 EL BINGOSAN <span>JOHNNY92</span></a>
+  <a class="admin-link" href="/">Ver página pública</a>
+</header>
+
 <main class="admin-main">
-  <section class="admin-title"><span class="eyebrow">PANEL PRIVADO</span><h1>ADMINISTRAR <em>PRONÓSTICOS</em></h1><p>Publica y administra Florida, Georgia y New York.</p></section>
-  <section id="loginBox" class="panel login-panel"><h2>Acceso de administrador</h2><form id="loginForm"><label>Contraseña de administrador<input id="password" type="password" autocomplete="current-password" required></label><button class="gold-btn">Entrar</button><p id="loginError" class="error"></p></form></section>
+
+  <section class="admin-title">
+    <span class="eyebrow">PANEL PRIVADO</span>
+    <h1>ADMINISTRAR <em>EL BINGOSAN</em></h1>
+    <p>Pronósticos y miembros VIP.</p>
+  </section>
+
+  <section id="loginBox" class="panel login-panel">
+    <h2>Acceso de administrador</h2>
+    <form id="loginForm">
+      <label>Contraseña de administrador
+        <input id="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button class="gold-btn">Entrar</button>
+      <p id="loginError" class="error"></p>
+    </form>
+  </section>
+
   <section id="adminApp" hidden>
-    <div class="admin-actions"><h2>Tus pronósticos</h2><button id="logout" class="outline-btn">Cerrar sesión</button></div>
-    <form id="forecastForm" class="panel">
-      <h3 id="formTitle">Publicar pronóstico</h3><input type="hidden" id="forecastId">
-      <div class="form-grid">
-        <label>Estado<select id="estado" required><option>Florida</option><option>Georgia</option><option>New York</option></select></label>
-        <label>Fecha<input id="fecha" type="date" required></label>
-        <label>Categoría<select id="categoria" required><option>Números</option><option>Decena</option><option>Terminal</option><option>Centena</option><option>Parle</option><option>Tripleta</option><option>Quincenal</option></select></label>
-        <label>Visibilidad<select id="tipo"><option value="publico">Público</option><option value="vip">VIP</option></select></label>
+
+    <div class="admin-actions">
+      <h2>Panel de administración</h2>
+      <button id="logout" class="outline-btn">Cerrar sesión</button>
+    </div>
+
+    <section class="panel">
+      <h2>👑 GESTIÓN DE MIEMBROS VIP</h2>
+      <p class="muted">Cada cuenta nueva tendrá una membresía de 30 días.</p>
+
+      <form id="memberForm">
+        <div class="form-grid">
+          <label>Nombre del cliente
+            <input id="memberName" required maxlength="80">
+          </label>
+          <label>Nombre de usuario
+            <input id="memberUser" required minlength="3" maxlength="30" pattern="[a-zA-Z0-9._-]+">
+          </label>
+          <label>Contraseña inicial
+            <input id="memberPassword" type="password" required minlength="8" autocomplete="new-password">
+          </label>
+        </div>
+        <button class="gold-btn" type="submit">CREAR MIEMBRO VIP · 30 DÍAS</button>
+        <p id="memberMessage" class="muted"></p>
+      </form>
+    </section>
+
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">CONTROL DE MEMBRESÍAS</span>
+        <h2>Clientes VIP</h2>
       </div>
-      <label>Números / contenido<textarea id="numeros" rows="4" placeholder="Ejemplo: 12 - 45 - 67" required></textarea></label>
-      <div class="form-buttons"><button class="gold-btn" id="saveBtn">Publicar pronóstico</button><button type="button" id="cancelEdit" class="outline-btn" hidden>Cancelar edición</button></div>
+      <button id="refreshMembers" class="outline-btn">Actualizar</button>
+    </div>
+
+    <div id="membersFeed" class="feed">
+      <div class="empty">Cargando miembros...</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="admin-actions">
+      <h2>Pronósticos</h2>
+    </div>
+
+    <form id="forecastForm" class="panel">
+      <h3 id="formTitle">Publicar pronóstico</h3>
+      <input type="hidden" id="forecastId">
+
+      <div class="form-grid">
+        <label>Estado
+          <select id="estado" required>
+            <option>Florida</option>
+            <option>Georgia</option>
+            <option>New York</option>
+          </select>
+        </label>
+
+        <label>Fecha
+          <input id="fecha" type="date" required>
+        </label>
+
+        <label>Categoría
+          <select id="categoria" required>
+            <option>Números</option>
+            <option>Decena</option>
+            <option>Terminal</option>
+            <option>Centena</option>
+            <option>Parle</option>
+            <option>Tripleta</option>
+            <option>Quincenal</option>
+          </select>
+        </label>
+
+        <label>Visibilidad
+          <select id="tipo">
+            <option value="publico">Público</option>
+            <option value="vip">VIP</option>
+          </select>
+        </label>
+      </div>
+
+      <label>Números / contenido
+        <textarea id="numeros" rows="4" required placeholder="Ejemplo: 12 - 45 - 67"></textarea>
+      </label>
+
+      <div class="form-buttons">
+        <button class="gold-btn" id="saveBtn">Publicar pronóstico</button>
+        <button type="button" id="cancelEdit" class="outline-btn" hidden>Cancelar edición</button>
+      </div>
       <p id="formMessage" class="muted"></p>
     </form>
+
     <div id="adminFeed" class="feed"></div>
+
   </section>
 </main>
-<footer>EL BINGOSAN JOHNNY92 · PANEL DE ADMINISTRACIÓN</footer><script src="admin.js"></script></body></html>
+
+<footer>EL BINGOSAN JOHNNY92 · ADMINISTRACIÓN</footer>
+<script src="/admin.js"></script>
+</body>
+</html>
