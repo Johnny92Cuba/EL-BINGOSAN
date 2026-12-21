@@ -1,15 +1,22 @@
+
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>EL BINGOSAN | JOHNNY92</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
 <header class="top">
   <a class="brand" href="/">🔥 EL BINGOSAN <span>JOHNNY92</span></a>
-  <a class="admin-link" href="/admin.html">Acceso administrador</a>
+  <div>
+    <a class="admin-link" href="/admin.html">Administrador</a>
+    <a class="admin-link" href="/vip.html">👑 ACCESO VIP</a>
+  </div>
 </header>
+
 <main>
   <section class="hero">
     <div class="eyebrow">SUERTE Y BENDICIONES</div>
@@ -18,17 +25,49 @@
     <div class="hero-line"></div>
     <small>La visión y la suposición de Johnny92</small>
   </section>
+
   <nav class="tabs" aria-label="Estados">
     <button class="tab active" data-state="todos">Todos</button>
     <button class="tab" data-state="Florida">Florida</button>
     <button class="tab" data-state="Georgia">Georgia</button>
     <button class="tab" data-state="New York">New York</button>
   </nav>
-  <section class="section-head"><div><span class="eyebrow">ACTUALIZADOS POR JOHNNY92</span><h2>Pronósticos públicos</h2></div><span id="updated" class="muted"></span></section>
-  <div id="feed" class="feed"><div class="empty">Cargando pronósticos...</div></div>
-  <section class="vip-banner"><div><span class="eyebrow">CONTENIDO EXCLUSIVO</span><h2>GRUPO VIP</h2><p>Los pronósticos VIP se comparten exclusivamente con los miembros.</p></div><span class="vip-mark">✦ VIP ✦</span></section>
-  <p class="disclaimer">Los pronósticos son orientativos y no garantizan premios. Juega responsablemente.</p>
+
+  <section class="section-head">
+    <div>
+      <span class="eyebrow">ACTUALIZADOS POR JOHNNY92</span>
+      <h2>Pronósticos públicos</h2>
+    </div>
+    <span id="updated" class="muted"></span>
+  </section>
+
+  <div id="feed" class="feed">
+    <div class="empty">Cargando pronósticos...</div>
+  </div>
+
+  <section class="vip-banner">
+    <div>
+      <span class="eyebrow">👑 CONTENIDO EXCLUSIVO</span>
+      <h2>GRUPO VIP</h2>
+      <p>Accede a los pronósticos exclusivos de EL BINGOSAN.</p>
+      <a href="/vip.html" class="gold-btn"
+         style="display:inline-block;padding:14px 24px;margin-top:12px;text-decoration:none;border-radius:8px;background:#d6ad52;color:#111;font-weight:bold;">
+         👑 ENTRAR A MI ZONA VIP
+      </a>
+    </div>
+    <span class="vip-mark">✦ VIP ✦</span>
+  </section>
+
+  <p class="disclaimer">
+    Los pronósticos son orientativos y no garantizan premios.
+    Juega responsablemente.
+  </p>
 </main>
-<footer>© <span id="year"></span> EL BINGOSAN JOHNNY92 · SUERTE Y BENDICIONES</footer>
+
+<footer>
+  © <span id="year"></span> EL BINGOSAN JOHNNY92 · SUERTE Y BENDICIONES
+</footer>
+
 <script src="app.js"></script>
-</body></html>
+</body>
+</html>
