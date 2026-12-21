@@ -4,13 +4,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+
   <title>EL BINGOSAN | JOHNNY92</title>
-  <link rel="stylesheet" href="styles.css">
+
+  <meta name="description" content="Pronósticos de lotería Florida, Georgia y New York. EL BINGOSAN JOHNNY92.">
+
+  <meta name="theme-color" content="#090909">
+
+  <link rel="stylesheet" href="/styles.css">
+
+  <!-- CONFIGURACIÓN DE LA APLICACIÓN -->
+  <link rel="manifest" href="/manifest.webmanifest">
+
+  <!-- COMPATIBILIDAD IPHONE -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="BINGOSAN">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="icon" type="image/png" href="/icon-192.png">
 </head>
+
 <body>
 
 <header class="top">
   <a class="brand" href="/">🔥 EL BINGOSAN <span>JOHNNY92</span></a>
+
   <div>
     <a class="admin-link" href="/admin.html">Administrador</a>
     <a class="admin-link" href="/vip.html">👑 ACCESO VIP</a>
@@ -18,6 +37,7 @@
 </header>
 
 <main>
+
   <section class="hero">
     <div class="eyebrow">SUERTE Y BENDICIONES</div>
     <h1>PRONÓSTICOS <em>DE LOTERÍA</em></h1>
@@ -50,24 +70,91 @@
       <span class="eyebrow">👑 CONTENIDO EXCLUSIVO</span>
       <h2>GRUPO VIP</h2>
       <p>Accede a los pronósticos exclusivos de EL BINGOSAN.</p>
+
       <a href="/vip.html" class="gold-btn"
          style="display:inline-block;padding:14px 24px;margin-top:12px;text-decoration:none;border-radius:8px;background:#d6ad52;color:#111;font-weight:bold;">
-         👑 ENTRAR A MI ZONA VIP
+        👑 ENTRAR A MI ZONA VIP
       </a>
     </div>
+
     <span class="vip-mark">✦ VIP ✦</span>
+  </section>
+
+  <!-- INSTALAR APLICACIÓN -->
+  <section class="vip-banner" style="margin-top:20px;">
+    <div>
+      <span class="eyebrow">📲 APLICACIÓN OFICIAL</span>
+      <h2>EL BINGOSAN EN TU TELÉFONO</h2>
+      <p>Instala nuestra aplicación y accede fácilmente a tus pronósticos.</p>
+
+      <button id="installApp" class="gold-btn"
+        style="display:none;padding:14px 24px;margin-top:12px;border:0;border-radius:8px;background:#d6ad52;color:#111;font-weight:bold;cursor:pointer;">
+        📲 DESCARGAR APLICACIÓN
+      </button>
+
+      <p id="installMessage" style="font-size:13px;margin-top:12px;">
+        En iPhone: abre Compartir en Safari y selecciona «Añadir a pantalla de inicio».
+      </p>
+    </div>
+    <span class="vip-mark">📱</span>
   </section>
 
   <p class="disclaimer">
     Los pronósticos son orientativos y no garantizan premios.
     Juega responsablemente.
   </p>
+
 </main>
 
 <footer>
   © <span id="year"></span> EL BINGOSAN JOHNNY92 · SUERTE Y BENDICIONES
 </footer>
 
-<script src="app.js"></script>
+<script src="/app.js"></script>
+
+<script>
+  // REGISTRO DEL SERVICE WORKER
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js")
+        .then(() => console.log("BINGOSAN PWA activada"))
+        .catch(error => console.error("Error PWA:", error));
+    });
+  }
+
+  // BOTÓN DE INSTALACIÓN ANDROID / CHROME
+  let instalacionPendiente = null;
+
+  const botonInstalar = document.getElementById("installApp");
+  const mensajeInstalar = document.getElementById("installMessage");
+
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    instalacionPendiente = event;
+    botonInstalar.style.display = "inline-block";
+    mensajeInstalar.textContent = "Instala EL BINGOSAN directamente en tu teléfono.";
+  });
+
+  botonInstalar.addEventListener("click", async () => {
+    if (!instalacionPendiente) return;
+
+    instalacionPendiente.prompt();
+
+    const resultado = await instalacionPendiente.userChoice;
+
+    if (resultado.outcome === "accepted") {
+      mensajeInstalar.textContent = "¡Gracias por instalar EL BINGOSAN!";
+    }
+
+    instalacionPendiente = null;
+    botonInstalar.style.display = "none";
+  });
+
+  window.addEventListener("appinstalled", () => {
+    botonInstalar.style.display = "none";
+    mensajeInstalar.textContent = "¡EL BINGOSAN ya está instalado!";
+  });
+</script>
+
 </body>
 </html>
