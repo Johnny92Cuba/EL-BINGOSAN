@@ -1,0 +1,108 @@
+
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = id => document.getElementById(id);
+
+  function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[c]);
+  }
+
+  async function api(url = "/api/vip", options = {}) {
+    const response = await fetch(url, {
+      cache: "no-store",
+      credentials: "same-origin",
+      ...options,
+      headers: {
+        ...(options.headers || {})
+      }
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Error de conexión.");
+    }
+
+    return data;
+  }
+
+  function mostrarPronosticos(items) {
+    $("vipFeed").innerHTML = items.length
+      ? items.map(x => `
+        <article class="forecast vip-card">
+          <span class="tag">${esc(x.estado)}</span>
+          <span class="tag">✦ VIP</span>
+          <h3>${esc(x.categoria)} · ${esc(x.fecha)}</h3>
+          <div class="numbers">${esc(x.numeros)}</div>
+        </article>
+      `).join("")
+      : '<div class="empty">Todavía no hay pronósticos VIP publicados.</div>';
+  }
+
+  async function cargarZonaVIP() {
+    const data = await api();
+
+    $("memberName").textContent = data.nombre;
+    $("memberUsername").textContent = data.usuario;
+
+    $("memberExpiry").textContent = new Date(
+      data.vence
+    ).toLocaleDateString("es-ES");
+
+    mostrarPronosticos(data.pronosticos || []);
+
+    $("loginBox").hidden = true;
+    $("vipArea").hidden = false;
+  }
+
+  $("loginForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    $("loginMessage").textContent = "Verificando acceso...";
+
+    try {
+      await api("/api/vip", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "login",
+          username: $("username").value,
+          password: $("password").value
+        })
+      });
+
+      $("loginMessage").textContent = "";
+      await cargarZonaVIP();
+
+    } catch (error) {
+      $("loginMessage").textContent = error.message;
+    }
+  });
+
+  $("logout").addEventListener("click", async () => {
+    try {
+      await api("/api/vip", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "logout" })
+      });
+    } catch (error) {
+      console.error(error);
+    }
+
+    $("vipArea").hidden = true;
+    $("loginBox").hidden = false;
+    $("password").value = "";
+    $("loginMessage").textContent = "Sesión cerrada.";
+  });
+
+  cargarZonaVIP().catch(() => {
+    $("loginBox").hidden = false;
+    $("vipArea").hidden = true;
+  });
+});
