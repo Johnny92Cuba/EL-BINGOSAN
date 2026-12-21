@@ -1,0 +1,64 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Acceso VIP | EL BINGOSAN</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">🔥 EL BINGOSAN <span>JOHNNY92</span></a>
+  <a class="admin-link" href="/">Volver al inicio</a>
+</header>
+
+<main class="admin-main">
+  <section class="admin-title">
+    <span class="eyebrow">✦ MEMBRESÍA EXCLUSIVA ✦</span>
+    <h1>EL BINGOSAN <em>VIP</em></h1>
+    <p>Pronósticos exclusivos para miembros.</p>
+  </section>
+
+  <section id="loginBox" class="panel login-panel">
+    <h2>👑 Acceso de miembros</h2>
+    <form id="loginForm">
+      <label>Usuario
+        <input id="username" autocomplete="username" required>
+      </label>
+      <label>Contraseña
+        <input id="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button class="gold-btn" type="submit">ENTRAR A MI ZONA VIP</button>
+      <p id="loginMessage" class="error"></p>
+    </form>
+    <p class="muted">¿No tienes membresía? Contacta con Johnny92 para solicitar tu acceso.</p>
+  </section>
+
+  <section id="vipArea" hidden>
+    <div class="panel">
+      <div class="admin-actions">
+        <div>
+          <span class="eyebrow">BIENVENIDO A LA ZONA EXCLUSIVA</span>
+          <h2 id="memberName">Miembro VIP</h2>
+        </div>
+        <button id="logout" class="outline-btn">Salir</button>
+      </div>
+      <p>Usuario: <strong id="memberUsername"></strong></p>
+      <p>Tu membresía vence: <strong id="memberExpiry"></strong></p>
+    </div>
+
+    <section class="section-head">
+      <div>
+        <span class="eyebrow">CONTENIDO EXCLUSIVO</span>
+        <h2>Pronósticos VIP</h2>
+      </div>
+    </section>
+    <div id="vipFeed" class="feed"></div>
+  </section>
+</main>
+
+<footer>EL BINGOSAN JOHNNY92 · ZONA VIP</footer>
+<script src="/vip.js"></script>
+</body>
+</html>
