@@ -473,3 +473,26 @@ footer{
     animation:none!important;
   }
 }
+
+
+/* CONTADOR DE VISITAS EN VIVO */
+.visit-counter{
+  max-width:520px;
+  margin:34px auto 22px;
+  padding:22px 18px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:9px;
+  text-align:center;
+  border:1px solid rgba(214,173,82,.55);
+  border-radius:16px;
+  background:radial-gradient(circle at 50% 0,rgba(214,173,82,.16),transparent 65%),linear-gradient(145deg,#171a20,#090b0e);
+  box-shadow:0 0 24px rgba(214,173,82,.10),inset 0 0 18px rgba(214,173,82,.04);
+}
+.visit-counter-label{color:var(--gold2);font-size:12px;font-weight:900;letter-spacing:2px}
+.visit-counter strong{color:#ffe6a0;font-size:clamp(36px,8vw,54px);line-height:1.1;letter-spacing:3px;text-shadow:0 0 18px rgba(214,173,82,.45);font-variant-numeric:tabular-nums}
+.visit-counter-status{display:flex;align-items:center;gap:7px;color:#b8b5ad;font-size:10px;letter-spacing:1.5px}
+.visit-dot{width:8px;height:8px;border-radius:50%;background:#36d879;box-shadow:0 0 10px #36d879;animation:visitPulse 1.5s infinite}
+@keyframes visitPulse{50%{opacity:.35;transform:scale(.8)}}
+@media(prefers-reduced-motion:reduce){.visit-dot{animation:none}}
