@@ -84,8 +84,16 @@
   </div>
 
 
+  <!-- BOTÓN PARA ABRIR LAS ESTADÍSTICAS -->
+  <section style="margin:28px 0 12px;text-align:center;">
+    <button id="toggleStats" type="button" aria-expanded="false" aria-controls="estadisticas"
+      style="width:100%;max-width:560px;padding:17px 20px;border:1px solid #d6ad52;border-radius:12px;background:linear-gradient(135deg,#211a0d,#090909);color:#e6c36a;font-size:17px;font-weight:900;letter-spacing:1px;cursor:pointer;box-shadow:0 0 18px rgba(214,173,82,.18);">
+      📊 VER ESTADÍSTICAS DE NÚMEROS <span aria-hidden="true">▼</span>
+    </button>
+  </section>
+
   <!-- ESTADISTICAS AUTOMATICAS -->
-  <section class="stats-section" id="estadisticas">
+  <section class="stats-section" id="estadisticas" hidden style="display:none;">
     <div class="section-head">
       <div><span class="eyebrow">DATOS HISTÓRICOS · ACTUALIZACIÓN AUTOMÁTICA</span><h2>ESTADÍSTICAS DE NÚMEROS</h2></div>
       <span class="muted" id="statsUpdated">Consultando fuente...</span>
@@ -340,6 +348,20 @@
 <script src="/app.js"></script>
 
 <script>
+  // MOSTRAR U OCULTAR LAS ESTADÍSTICAS DE NÚMEROS
+  const toggleStats = document.getElementById("toggleStats");
+  const statsSection = document.getElementById("estadisticas");
+  toggleStats.addEventListener("click", () => {
+    const opening = statsSection.hidden;
+    statsSection.hidden = !opening;
+    statsSection.style.display = opening ? "block" : "none";
+    toggleStats.setAttribute("aria-expanded", String(opening));
+    toggleStats.innerHTML = opening
+      ? '📊 OCULTAR ESTADÍSTICAS DE NÚMEROS <span aria-hidden="true">▲</span>'
+      : '📊 VER ESTADÍSTICAS DE NÚMEROS <span aria-hidden="true">▼</span>';
+    if (opening) statsSection.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+
   // MOSTRAR U OCULTAR LA CHARADA CUBANA AL TOCAR EL BOTÓN
   const toggleCharada = document.getElementById("toggleCharada");
   const charadaSection = document.getElementById("charadaSection");
