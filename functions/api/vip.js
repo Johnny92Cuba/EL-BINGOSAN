@@ -60,7 +60,7 @@ async function hashToken(token) {
 }
 
 // CONTRASEÑAS VIP: PBKDF2 CON 100000 ITERACIONES
-async function passwordHash(password, salt) {
+async function passwordHash(password, salt, iterations = 210000) {
   const key = await crypto.subtle.importKey(
     "raw",
     new TextEncoder().encode(password),
@@ -72,7 +72,7 @@ async function passwordHash(password, salt) {
   const bits = await crypto.subtle.deriveBits({
     name: "PBKDF2",
     salt: new TextEncoder().encode(salt),
-    iterations: 100000,
+    iterations,
     hash: "SHA-256"
   }, key, 256);
 
@@ -197,9 +197,15 @@ export async function onRequestPost({ request, env }) {
         }, 401);
       }
 
-      const check = await passwordHash(password, user.salt);
+      // Compatibilidad con claves creadas antes y durante el cambio
+      // temporal de PBKDF2: primero el formato actual de 210000 iteraciones
+      // y después el formato de 100000. Las nuevas claves usan 210000.
+      const check = await passwordHash(password, user.salt, 210000);
+      const legacyCheck = check === user.password_hash
+        ? check
+        : await passwordHash(password, user.salt, 100000);
 
-      if (check !== user.password_hash) {
+      if (legacyCheck !== user.password_hash) {
         return json({
           error: "Usuario o contraseña incorrectos."
         }, 401);
