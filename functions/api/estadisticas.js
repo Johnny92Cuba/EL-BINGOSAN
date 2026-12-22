@@ -23,12 +23,12 @@ async function getNewYork(cutoff){
   if(!response.ok)throw new Error("La fuente de New York respondió "+response.status);
   const rows=await response.json(),draws=[];
   for(const row of rows)for(const session of ["midday_daily","evening_daily"]){
-    const number=String(row[session]??"").replace(/\\D/g,"");
+    const number=String(row[session]??"").replace(/\D/g,"");
     if(number.length===3)draws.push({date:row.draw_date,session,number});
   }
   return draws;
 }
-function cellText(html){return html.replace(/<[^>]*>/g," ").replace(/&nbsp;|&#160;/gi," ").replace(/&amp;/gi,"&").replace(/\\s+/g," ").trim();}
+function cellText(html){return html.replace(/<[^>]*>/g," ").replace(/&nbsp;|&#160;/gi," ").replace(/&amp;/gi,"&").replace(/\s+/g," ").trim();}
 async function getFlorida(cutoff,days){
   const now=new Date(),years=[now.getUTCFullYear()];
   if(new Date(cutoff+"T00:00:00Z").getUTCFullYear()!==years[0])years.push(years[0]-1);
@@ -39,18 +39,18 @@ async function getFlorida(cutoff,days){
   }));
   const draws=[];
   for(const {year,html} of pages){
-    const rows=html.match(/<tr\\b[^>]*>[\\s\\S]*?<\\/tr>/gi)||[];
+    const rows=html.match(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi)||[];
     for(const row of rows){
-      const cells=[...row.matchAll(/<td\\b[^>]*>([\\s\\S]*?)<\\/td>/gi)].map(m=>cellText(m[1]));
+      const cells=[...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(m=>cellText(m[1]));
       if(cells.length<3)continue;
-      const dateMatch=cells[0].match(/^([A-Za-z]{3})\\s+(\\d{1,2})/);
+      const dateMatch=cells[0].match(/^([A-Za-z]{3})\s+(\d{1,2})/);
       if(!dateMatch)continue;
       const month=MONTHS[dateMatch[1].toLowerCase()],day=Number(dateMatch[2]);
       if(month===undefined)continue;
       const date=new Date(Date.UTC(year,month,day)).toISOString().slice(0,10);
       if(date<cutoff||date>now.toISOString().slice(0,10))continue;
       for(const [session,index] of [["midday",1],["evening",2]]){
-        const numberMatch=cells[index].match(/\\b\\d{3}\\b/);
+        const numberMatch=cells[index].match(/\b\d{3}\b/);
         if(numberMatch)draws.push({date,session,number:numberMatch[0]});
       }
     }
