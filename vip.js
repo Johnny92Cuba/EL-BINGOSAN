@@ -49,7 +49,11 @@ document.addEventListener("DOMContentLoaded", () => {
             <h3>${/quincenal/i.test(String(x.categoria||""))?"NÚMEROS A JUGAR DEL 16 AL 31 DE DICIEMBRE":esc(x.categoria)}</h3>
             <span class="vip-forecast-date">${esc(x.fecha)}</span>
           </div>
-          <div class="vip-number-display">${/decena|terminal/i.test(String(x.categoria||"")+" "+String(x.numeros||"")) ? esc(x.numeros) : renderLotteryBalls(x.numeros)}</div>
+          <div class="vip-number-stage">
+            <img class="vip-trophy-flamingo" src="/flamenco-trofeo.gif" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <div class="vip-number-display">${/decena|terminal/i.test(String(x.categoria||"")+" "+String(x.numeros||"")) ? esc(x.numeros) : renderLotteryBalls(x.numeros)}</div>
+            <img class="vip-trophy-flamingo" src="/flamenco-trofeo.gif" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          </div>
           <div class="vip-card-footer"><span>SUERTE Y BENDICIONES</span></div>
         </article>
       `).join("")
