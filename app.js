@@ -35,7 +35,7 @@ window.setInterval(refreshLiveVisits,10000);
   if(!period||!lottery||!grid||!notice)return;
   function card(title,body){return '<article class="stats-card"><h3>'+title+'</h3>'+body+'</article>'}
   async function loadStats(){
-    if(lottery.value!=="ny"){
+    if(!["ny","fl"].includes(lottery.value)){
       notice.textContent="Esta fuente todavía no está conectada. No mostraremos cifras estimadas ni resultados inventados.";
       grid.innerHTML="";
       return;
@@ -44,7 +44,7 @@ window.setInterval(refreshLiveVisits,10000);
     grid.innerHTML="";
     refresh.disabled=true;
     try{
-      const response=await fetch("/api/estadisticas?estado=ny&dias="+encodeURIComponent(period.value));
+      const response=await fetch("/api/estadisticas?estado="+encodeURIComponent(lottery.value)+"&dias="+encodeURIComponent(period.value));
       if(!response.ok)throw new Error("HTTP "+response.status);
       const data=await response.json();
       if(!data.draws||!data.draws.length)throw new Error("No hay sorteos disponibles para este período.");
