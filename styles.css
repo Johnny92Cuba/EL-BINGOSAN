@@ -1346,3 +1346,48 @@ footer{
   .vip-number-token{margin:0 .08em}
   .vip-number-token::before{font-size:.42em}
 }
+
+
+/* VIP: FLAMENCO CON TROFEO A AMBOS LADOS DEL PRONOSTICO */
+.vip-feed .vip-number-stage{
+  display:grid;
+  grid-template-columns:minmax(54px,96px) minmax(0,1fr) minmax(54px,96px);
+  align-items:center;
+  gap:clamp(5px,1.5vw,16px);
+  width:100%;
+  max-width:100%;
+}
+.vip-feed .vip-trophy-flamingo{
+  display:block;
+  width:100%;
+  max-width:96px;
+  height:auto;
+  max-height:150px;
+  object-fit:contain;
+  justify-self:center;
+  filter:drop-shadow(0 0 9px rgba(230,189,98,.28));
+}
+.vip-feed .vip-number-stage .vip-number-display{
+  min-width:0;
+  width:100%;
+}
+@media(max-width:560px){
+  .vip-feed .vip-number-stage{
+    grid-template-columns:minmax(34px,54px) minmax(0,1fr) minmax(34px,54px);
+    gap:4px;
+  }
+  .vip-feed .vip-trophy-flamingo{
+    max-width:54px;
+    max-height:100px;
+  }
+}
+@media(prefers-reduced-motion:no-preference){
+  .vip-feed .vip-trophy-flamingo{
+    animation:vipFlamingoFloat 3.8s ease-in-out infinite;
+  }
+  .vip-feed .vip-trophy-flamingo:last-child{animation-delay:1.9s}
+  @keyframes vipFlamingoFloat{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-5px)}
+  }
+}
