@@ -850,3 +850,49 @@ input:disabled{
   }
   .stats-card,.forecast .numbers,.vip-number-display{transition:none!important}
 }
+
+/* BOTON YOUTUBE: DESTELLO ROJO AL PASAR Y AL TOCAR */
+.youtube-subscribe-btn{
+  display:inline-flex!important;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  background:linear-gradient(135deg,#ff3030,#c90000 58%,#8f0000)!important;
+  color:#fff!important;
+  border:1px solid rgba(255,115,115,.75);
+  box-shadow:0 4px 14px rgba(255,0,0,.28),inset 0 1px rgba(255,255,255,.18)!important;
+  transition:transform .22s ease,filter .22s ease,box-shadow .22s ease!important;
+}
+.youtube-subscribe-btn::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:-30%;
+  left:-75%;
+  width:45%;
+  height:160%;
+  transform:skewX(-24deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);
+  transition:left .55s ease;
+}
+.youtube-subscribe-btn:hover,
+.youtube-subscribe-btn:focus-visible{
+  transform:translateY(-4px) scale(1.04)!important;
+  filter:brightness(1.2)!important;
+  box-shadow:0 0 10px rgba(255,55,55,.85),0 0 25px rgba(255,0,0,.65),0 0 42px rgba(255,0,0,.3)!important;
+  outline:none;
+}
+.youtube-subscribe-btn:hover::before,
+.youtube-subscribe-btn:focus-visible::before{left:135%}
+.youtube-subscribe-btn:active{
+  transform:scale(.95)!important;
+  filter:brightness(1.35)!important;
+  box-shadow:0 0 12px #ff3333,0 0 32px rgba(255,0,0,.9),inset 0 0 12px rgba(255,255,255,.25)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .youtube-subscribe-btn,.youtube-subscribe-btn::before{transition:none!important}
+  .youtube-subscribe-btn:hover,.youtube-subscribe-btn:focus-visible,.youtube-subscribe-btn:active{transform:none!important}
+}
