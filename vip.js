@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <span class="vip-forecast-date">${esc(x.fecha)}</span>
           </div>
           <div class="vip-number-display">${renderLotteryBalls(x.numeros)}</div>
-          <div class="vip-card-footer"><span>EL BINGOSAN</span><span>JOHNNY92</span></div>
+          <div class="vip-card-footer"><span>SUERTE Y BENDICIONES</span></div>
         </article>
       `).join("")
       : '<div class="empty vip-empty">Todavía no hay pronósticos VIP publicados.</div>';
