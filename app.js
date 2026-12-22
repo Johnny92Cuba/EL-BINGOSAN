@@ -8,7 +8,7 @@ load();
 // CONTADOR DE VISITAS EN VIVO (páginas vistas)
 const liveVisits=document.getElementById("liveVisits");
 async function refreshLiveVisits(){
-  if(!liveVisits)return;
+  if(!liveVisits || document.visibilityState==="hidden")return;
   try{
     const response=await fetch("/api/visitas",{cache:"no-store"});
     if(!response.ok)throw new Error("No se pudo consultar el contador");
@@ -17,11 +17,18 @@ async function refreshLiveVisits(){
   }catch(error){liveVisits.textContent="—";}
 }
 async function registerPageView(){
-  try{await fetch("/api/visitas",{method:"POST",cache:"no-store"});}catch(error){}
-  refreshLiveVisits();
+  try{
+    const response=await fetch("/api/visitas",{method:"POST",cache:"no-store"});
+    if(!response.ok)throw new Error("No se pudo registrar la visita");
+    const data=await response.json();
+    if(liveVisits)liveVisits.textContent=Number(data.total||0).toLocaleString("es-ES");
+  }catch(error){refreshLiveVisits();}
 }
 registerPageView();
-window.setInterval(refreshLiveVisits,10000);
+window.setInterval(refreshLiveVisits,60000);
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="visible")refreshLiveVisits();
+});
 
  
 // ESTADÍSTICAS AUTOMÁTICAS DE LOTERÍA
@@ -75,5 +82,5 @@ window.setInterval(refreshLiveVisits,10000);
   period.addEventListener("change",loadStats);
   lottery.addEventListener("change",loadStats);
   refresh.addEventListener("click",loadStats);
-  loadStats();
+  window.loadBingosanStats = loadStats;
 })();
