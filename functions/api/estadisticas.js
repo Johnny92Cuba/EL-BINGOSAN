@@ -64,14 +64,41 @@ async function getFlorida(cutoff,days){
   if(!result.length)throw new Error("La Bolita Cubana respondió, pero no se pudieron reconocer los resultados Pick 3.");
   return result;
 }
+
+async function getGeorgia(cutoff){
+  const response=await fetch("https://3-digit-lottery.com/georgia-cash-3/",{headers:{"Accept":"text/html,application/xhtml+xml","User-Agent":"Mozilla/5.0"},cf:{cacheTtl:600,cacheEverything:true}});
+  if(!response.ok)throw new Error("La fuente de Georgia respondió HTTP "+response.status);
+  const text=plainText(await response.text());
+  const datePattern=/([A-Za-z]{3})\s+(\d{1,2}),\s+(\d{4})/g;
+  const dates=[...text.matchAll(datePattern)],draws=[];
+  const months={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+  for(let i=0;i<dates.length;i++){
+    const match=dates[i],month=months[match[1].toLowerCase()],day=Number(match[2]),year=Number(match[3]);
+    if(month===undefined)continue;
+    const date=new Date(Date.UTC(year,month,day)).toISOString().slice(0,10);
+    if(date<cutoff)continue;
+    const start=match.index+match[0].length,end=i+1<dates.length?dates[i+1].index:text.length;
+    const section=text.slice(start,end);
+    const numbers=[...section.matchAll(/\b(\d{3})\s+[A-E]{3}\b/g)].map(x=>x[1]);
+    if(numbers.length>=3){
+      ["midday","evening","night"].forEach((session,index)=>draws.push({date,session,number:numbers[index]}));
+    }
+  }
+  const unique=new Map();
+  for(const draw of draws)unique.set(draw.date+"-"+draw.session,draw);
+  const result=[...unique.values()].sort((a,b)=>b.date.localeCompare(a.date)||["midday","evening","night"].indexOf(b.session)-["midday","evening","night"].indexOf(a.session));
+  if(!result.length)throw new Error("La página de Georgia respondió, pero no se reconocieron sus tres sorteos diarios.");
+  return result;
+}
+
 export async function onRequestGet({request}){
   try{
     const url=new URL(request.url),days=Number(url.searchParams.get("dias")||30),state=(url.searchParams.get("estado")||"ny").toLowerCase();
     if(![7,30,90].includes(days))return json({error:"Período no válido."},400);
-    if(!["ny","fl"].includes(state))return json({error:"Lotería no disponible."},400);
+    if(!["ny","fl","ga"].includes(state))return json({error:"Lotería no disponible."},400);
     const cutoff=new Date(Date.now()-days*86400000).toISOString().slice(0,10);
-    const draws=state==="fl"?await getFlorida(cutoff,days):await getNewYork(cutoff);
-    const source=state==="fl"?"La Bolita Cubana · resultados Florida Pick 3 (mediodía y noche; página de últimos 30 días)":"New York State Open Data · PICK-3 (Numbers)";
+    const draws=state==="fl"?await getFlorida(cutoff,days):state==="ga"?await getGeorgia(cutoff):await getNewYork(cutoff);
+    const source=state==="fl"?"La Bolita Cubana · resultados Florida Pick 3 (mediodía y noche; página de últimos 30 días)":state==="ga"?"3-Digit Lottery · Georgia Cash 3 (Midday, Evening y Night; fuente no oficial)":"New York State Open Data · PICK-3 (Numbers)";
     return json(summarize(draws,days,source));
   }catch(error){return json({error:error.message||"Error consultando resultados."},502)}
 }
