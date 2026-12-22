@@ -1146,3 +1146,36 @@ footer{
 @media(prefers-reduced-motion:reduce){
   .forecast-decena-terminal h3,.forecast-decena-terminal .vip-forecast-heading h3{animation:none}
 }
+
+
+/* AJUSTE FINO: BOLAS DE PRONÓSTICO MÁS PEQUEÑAS */
+.forecast .numbers .lottery-ball{
+  width:38px;
+  height:38px;
+  min-width:38px;
+  font-size:15px;
+}
+.vip-number-display .lottery-ball{
+  width:40px;
+  height:40px;
+  min-width:40px;
+  font-size:16px;
+}
+.forecast .numbers,
+.vip-number-display{
+  gap:6px;
+}
+@media(max-width:560px){
+  .forecast .numbers .lottery-ball{
+    width:35px;
+    height:35px;
+    min-width:35px;
+    font-size:14px;
+  }
+  .vip-number-display .lottery-ball{
+    width:36px;
+    height:36px;
+    min-width:36px;
+    font-size:15px;
+  }
+}
