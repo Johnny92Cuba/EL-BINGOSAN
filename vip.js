@@ -11,6 +11,10 @@ document.addEventListener("DOMContentLoaded", () => {
     })[c]);
   }
 
+  function renderLotteryBalls(value) {
+    return esc(value).replace(/\d{1,4}/g, number => `<span class="lottery-ball">${number}</span>`);
+  }
+
   async function api(url = "/api/vip", options = {}) {
     const response = await fetch(url, {
       cache: "no-store",
@@ -43,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <h3>${esc(x.categoria)}</h3>
             <span class="vip-forecast-date">${esc(x.fecha)}</span>
           </div>
-          <div class="vip-number-display">${esc(x.numeros)}</div>
+          <div class="vip-number-display">${renderLotteryBalls(x.numeros)}</div>
           <div class="vip-card-footer"><span>EL BINGOSAN</span><span>JOHNNY92</span></div>
         </article>
       `).join("")
