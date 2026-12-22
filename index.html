@@ -83,8 +83,16 @@
     <div class="empty">Cargando pronósticos...</div>
   </div>
 
+  <!-- BOTÓN PARA ABRIR LA CHARADA CUBANA -->
+  <section style="margin:28px 0 12px;text-align:center;">
+    <button id="toggleCharada" type="button" aria-expanded="false" aria-controls="charadaSection"
+      style="width:100%;max-width:560px;padding:17px 20px;border:1px solid #d6ad52;border-radius:12px;background:linear-gradient(135deg,#211a0d,#090909);color:#e6c36a;font-size:17px;font-weight:900;letter-spacing:1px;cursor:pointer;box-shadow:0 0 18px rgba(214,173,82,.18);">
+      📜 VER LA CHARADA CUBANA <span id="charadaArrow" aria-hidden="true">▼</span>
+    </button>
+  </section>
+
   <!-- CHARADA CUBANA -->
-  <section id="charadaSection" class="vip-banner" style="display:block;margin-top:28px;border:1px solid #d6ad52;box-shadow:0 0 22px rgba(214,173,82,.12);">
+  <section id="charadaSection" class="vip-banner" hidden style="display:none;margin-top:28px;border:1px solid #d6ad52;box-shadow:0 0 22px rgba(214,173,82,.12);">
     <div style="width:100%;">
       <span class="eyebrow">📜 TRADICIÓN Y CULTURA POPULAR</span>
       <h2 style="color:#e6c36a;">LA CHARADA CUBANA</h2>
@@ -312,6 +320,20 @@
 <script src="/app.js"></script>
 
 <script>
+  // MOSTRAR U OCULTAR LA CHARADA CUBANA AL TOCAR EL BOTÓN
+  const toggleCharada = document.getElementById("toggleCharada");
+  const charadaSection = document.getElementById("charadaSection");
+  const charadaArrow = document.getElementById("charadaArrow");
+  toggleCharada.addEventListener("click", () => {
+    const opening = charadaSection.hidden;
+    charadaSection.hidden = !opening;
+    charadaSection.style.display = opening ? "block" : "none";
+    toggleCharada.setAttribute("aria-expanded", String(opening));
+    toggleCharada.innerHTML = opening
+      ? '📜 OCULTAR LA CHARADA CUBANA <span id="charadaArrow" aria-hidden="true">▲</span>'
+      : '📜 VER LA CHARADA CUBANA <span id="charadaArrow" aria-hidden="true">▼</span>';
+  });
+
   // BUSCADOR DE LA CHARADA CUBANA (00–99)
   const charada = [
     ["00","Inodoro, Dios, escoba, automóvil, jimagua"],
