@@ -1238,3 +1238,79 @@ footer{
     letter-spacing:1px;
   }
 }
+
+
+/* VIP: PRESENTACION ELEGANTE Y CENTRADA - ESTILO EJEMPLO 1 */
+.vip-feed{
+  grid-template-columns:minmax(0,760px);
+  justify-content:center;
+  justify-items:stretch;
+  gap:24px;
+}
+.vip-feed .vip-forecast-card{
+  width:100%;
+  max-width:760px;
+  padding:28px clamp(16px,4vw,34px) 22px;
+  text-align:center;
+  border:1px solid rgba(230,189,98,.48);
+  border-radius:18px;
+  background:
+    radial-gradient(ellipse at 50% 0,rgba(230,189,98,.10),transparent 52%),
+    linear-gradient(150deg,#14243a 0%,#0b192b 58%,#081426 100%);
+  box-shadow:0 16px 38px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.035);
+}
+.vip-feed .vip-forecast-top,
+.vip-feed .vip-card-kicker{display:none}
+.vip-feed .vip-forecast-heading{padding:5px 0 17px}
+.vip-feed .vip-forecast-heading h3{
+  margin:0 0 9px;
+  color:#ffe8a6;
+  font-size:clamp(21px,3.4vw,28px);
+  letter-spacing:1.4px;
+  text-shadow:0 0 14px rgba(230,189,98,.22);
+}
+.vip-feed .vip-forecast-date{
+  color:#b5c1d1;
+  font-size:12px;
+  letter-spacing:1.5px;
+}
+.vip-feed .vip-number-display{
+  display:block;
+  width:100%;
+  min-height:0;
+  margin:0 auto 17px;
+  padding:19px 12px;
+  border:0;
+  border-top:1px solid rgba(230,189,98,.38);
+  border-bottom:1px solid rgba(230,189,98,.38);
+  border-radius:0;
+  background:transparent;
+  color:#fff;
+  text-align:center;
+  white-space:pre-line;
+  overflow-wrap:anywhere;
+  font-size:clamp(23px,3.4vw,32px);
+  font-weight:900;
+  line-height:1.8;
+  letter-spacing:1.5px;
+  text-shadow:0 0 14px rgba(125,185,237,.14);
+  box-shadow:none;
+}
+.vip-feed .vip-card-footer{
+  justify-content:center;
+  padding-top:0;
+  border-top:0;
+  color:#ffe8a6;
+  font-size:11px;
+  letter-spacing:2px;
+}
+@media(max-width:560px){
+  .vip-feed{grid-template-columns:minmax(0,1fr);gap:17px}
+  .vip-feed .vip-forecast-card{padding:23px 14px 19px}
+  .vip-feed .vip-number-display{
+    padding:16px 5px;
+    font-size:clamp(20px,5.3vw,27px);
+    line-height:1.75;
+    letter-spacing:1px;
+  }
+}
