@@ -3,16 +3,18 @@ const MONTHS={ene:0,jan:0,feb:1,mar:2,abr:3,apr:3,may:4,jun:5,jul:6,ago:7,aug:7,
 function summarize(draws,days,source){
   if(!draws.length)throw new Error("La fuente no devolvió resultados para el período solicitado.");
   const counts=Array.from({length:10},(_,digit)=>({digit:String(digit),count:0,missing:draws.length}));
-  const lastSeen=Array(10).fill(-1),pairs={};
+  const lastSeen=Array(10).fill(-1),pairs={},numberCounts={};
   draws.forEach((draw,index)=>{
     const n=draw.number;
+    numberCounts[n]=(numberCounts[n]||0)+1;
     for(const char of n){const d=Number(char);counts[d].count++;if(lastSeen[d]===-1)lastSeen[d]=index;}
     if(n.length>=3){for(const pair of [n.slice(0,2),n.slice(1,3)])pairs[pair]=(pairs[pair]||0)+1;}
     else if(n.length===2)pairs[n]=(pairs[n]||0)+1;
   });
   counts.forEach((item,d)=>item.missing=lastSeen[d]===-1?draws.length:lastSeen[d]);
   const pairList=Object.entries(pairs).map(([pair,count])=>({pair,count})).sort((a,b)=>b.count-a.count||a.pair.localeCompare(b.pair)).slice(0,8);
-  return {source,updatedAt:new Date().toISOString(),periodDays:days,draws,digits:counts,pairs:pairList,maxCount:Math.max(...counts.map(x=>x.count))};
+  const topNumbers=Object.entries(numberCounts).map(([number,count])=>({number,count})).sort((a,b)=>b.count-a.count||a.number.localeCompare(b.number)).slice(0,5);
+  return {source,updatedAt:new Date().toISOString(),periodDays:days,draws,digits:counts,pairs:pairList,topNumbers,maxCount:Math.max(...counts.map(x=>x.count))};
 }
 async function getNewYork(cutoff){
   const api=new URL("https://data.ny.gov/resource/6bmp-k4ic.json");
