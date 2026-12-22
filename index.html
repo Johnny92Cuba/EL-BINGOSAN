@@ -360,37 +360,63 @@
     }
   });
 
-  // BOTÓN DE INSTALACIÓN ANDROID / CHROME
+  // INSTALACIÓN PWA: BOTÓN DISPONIBLE TAMBIÉN CUANDO EL NAVEGADOR NO OFRECE PROMPT
   let instalacionPendiente = null;
-
   const botonInstalar = document.getElementById("installApp");
   const mensajeInstalar = document.getElementById("installMessage");
+
+  const appInstalada = () =>
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+
+  function instruccionesInstalacion() {
+    const ua = navigator.userAgent || "";
+    const esIOS = /iphone|ipad|ipod/i.test(ua);
+    const esSamsung = /samsungbrowser/i.test(ua);
+    if (esIOS) {
+      mensajeInstalar.textContent = "iPhone/iPad: abre esta página en Safari, pulsa Compartir y luego «Añadir a pantalla de inicio».";
+    } else if (esSamsung) {
+      mensajeInstalar.textContent = "Samsung Internet: abre el menú ☰ y selecciona «Añadir página a» o «Instalar aplicación».";
+    } else {
+      mensajeInstalar.textContent = "Android/Chrome: abre el menú ⋮ del navegador y pulsa «Instalar aplicación» o «Añadir a pantalla principal». Si aparece la ventana de instalación, confirma.";
+    }
+  }
+
+  if (appInstalada()) {
+    botonInstalar.style.display = "none";
+    mensajeInstalar.textContent = "¡EL BINGOSAN ya está instalado!";
+  } else {
+    botonInstalar.style.display = "inline-block";
+    instruccionesInstalacion();
+  }
 
   window.addEventListener("beforeinstallprompt", event => {
     event.preventDefault();
     instalacionPendiente = event;
     botonInstalar.style.display = "inline-block";
-    mensajeInstalar.textContent = "Instala EL BINGOSAN directamente en tu teléfono.";
+    mensajeInstalar.textContent = "Pulsa «DESCARGAR APLICACIÓN» y confirma la instalación.";
   });
 
   botonInstalar.addEventListener("click", async () => {
-    if (!instalacionPendiente) return;
-
+    if (!instalacionPendiente) {
+      instruccionesInstalacion();
+      return;
+    }
     instalacionPendiente.prompt();
-
     const resultado = await instalacionPendiente.userChoice;
-
     if (resultado.outcome === "accepted") {
       mensajeInstalar.textContent = "¡Gracias por instalar EL BINGOSAN!";
+      botonInstalar.style.display = "none";
+    } else {
+      mensajeInstalar.textContent = "La instalación no se completó. Puedes intentarlo desde el menú del navegador.";
     }
-
     instalacionPendiente = null;
-    botonInstalar.style.display = "none";
   });
 
   window.addEventListener("appinstalled", () => {
     botonInstalar.style.display = "none";
     mensajeInstalar.textContent = "¡EL BINGOSAN ya está instalado!";
+    instalacionPendiente = null;
   });
 </script>
 
