@@ -1191,3 +1191,50 @@ footer{
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+/* ZONA VIP: PRONOSTICOS EN UNA COLUMNA, CENTRADOS Y ORDENADOS */
+.vip-feed{
+  display:grid;
+  grid-template-columns:minmax(0,760px);
+  justify-content:center;
+  justify-items:center;
+  gap:22px;
+}
+.vip-feed .vip-forecast-card{
+  width:100%;
+  max-width:760px;
+  text-align:center;
+}
+.vip-feed .vip-forecast-top{
+  justify-content:center;
+}
+.vip-feed .vip-forecast-heading{
+  text-align:center;
+}
+.vip-feed .vip-number-display{
+  display:block;
+  width:100%;
+  min-height:0;
+  padding:20px 16px;
+  margin:0 auto 16px;
+  text-align:center;
+  white-space:pre-line;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  line-height:1.7;
+  font-size:clamp(22px,3.2vw,32px);
+  letter-spacing:1.5px;
+}
+.vip-feed .vip-card-footer{
+  justify-content:center;
+  gap:24px;
+}
+@media(max-width:560px){
+  .vip-feed{grid-template-columns:minmax(0,1fr);gap:16px}
+  .vip-feed .vip-forecast-card{max-width:100%}
+  .vip-feed .vip-number-display{
+    padding:16px 10px;
+    font-size:clamp(20px,5vw,27px);
+    letter-spacing:1px;
+  }
+}
