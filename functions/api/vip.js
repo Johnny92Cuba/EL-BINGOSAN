@@ -60,7 +60,7 @@ async function hashToken(token) {
 }
 
 // CONTRASEÑAS VIP: PBKDF2 CON 100000 ITERACIONES
-async function passwordHash(password, salt, iterations = 210000) {
+async function passwordHash(password, salt) {
   const key = await crypto.subtle.importKey(
     "raw",
     new TextEncoder().encode(password),
@@ -72,7 +72,7 @@ async function passwordHash(password, salt, iterations = 210000) {
   const bits = await crypto.subtle.deriveBits({
     name: "PBKDF2",
     salt: new TextEncoder().encode(salt),
-    iterations,
+    iterations: 100000,
     hash: "SHA-256"
   }, key, 256);
 
@@ -197,15 +197,10 @@ export async function onRequestPost({ request, env }) {
         }, 401);
       }
 
-      // Compatibilidad con claves creadas antes y durante el cambio
-      // temporal de PBKDF2: primero el formato actual de 210000 iteraciones
-      // y después el formato de 100000. Las nuevas claves usan 210000.
-      const check = await passwordHash(password, user.salt, 210000);
-      const legacyCheck = check === user.password_hash
-        ? check
-        : await passwordHash(password, user.salt, 100000);
+      // Cloudflare Workers admite como máximo 100000 iteraciones PBKDF2.
+      const check = await passwordHash(password, user.salt);
 
-      if (legacyCheck !== user.password_hash) {
+      if (check !== user.password_hash) {
         return json({
           error: "Usuario o contraseña incorrectos."
         }, 401);
