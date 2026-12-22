@@ -35,7 +35,7 @@ window.setInterval(refreshLiveVisits,10000);
   if(!period||!lottery||!grid||!notice)return;
   function card(title,body){return '<article class="stats-card"><h3>'+title+'</h3>'+body+'</article>'}
   async function loadStats(){
-    if(!["ny","fl"].includes(lottery.value)){
+    if(!["ny","fl","ga"].includes(lottery.value)){
       notice.textContent="Esta fuente todavía no está conectada. No mostraremos cifras estimadas ni resultados inventados.";
       grid.innerHTML="";
       return;
