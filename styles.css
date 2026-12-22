@@ -755,3 +755,29 @@ input:disabled{
     transform:none;
   }
 }
+
+ 
+/* ESTADÍSTICAS AUTOMÁTICAS */
+.stats-section{margin:48px 0 34px;padding:26px;border:1px solid rgba(214,173,82,.42);border-radius:16px;background:radial-gradient(circle at 90% 0,rgba(214,173,82,.12),transparent 38%),linear-gradient(145deg,#17140e,#090a0c);box-shadow:0 14px 38px rgba(0,0,0,.32)}
+.stats-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0}
+.stats-controls label{color:var(--gold2);font-size:12px;font-weight:800}
+.stats-controls select{background:#090909;color:#fff;border:1px solid #80652f;border-radius:9px;padding:11px 12px;min-width:145px}
+.stats-source,.stats-muted{color:var(--muted);font-size:12px}
+.stats-notice{padding:12px 14px;border:1px solid rgba(214,173,82,.25);border-radius:9px;color:var(--gold2);background:rgba(214,173,82,.06);font-size:13px;margin:14px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.stats-card{padding:18px;border:1px solid rgba(214,173,82,.3);border-radius:12px;background:linear-gradient(145deg,#1b1b1b,#0b0c0e);min-width:0}
+.stats-card h3{font-size:13px;letter-spacing:1px;color:var(--gold2);margin:0 0 15px}
+.stats-numbers{display:flex;gap:9px;flex-wrap:wrap}
+.stats-number{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:56px;padding:10px 8px;border-radius:9px;background:rgba(214,173,82,.09);border:1px solid rgba(214,173,82,.2)}
+.stats-number b{font-size:25px;color:#ffe6a0;text-shadow:0 0 12px rgba(214,173,82,.3)}
+.stats-number small{font-size:10px;color:#bbb;text-align:center}
+.stats-pairs{display:flex;flex-wrap:wrap;gap:8px}
+.stats-pairs span{padding:8px 10px;border-radius:8px;background:#211a0e;color:#ddd;font-size:13px}
+.stats-pairs b{color:var(--gold2)}
+.stats-bars{display:grid;gap:8px}
+.stats-bar-row{display:grid;grid-template-columns:18px 1fr 30px;gap:8px;align-items:center;font-size:12px;color:#ddd}
+.stats-bar-row>span{height:8px;background:#29251c;border-radius:10px;overflow:hidden}
+.stats-bar-row i{display:block;height:100%;background:linear-gradient(90deg,#9b6b19,#ffe6a0);border-radius:10px}
+.stats-total{font-size:36px;color:var(--gold2)}
+.stats-disclaimer{font-size:11px;color:#929292;line-height:1.6;margin:16px 0 0}
+@media(max-width:600px){.stats-section{padding:17px}.stats-controls{align-items:stretch}.stats-controls select{flex:1}.stats-controls .outline-btn{width:100%}}
