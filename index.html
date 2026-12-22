@@ -83,64 +83,6 @@
     <div class="empty">Cargando pronósticos...</div>
   </div>
 
-  <!-- ACCESO A RESULTADOS DE LOTERÍA -->
-  <section style="margin-top:30px;text-align:center;">
-    <button id="toggleResults" class="gold-btn" type="button" aria-expanded="false" aria-controls="resultsContent"
-      style="padding:15px 30px;border:1px solid #ffe6a0;border-radius:10px;background:#d6ad52;color:#111;font-weight:bold;font-size:16px;letter-spacing:1px;cursor:pointer;box-shadow:0 0 14px rgba(214,173,82,.35);">
-      🎯 RESULTADOS
-    </button>
-  </section>
-
-  <div id="resultsContent" hidden>
-  <!-- ÚLTIMOS RESULTADOS DE LOTERÍA -->
-  <section class="section-head" style="margin-top:30px;">
-    <div>
-      <span class="eyebrow">RESULTADOS DE LOTERÍA</span>
-      <h2>Últimos resultados</h2>
-    </div>
-    <span class="muted">Actualizado por Johnny92</span>
-  </section>
-
-  <section class="vip-banner" aria-label="Resultado de Florida"
-    style="margin-top:12px;border:1px solid #80652f;">
-    <div>
-      <span class="eyebrow">🌴 FLORIDA · RESULTADO</span>
-      <h2 style="margin:8px 0;color:#ffe6a0;font-size:clamp(28px,6vw,42px);letter-spacing:3px;">
-        520 – 45 – 97
-      </h2>
-      <p style="margin:0;">Resultado publicado por EL BINGOSAN · JOHNNY92</p>
-    </div>
-    <span class="vip-mark">🎯</span>
-    <img src="/bingo.gif" alt="BINGO animado" loading="lazy" style="display:block;width:150px;max-width:35%;height:auto;margin:12px auto 0;filter:drop-shadow(0 0 12px #d6ad52);">
-  </section>
-
-  <section class="vip-banner" aria-label="Resultado de Georgia por la tarde"
-    style="margin-top:12px;border:1px solid #80652f;">
-    <div>
-      <span class="eyebrow">🍑 GEORGIA · HORARIO DE LA TARDE</span>
-      <h2 style="margin:8px 0;color:#ffe6a0;font-size:clamp(28px,6vw,42px);letter-spacing:3px;">
-        422 – 98 – 10
-      </h2>
-      <p style="margin:0;">Resultado publicado por EL BINGOSAN · JOHNNY92</p>
-    </div>
-    <span class="vip-mark">🎯</span>
-  </section>
-
-  <section class="vip-banner" aria-label="Resultado de New York"
-    style="margin-top:12px;border:1px solid #80652f;">
-    <div>
-      <span class="eyebrow">🗽 NEW YORK · RESULTADO</span>
-      <h2 style="margin:8px 0;color:#ffe6a0;font-size:clamp(28px,6vw,42px);letter-spacing:3px;">
-        230 – 08 – 92
-      </h2>
-      <p style="margin:0;">Resultado publicado por EL BINGOSAN · JOHNNY92</p>
-    </div>
-    <span class="vip-mark">🎯</span>
-    <img src="/bingo.gif" alt="BINGO animado" loading="lazy" style="display:block;width:150px;max-width:35%;height:auto;margin:12px auto 0;filter:drop-shadow(0 0 12px #d6ad52);">
-  </section>
-
-  </div>
-
   <!-- ZONA VIP -->
   <section class="vip-banner">
     <div>
@@ -337,17 +279,6 @@
         .catch(error => console.error("Error PWA:", error));
     });
   }
-
-  // MOSTRAR / OCULTAR RESULTADOS DE LOTERÍA
-  const botonResultados = document.getElementById("toggleResults");
-  const contenidoResultados = document.getElementById("resultsContent");
-
-  botonResultados.addEventListener("click", () => {
-    const mostrar = contenidoResultados.hidden;
-    contenidoResultados.hidden = !mostrar;
-    botonResultados.setAttribute("aria-expanded", String(mostrar));
-    botonResultados.textContent = mostrar ? "✖ OCULTAR RESULTADOS" : "🎯 RESULTADOS";
-  });
 
   // COPIAR NÚMERO ZELLE
   const botonZelle = document.getElementById("copyZelle");
