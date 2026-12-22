@@ -37,7 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function mostrarPronosticos(items) {
     $("vipFeed").innerHTML = items.length
       ? items.map(x => `
-        <article class="vip-forecast-card">
+        <article class="vip-forecast-card ${/decena|terminal/i.test(String(x.categoria||"")+" "+String(x.numeros||""))?"forecast-decena-terminal":""}">
           <div class="vip-forecast-top">
             <span class="vip-state-tag">${esc(x.estado)}</span>
             <span class="vip-exclusive-tag">✦ CONTENIDO VIP</span>
