@@ -83,6 +83,26 @@
     <div class="empty">Cargando pronósticos...</div>
   </div>
 
+
+  <!-- ESTADISTICAS AUTOMATICAS -->
+  <section class="stats-section" id="estadisticas">
+    <div class="section-head">
+      <div><span class="eyebrow">DATOS HISTÓRICOS · ACTUALIZACIÓN AUTOMÁTICA</span><h2>ESTADÍSTICAS DE NÚMEROS</h2></div>
+      <span class="muted" id="statsUpdated">Consultando fuente...</span>
+    </div>
+    <div class="stats-controls">
+      <label for="statsLottery">Lotería</label>
+      <select id="statsLottery"><option value="ny">New York · Numbers</option><option value="fl" disabled>Florida · En preparación</option><option value="ga" disabled>Georgia · En preparación</option></select>
+      <label for="statsPeriod">Período</label>
+      <select id="statsPeriod"><option value="7">Últimos 7 días</option><option value="30" selected>Últimos 30 días</option><option value="90">Últimos 90 días</option></select>
+      <button type="button" class="outline-btn" id="refreshStats">↻ ACTUALIZAR</button>
+    </div>
+    <div class="stats-source" id="statsSource">Fuente: New York State Open Data · Sorteos Midday y Evening.</div>
+    <div id="statsNotice" class="stats-notice" role="status">Cargando estadísticas...</div>
+    <div class="stats-grid" id="statsGrid"></div>
+    <p class="stats-disclaimer">Estadísticas descriptivas calculadas a partir de resultados publicados. La frecuencia pasada no predice ni garantiza resultados futuros.</p>
+  </section>
+
   <!-- BOTÓN PARA ABRIR LA CHARADA CUBANA -->
   <section style="margin:28px 0 12px;text-align:center;">
     <button id="toggleCharada" type="button" aria-expanded="false" aria-controls="charadaSection"
