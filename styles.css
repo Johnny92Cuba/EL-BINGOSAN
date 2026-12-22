@@ -1314,3 +1314,35 @@ footer{
     letter-spacing:1px;
   }
 }
+
+
+/* VIP: CORONAS DORADAS SOBRE CADA NUMERO */
+.vip-feed .vip-number-display{
+  color:#f3c95e;
+  text-shadow:0 0 8px rgba(243,201,94,.28);
+}
+.vip-number-token{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  vertical-align:middle;
+  margin:0 .12em;
+  color:#f5cf68;
+  font-weight:950;
+  line-height:1.15;
+  text-shadow:0 0 7px rgba(245,207,104,.45),0 0 15px rgba(214,173,82,.22);
+}
+.vip-number-token::before{
+  content:"♛";
+  display:block;
+  margin:0 0 2px;
+  color:#e8bd55;
+  font-size:.43em;
+  line-height:1;
+  text-shadow:0 0 5px rgba(255,220,125,.6);
+}
+@media(max-width:560px){
+  .vip-number-token{margin:0 .08em}
+  .vip-number-token::before{font-size:.42em}
+}
