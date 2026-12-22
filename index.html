@@ -83,6 +83,22 @@
     <div class="empty">Cargando pronósticos...</div>
   </div>
 
+  <!-- CHARADA CUBANA -->
+  <section id="charadaSection" class="vip-banner" style="display:block;margin-top:28px;border:1px solid #d6ad52;box-shadow:0 0 22px rgba(214,173,82,.12);">
+    <div style="width:100%;">
+      <span class="eyebrow">📜 TRADICIÓN Y CULTURA POPULAR</span>
+      <h2 style="color:#e6c36a;">LA CHARADA CUBANA</h2>
+      <p>Consulta los significados tradicionales de los números del 00 al 99.</p>
+      <input id="charadaSearch" type="search" placeholder="🔎 Busca un número o significado (ej. 27 o caballo)"
+        aria-label="Buscar en la charada cubana"
+        style="box-sizing:border-box;width:100%;padding:14px 16px;margin:12px 0 8px;border-radius:10px;border:1px solid #a9853c;background:#090909;color:#fff;font-size:16px;outline:none;">
+      <div id="charadaCount" style="color:#d6ad52;font-size:13px;margin:4px 0 14px;">100 significados</div>
+      <div id="charadaGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;"></div>
+      <p style="font-size:12px;color:#aaa;margin-top:16px;">Nota: existen distintas versiones de la charada cubana; los significados pueden variar según la tradición y la fuente. Esta tabla es una referencia cultural, no una predicción.</p>
+      <p style="font-size:11px;color:#777;">Fuente de consulta: Directorio Cubano y BolitaCuba.</p>
+    </div>
+  </section>
+
   <!-- RESULTADOS DE LOTERÍA -->
   <section class="section-head" style="margin-top:38px;">
     <div>
@@ -294,6 +310,131 @@
 </footer>
 
 <script src="/app.js"></script>
+
+<script>
+  // BUSCADOR DE LA CHARADA CUBANA (00–99)
+  const charada = [
+    ["00","Inodoro, Dios, escoba, automóvil, jimagua"],
+    ["01","Caballo chiquito, sol, tintero, camello, pescado chiquito"],
+    ["02","Mariposa, hombre, poco dinero, cafetera, caracol"],
+    ["03","Niño chiquito, marinero, luna, taza, ciempiés, muerto"],
+    ["04","Gato, Santa Bárbara, vela, diente, boca, soldado, llave, militar, pavo real"],
+    ["05","Mujer buena, monja, mar, carta, candado, periódico, fruta, lombriz"],
+    ["06","Jicotea, reverbero, candela, botella, luna"],
+    ["07","Mierda, culo, caracol, sueño, medias, caballero, cochino"],
+    ["08","Muerto, muerto chiquito, calabaza, león, mesa, tigre"],
+    ["09","Elefante, entierro, lengua, lira, cubo, esqueleto, buey"],
+    ["10","Pescado grande, paseo, malla, cazuela, dinero, lancha"],
+    ["11","Gallo fino, lluvia, fósforo, fosforera, taller, fábrica, caballo"],
+    ["12","Puta, estrella, viaje, toallas, refrigerador, cometa, dama, perro grande"],
+    ["13","Chulo, niño grande, pavo real, Santa Lucía, anafe, elefante"],
+    ["14","Cementerio de noche, gato, tigre, matrimonio, enamorados, arreste, sartén"],
+    ["15","Perro chiquito, niña bonita, visita, cuchara, gallo, ratón"],
+    ["16","Toro, plancha, arete, mujer santa, vestido, incendio pequeño, funerales, avispa"],
+    ["17","San Lázaro, luna, mujer buena, hule, camisón, armas, fumar opio"],
+    ["18","Pescado chiquito, iglesia, sirena, palma, pescado, gato amarillo"],
+    ["19","Lombriz, campesino, bandera, tropa, mesa grande, armadura, jutía"],
+    ["20","Tibor, orinal, gato fino, cañón, camiseta, libro, mujer"],
+    ["21","Majá, dinero, reloj de bolsillo, chaleco, cotorra, cigarro, gallo"],
+    ["22","Sapo, estrella, lirio, chimenea, sol, jicotea"],
+    ["23","Vapor, submarino, monte, escalera, barco, águila"],
+    ["24","Paloma, música, carpintero, cocina, pescado grande"],
+    ["25","Piedra fina, casa nueva, sol, monja, rana"],
+    ["26","Anguila, calle, médico nuevo, brillante, nube de oro"],
+    ["27","Avispa, campana, cuchara grande, canario, baúl, mono"],
+    ["28","Chivo, bollo, carretón, bandera, político, uvas, perro chiquito"],
+    ["29","Ratón, jutía, nube, venado, águila"],
+    ["30","Camarón, arcoíris, almanaque, buey, cangrejo, chivo"],
+    ["31","Venado, escuela, zapato nuevo, pato"],
+    ["32","Puerco chiquito, enemigo, mulo, demonio, majá"],
+    ["33","Tiñosa, baraja, santo, Jesucristo, bofetón, camarón"],
+    ["34","Mono, familia, negro, negro chiquito, capataz, paloma"],
+    ["35","Araña, araña chiquita, novia, bombillo, mosquito, mariposa"],
+    ["36","Cachimba, teatro, bodega, opio, coloso, pajarito"],
+    ["37","Bruja, mariposa bruja, gallina prieta, gitana, hormiga, carretera, piedra fina"],
+    ["38","Dinero, mucho dinero, macao, carro, goleta, guante, barril"],
+    ["39","Culebra, conejo, rayo, baile, tintorero"],
+    ["40","Cura, poca sangre, bombero, muchacho, maldita, cantina, estatua"],
+    ["41","Lagartija, lagartijo, prisión, pato chiquito, jubo, capuchino, clarín"],
+    ["42","Pato, país lejano, carnero, España, abismo, liga"],
+    ["43","Alacrán, amigo, vaca, puerta, presidiario, jorobado, tísico"],
+    ["44","Año del Cuero, guácara, infierno, año malo, temporal, tormenta, plancha, caldero"],
+    ["45","Tiburón, presidente, traje, tranvía, escuela, estrella"],
+    ["46","Guagua, humo, hambre, hurón, baile, chino"],
+    ["47","Pájaro, maricón, mala noticia, mucha sangre, escolta, gallo, rosa"],
+    ["48","Cucaracha, abanico, barbería, cubo"],
+    ["49","Borracho, fogón, riqueza, figurín, percha, tesoro, fantasma"],
+    ["50","Policía, agua, alegría, florero, alcalde, pícaro, árbol"],
+    ["51","Soldado, guardia rural, sereno, sed, oro, anteojos, presillas"],
+    ["52","Bicicleta, coche, borracho, abogado, libreta"],
+    ["53","Luz eléctrica, prenda, tragedia, dinamita, diamante, beso, alguacil"],
+    ["54","Flores, gallina blanca, sueño, timbre, cañón, rosas"],
+    ["55","Cangrejo, murciélago, baile, iglesia grande, isleño, caerse, bala, sellos"],
+    ["56","Gallina sacada, reina, escorpión, pato grande, merengue, piedra, camisa, cara"],
+    ["57","Cama, ángeles, telegrama, puerta"],
+    ["58","Adulterio, retrato, cuchillo, cangrejo, ferretero, batea"],
+    ["59","Loco, fonógrafo, langosta, anillo, araña grande"],
+    ["60","Payaso, sol oscuro, huevo, cómico, pájaro grande, tempestad, avecilla"],
+    ["61","Caballo grande, arroz, cañonazo, piedra grande, revólver, boticario, pintor, saco"],
+    ["62","Matrimonio, robo, asesinato, crimen, nieve, lámpara, visión, academia, carretilla"],
+    ["63","Asesino, bandido, bandolero, cuernos, espada, caracol, policía, escalera"],
+    ["64","Muerto vivo, muerto grande, escándalo, tiro de rifle, maromero, relajo, fiera"],
+    ["65","Cárcel, comida, bruja, ventana, conejo, trueno"],
+    ["66","Tarro, divorcio, pareja de yeguas, beso, máscara, estrella, mudanza, carnaval"],
+    ["67","Puñalada, hospital, reloj, autoridad, fonda, aborto, zapato"],
+    ["68","Cementerio, cementerio grande, globo, cuchillo grande, riña, templo, bolos, dinero"],
+    ["69","Pozo, fiera, piano, loma, vago, polvorín"],
+    ["70","Teléfono, coco, tiro, barril, arcoíris, bala, camisa"],
+    ["71","Río, sombrero, perro mediano, pantera, fusil"],
+    ["72","Buey, buey viejo, ferrocarril, serrucho, lluvia, collar, cetro, relámpago"],
+    ["73","Maleta, parque, navaja, manzanas, ajedrez, cigarro"],
+    ["74","Papalote, coronel, militar, serpiente, cólera, tarima"],
+    ["75","Cine, corbata, viento, guitarra, flores, quiosco"],
+    ["76","Bailarina, humo en cantidad, caja de hierro, violín"],
+    ["77","Muletas de San Lázaro, banderas, guerra, colegio, billetes de banco, ánfora"],
+    ["78","Ataúd, obispo, tigre, sarcófago, rey, apetito, lunares"],
+    ["79","Coche, lagarto, abogado, tren de carga, tren de viaje, dulce"],
+    ["80","Médico, médico viejo, buena noticia, luna llena, paraguas, barba, desespero, trompo"],
+    ["81","Teatro, barco, navaja grande, ingeniero, ingenio, dulce, cuerda, actriz"],
+    ["82","Madre, león, batea, pleito, estrella, muelle"],
+    ["83","Tragedia, procesión, limosnero, bastón, madera"],
+    ["84","Mucha sangre, ciego, sastre, bohío, banquero, cofre, marcha atrás"],
+    ["85","Reloj, Madrid, águila, espejo, guano"],
+    ["86","Tijera, convento, manguera, marino, ardilla, desnudarse, palma"],
+    ["87","Plátano, Nueva York, baúl, paloma, fuego"],
+    ["88","Espejuelos, gusano, vaso, hojas, aduanero"],
+    ["89","Lotería, agua, mucha agua, casa vieja, mona vieja, cometa, melón, tesorero"],
+    ["90","Viejo, espejo grande, caramelo, temporal, asesino"],
+    ["91","Alpargata, comunista, bolchevique, tranvía, pájaro negro, limosnero, bolsa"],
+    ["92","Puerco grande, avión, globo, globo muy alto, suicidio, Cuba, anarquista, gato, león grande"],
+    ["93","Revolución, sortija de valor, Habana, general, andarín, joyas, libertad"],
+    ["94","Machete, Ogún, mariposa grande, leontina, perfume, flores, Habana"],
+    ["95","Guerra, perro grande, alacrán grande, corte de justicia, espada, Matanzas"],
+    ["96","Zapato viejo, desafío, puta vieja, periódico, pícaro, roca, maleta vieja"],
+    ["97","Mosquito, mosquito grande, grillo, mono grande, sinsonte, preso, limosnero"],
+    ["98","Piano, entierro grande, traición, visita regia, fonógrafo, santo"],
+    ["99","Serrucho, gallo, gallo grande, temporal, lluvia, carbonero"]
+  ];
+  const charadaGrid = document.getElementById("charadaGrid");
+  const charadaSearch = document.getElementById("charadaSearch");
+  const charadaCount = document.getElementById("charadaCount");
+  function renderCharada(query = "") {
+    const q = query.trim().toLocaleLowerCase("es");
+    const filtered = charada.filter(([number, meanings]) =>
+      number.includes(q) || meanings.toLocaleLowerCase("es").includes(q));
+    charadaCount.textContent = filtered.length + (filtered.length === 1 ? " resultado" : " resultados");
+    charadaGrid.innerHTML = filtered.map(([number, meanings]) =>
+      '<article style="padding:13px;border:1px solid rgba(214,173,82,.48);border-radius:10px;background:linear-gradient(145deg,#17130b,#090909);box-shadow:0 4px 14px rgba(0,0,0,.22);">' +
+      '<div style="font-size:24px;font-weight:900;letter-spacing:2px;color:#e6c36a;text-shadow:0 0 10px rgba(214,173,82,.25);">' + number + '</div>' +
+      '<div style="color:#eee;font-size:13px;line-height:1.55;margin-top:5px;">' + meanings + '</div></article>'
+    ).join("");
+    if (!filtered.length) charadaGrid.innerHTML = '<p style="color:#bbb;">No se encontraron significados. Prueba con otro número o palabra.</p>';
+  }
+  charadaSearch.addEventListener("input", () => renderCharada(charadaSearch.value));
+  renderCharada();
+</script>
+
+
 
 <script>
   // REGISTRO DEL SERVICE WORKER
