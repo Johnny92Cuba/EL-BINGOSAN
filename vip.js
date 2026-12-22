@@ -44,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
           <div class="vip-forecast-heading">
             <span class="vip-card-kicker">PRONÓSTICO EXCLUSIVO</span>
-            <h3>${esc(x.categoria)}</h3>
+            <h3>${/quincenal/i.test(String(x.categoria||""))?"NÚMEROS A JUGAR DEL 16 AL 31 DE DICIEMBRE":esc(x.categoria)}</h3>
             <span class="vip-forecast-date">${esc(x.fecha)}</span>
           </div>
           <div class="vip-number-display">${renderLotteryBalls(x.numeros)}</div>
