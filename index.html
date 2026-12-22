@@ -366,7 +366,10 @@
     toggleStats.innerHTML = opening
       ? '📊 OCULTAR ESTADÍSTICAS DE NÚMEROS <span aria-hidden="true">▲</span>'
       : '📊 VER ESTADÍSTICAS DE NÚMEROS <span aria-hidden="true">▼</span>';
-    if (opening) statsSection.scrollIntoView({behavior:"smooth",block:"start"});
+    if (opening) {
+      statsSection.scrollIntoView({behavior:"smooth",block:"start"});
+      if (typeof window.loadBingosanStats === "function") window.loadBingosanStats();
+    }
   });
 
   // MOSTRAR U OCULTAR LA CHARADA CUBANA AL TOCAR EL BOTÓN
@@ -501,8 +504,14 @@
     ).join("");
     if (!filtered.length) charadaGrid.innerHTML = '<p style="color:#bbb;">No se encontraron significados. Prueba con otro número o palabra.</p>';
   }
+  let charadaRendered = false;
   charadaSearch.addEventListener("input", () => renderCharada(charadaSearch.value));
-  renderCharada();
+  toggleCharada.addEventListener("click", () => {
+    if (!charadaSection.hidden && !charadaRendered) {
+      renderCharada();
+      charadaRendered = true;
+    }
+  });
 </script>
 
 
