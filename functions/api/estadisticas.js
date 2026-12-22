@@ -28,36 +28,41 @@ async function getNewYork(cutoff){
   }
   return draws;
 }
-function cellText(html){return html.replace(/<[^>]*>/g," ").replace(/&nbsp;|&#160;/gi," ").replace(/&amp;/gi,"&").replace(/\s+/g," ").trim();}
+function cellText(html){return html.replace(/<[^>]*>/g," ").replace(/&nbsp;|&#160;/gi," ").replace(/&amp;/gi,"&").replace(/&#183;|&middot;/gi,"·").replace(/\\s+/g," ").trim();}
 async function getFlorida(cutoff,days){
-  const now=new Date(),years=[now.getUTCFullYear()];
-  if(new Date(cutoff+"T00:00:00Z").getUTCFullYear()!==years[0])years.push(years[0]-1);
+  const now=new Date(),currentYear=now.getUTCFullYear();
+  const firstYear=new Date(cutoff+"T00:00:00Z").getUTCFullYear();
+  const years=[];for(let year=currentYear;year>=firstYear;year--)years.push(year);
   const pages=await Promise.all(years.map(async year=>{
-    const response=await fetch("https://3-digit-lottery.com/florida-pick-3/"+year+"/",{headers:{"User-Agent":"Mozilla/5.0 EL-BINGOSAN statistics","Accept":"text/html"},cf:{cacheTtl:900,cacheEverything:true}});
-    if(!response.ok)throw new Error("El archivo de Florida respondió "+response.status);
+    const response=await fetch("https://3-digit-lottery.com/florida-pick-3/"+year+"/",{headers:{"Accept":"text/html,application/xhtml+xml","User-Agent":"Mozilla/5.0"},cf:{cacheTtl:600,cacheEverything:true}});
+    if(!response.ok)throw new Error("El archivo de Florida respondió HTTP "+response.status);
     return {year,html:await response.text()};
   }));
   const draws=[];
   for(const {year,html} of pages){
-    const rows=html.match(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi)||[];
+    const rows=html.match(/<tr\\b[^>]*>[\\s\\S]*?<\\/tr>/gi)||[];
     for(const row of rows){
-      const cells=[...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(m=>cellText(m[1]));
-      if(cells.length<3)continue;
-      const dateMatch=cells[0].match(/^([A-Za-z]{3})\s+(\d{1,2})/);
+      const cells=[...row.matchAll(/<(?:td|th)\\b[^>]*>([\\s\\S]*?)<\\/(?:td|th)>/gi)].map(m=>cellText(m[1]));
+      const dateCell=cells.find(cell=>/[A-Za-z]{3}\\s+\\d{1,2}/.test(cell));
+      if(!dateCell)continue;
+      const dateMatch=dateCell.match(/([A-Za-z]{3})\\s+(\\d{1,2})/);
       if(!dateMatch)continue;
       const month=MONTHS[dateMatch[1].toLowerCase()],day=Number(dateMatch[2]);
-      if(month===undefined)continue;
+      if(month===undefined||day<1||day>31)continue;
       const date=new Date(Date.UTC(year,month,day)).toISOString().slice(0,10);
       if(date<cutoff||date>now.toISOString().slice(0,10))continue;
-      for(const [session,index] of [["midday",1],["evening",2]]){
-        const numberMatch=cells[index].match(/\b\d{3}\b/);
-        if(numberMatch)draws.push({date,session,number:numberMatch[0]});
+      const numbers=cells.filter(cell=>/^\\d{3}$/.test(cell));
+      if(numbers.length>=2){
+        draws.push({date,session:"midday",number:numbers[0]});
+        draws.push({date,session:"evening",number:numbers[1]});
       }
     }
   }
-  draws.sort((a,b)=>b.date.localeCompare(a.date)||(a.session==="evening"?-1:1));
-  if(!draws.length)throw new Error("No se pudieron leer sorteos recientes del archivo de Florida.");
-  return draws;
+  const unique=new Map();
+  for(const draw of draws)unique.set(draw.date+"-"+draw.session,draw);
+  const result=[...unique.values()].sort((a,b)=>b.date.localeCompare(a.date)||(a.session==="evening"?-1:1));
+  if(!result.length)throw new Error("La página de Florida respondió, pero no se reconoció su tabla de sorteos.");
+  return result;
 }
 export async function onRequestGet({request}){
   try{
