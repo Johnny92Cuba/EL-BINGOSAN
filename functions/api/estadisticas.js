@@ -69,7 +69,7 @@ async function getGeorgia(cutoff){
   const response=await fetch("https://lotterylogs.com/states/georgia/results/",{headers:{"Accept":"text/html,application/xhtml+xml","User-Agent":"Mozilla/5.0"},cf:{cacheTtl:600,cacheEverything:true}});
   if(!response.ok)throw new Error("Lottery Logs respondió HTTP "+response.status);
   const text=plainText(await response.text());
-  const rowPattern=/\\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\\s+(\\d{1,2})\\s*\\|\\s*(\\d{3}|[–—-][^|]*)\\s*\\|\\s*(\\d{3}|[–—-][^|]*)\\s*\\|\\s*(\\d{3}|[–—-][^|]*)/g;
+  const rowPattern=/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})\s+(\d{3}|[–—-])\s+(\d{3}|[–—-])\s+(\d{3}|[–—-])\b/g;
   const months={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
   const now=new Date(),draws=[];
   for(const match of text.matchAll(rowPattern)){
@@ -79,14 +79,14 @@ async function getGeorgia(cutoff){
     const date=new Date(Date.UTC(year,month,day)).toISOString().slice(0,10);
     if(date<cutoff)continue;
     ["midday","evening","night"].forEach((session,index)=>{
-      const number=match[index+4].trim();
-      if(/^\\d{3}$/.test(number))draws.push({date,session,number});
+      const number=match[index+4];
+      if(/^\d{3}$/.test(number))draws.push({date,session,number});
     });
   }
   const unique=new Map();
   for(const draw of draws)unique.set(draw.date+"-"+draw.session,draw);
   const result=[...unique.values()].sort((a,b)=>b.date.localeCompare(a.date)||["midday","evening","night"].indexOf(b.session)-["midday","evening","night"].indexOf(a.session));
-  if(!result.length)throw new Error("Lottery Logs respondió, pero no se reconocieron resultados Georgia Cash 3.");
+  if(!result.length)throw new Error("Lottery Logs respondió, pero no se reconocieron los resultados de Georgia. Comprueba el formato de la tabla.");
   return result;
 }
 
