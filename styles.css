@@ -1064,3 +1064,27 @@ footer{
   .hero{padding-top:58px}
   .vip-banner{border-radius:18px}
 }
+
+
+/* BOLAS DE LOTERÍA PARA LOS PRONÓSTICOS PÚBLICOS Y VIP */
+.numbers,.vip-number-display{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;
+  white-space:normal;
+}
+.lottery-ball{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  width:clamp(48px,6vw,66px);height:clamp(48px,6vw,66px);border-radius:50%;
+  position:relative;isolation:isolate;color:#10243a;font-size:clamp(18px,2.7vw,25px);
+  font-weight:950;letter-spacing:-.7px;line-height:1;
+  text-shadow:0 1px 0 rgba(255,255,255,.65);
+  background:radial-gradient(circle at 32% 23%,#fff 0 5%,#fff5d8 12%,#f6d98e 32%,#d5a63e 68%,#93631c 100%);
+  border:2px solid rgba(255,235,175,.95);
+  box-shadow:inset -5px -7px 12px rgba(85,48,5,.28),inset 4px 5px 10px rgba(255,255,255,.72),0 5px 12px rgba(0,0,0,.34),0 0 13px rgba(230,189,98,.16);
+}
+.lottery-ball::after{
+  content:"";position:absolute;z-index:-1;inset:5px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 0 7px rgba(255,255,255,.25);
+}
+.vip-number-display{min-height:0;padding:20px 12px;line-height:1.2;letter-spacing:normal}
+.vip-number-display .lottery-ball{width:clamp(52px,6vw,72px);height:clamp(52px,6vw,72px);font-size:clamp(20px,2.8vw,27px)}
+@media(max-width:560px){.numbers,.vip-number-display{gap:8px}.lottery-ball{width:49px;height:49px;font-size:19px}}
