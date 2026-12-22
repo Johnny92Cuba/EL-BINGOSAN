@@ -44,9 +44,9 @@ window.setInterval(refreshLiveVisits,10000);
     grid.innerHTML="";
     refresh.disabled=true;
     try{
-      const response=await fetch("/api/estadisticas?estado="+encodeURIComponent(lottery.value)+"&dias="+encodeURIComponent(period.value));
-      if(!response.ok)throw new Error("HTTP "+response.status);
+      const response=await fetch("/api/estadisticas?estado="+encodeURIComponent(lottery.value)+"&dias="+encodeURIComponent(period.value),{cache:"no-store"});
       const data=await response.json();
+      if(!response.ok)throw new Error(data.error||("HTTP "+response.status));
       if(!data.draws||!data.draws.length)throw new Error("No hay sorteos disponibles para este período.");
       const digits=data.digits;
       const hot=[...digits].sort((a,b)=>b.count-a.count).slice(0,3);
