@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function renderLotteryBalls(value) {
-    return esc(value).replace(/\d{1,4}/g, number => `<span class="lottery-ball">${number}</span>`);
+    return esc(value);
   }
 
   async function api(url = "/api/vip", options = {}) {
