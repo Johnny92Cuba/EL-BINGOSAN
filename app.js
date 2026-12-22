@@ -21,3 +21,55 @@ async function registerPageView(){
 }
 registerPageView();
 window.setInterval(refreshLiveVisits,10000);
+
+ 
+// ESTADÍSTICAS AUTOMÁTICAS DE LOTERÍA
+(function(){
+  const period=document.getElementById("statsPeriod");
+  const lottery=document.getElementById("statsLottery");
+  const grid=document.getElementById("statsGrid");
+  const notice=document.getElementById("statsNotice");
+  const updated=document.getElementById("statsUpdated");
+  const source=document.getElementById("statsSource");
+  const refresh=document.getElementById("refreshStats");
+  if(!period||!lottery||!grid||!notice)return;
+  function card(title,body){return '<article class="stats-card"><h3>'+title+'</h3>'+body+'</article>'}
+  async function loadStats(){
+    if(lottery.value!=="ny"){
+      notice.textContent="Esta fuente todavía no está conectada. No mostraremos cifras estimadas ni resultados inventados.";
+      grid.innerHTML="";
+      return;
+    }
+    notice.textContent="Consultando resultados históricos...";
+    grid.innerHTML="";
+    refresh.disabled=true;
+    try{
+      const response=await fetch("/api/estadisticas?estado=ny&dias="+encodeURIComponent(period.value));
+      if(!response.ok)throw new Error("HTTP "+response.status);
+      const data=await response.json();
+      if(!data.draws||!data.draws.length)throw new Error("No hay sorteos disponibles para este período.");
+      const digits=data.digits;
+      const hot=[...digits].sort((a,b)=>b.count-a.count).slice(0,3);
+      const cold=[...digits].sort((a,b)=>a.count-b.count).slice(0,3);
+      const overdue=[...digits].sort((a,b)=>b.missing-a.missing).slice(0,3);
+      const pairs=data.pairs.slice(0,6);
+      const digitRows=list=>list.map(x=>'<span class="stats-number"><b>'+x.digit+'</b><small>'+x.count+' apariciones</small></span>').join("");
+      grid.innerHTML=
+        card("🔥 DÍGITOS CALIENTES",'<div class="stats-numbers">'+digitRows(hot)+'</div>')+
+        card("❄️ DÍGITOS FRÍOS",'<div class="stats-numbers">'+digitRows(cold)+'</div>')+
+        card("⏳ MÁS ATRASADOS",'<div class="stats-numbers">'+overdue.map(x=>'<span class="stats-number"><b>'+x.digit+'</b><small>'+x.missing+' sorteos sin salir</small></span>').join("")+'</div>')+
+        card("🔗 PAREJAS MÁS REPETIDAS",'<div class="stats-pairs">'+(pairs.length?pairs.map(x=>'<span><b>'+x.pair+'</b> · '+x.count+'</span>').join(""):"Sin datos")+'</div>')+
+        card("📊 FRECUENCIA DE DÍGITOS",'<div class="stats-bars">'+digits.map(x=>'<div class="stats-bar-row"><b>'+x.digit+'</b><span><i style="width:'+Math.round(x.count/Math.max(1,data.maxCount)*100)+'%"></i></span><small>'+x.count+'</small></div>').join("")+'</div>')+
+        card("📅 MUESTRA ANALIZADA",'<strong class="stats-total">'+data.draws.length+'</strong><p class="stats-muted">resultados de mediodía y noche</p>');
+      notice.textContent="Estadísticas calculadas correctamente.";
+      updated.textContent="Actualizado: "+new Date(data.updatedAt).toLocaleString("es");
+      source.textContent="Fuente: "+data.source+" · "+data.draws.length+" resultados analizados.";
+    }catch(error){
+      notice.textContent="No se pudieron cargar las estadísticas. "+error.message;
+    }finally{refresh.disabled=false}
+  }
+  period.addEventListener("change",loadStats);
+  lottery.addEventListener("change",loadStats);
+  refresh.addEventListener("click",loadStats);
+  loadStats();
+})();
