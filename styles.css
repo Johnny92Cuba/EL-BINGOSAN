@@ -781,3 +781,72 @@ input:disabled{
 .stats-total{font-size:36px;color:var(--gold2)}
 .stats-disclaimer{font-size:11px;color:#929292;line-height:1.6;margin:16px 0 0}
 @media(max-width:600px){.stats-section{padding:17px}.stats-controls{align-items:stretch}.stats-controls select{flex:1}.stats-controls .outline-btn{width:100%}}
+
+
+/* ANIMACIONES PREMIUM BINGOSAN: ENTRADA, DESTELLOS Y MOVIMIENTO */
+@keyframes bingosanFadeUp{
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes bingosanGoldSweep{
+  0%{transform:translateX(-150%) skewX(-22deg);opacity:0}
+  18%{opacity:.7}
+  55%,100%{transform:translateX(250%) skewX(-22deg);opacity:0}
+}
+@keyframes bingosanLineGlow{
+  0%,100%{opacity:.65;filter:brightness(1)}
+  50%{opacity:1;filter:brightness(1.8)}
+}
+@keyframes bingosanNumberGlow{
+  0%,100%{text-shadow:0 0 5px rgba(255,240,120,.65),0 0 13px rgba(255,209,35,.35)}
+  50%{text-shadow:0 0 8px rgba(255,240,120,1),0 0 22px rgba(255,209,35,.75),0 0 34px rgba(255,190,0,.35)}
+}
+@keyframes bingosanVipAura{
+  0%,100%{box-shadow:0 12px 32px rgba(0,0,0,.48),0 0 8px rgba(214,173,82,.08)}
+  50%{box-shadow:0 14px 36px rgba(0,0,0,.5),0 0 24px rgba(255,213,74,.2)}
+}
+.hero{animation:bingosanFadeUp .85s cubic-bezier(.2,.7,.2,1) both}
+.hero-line{animation:bingosanLineGlow 3s ease-in-out infinite;position:relative;overflow:hidden}
+.hero-line::after{
+  content:"";position:absolute;top:-5px;left:0;width:35%;height:12px;
+  background:linear-gradient(90deg,transparent,#fff8d5,transparent);
+  animation:bingosanGoldSweep 3.8s ease-in-out infinite;
+}
+.tabs{animation:bingosanFadeUp .7s .12s both}
+.forecast{
+  animation:bingosanFadeUp .65s both;
+  animation-delay:calc(var(--card-index,0)*.09s);
+}
+.forecast::after,.vip-forecast-card::before{
+  content:"";position:absolute;top:0;bottom:0;left:0;width:38%;height:100%;
+  pointer-events:none;
+  background:linear-gradient(105deg,transparent,rgba(255,239,177,.12),transparent);
+  transform:translateX(-150%) skewX(-22deg);
+  animation:bingosanGoldSweep 6s ease-in-out infinite;
+}
+.forecast:hover::after,.vip-forecast-card:hover::before{animation-duration:1.4s}
+.forecast .numbers{animation:bingosanNumberGlow 4s ease-in-out infinite}
+.vip-forecast-card{animation:bingosanFadeUp .7s both,bingosanVipAura 5s ease-in-out 1s infinite}
+.vip-number-display{animation:bingosanNumberGlow 3.8s ease-in-out infinite}
+.stats-card{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.stats-card:hover{
+  transform:translateY(-4px);
+  border-color:#ffe08a;
+  box-shadow:0 0 20px rgba(214,173,82,.16);
+}
+.visit-counter{animation:bingosanFadeUp .7s both}
+.visit-counter strong{animation:bingosanNumberGlow 3s ease-in-out infinite}
+@media(hover:hover){
+  .forecast:hover .numbers,.vip-forecast-card:hover .vip-number-display{
+    transform:scale(1.035);
+    transition:transform .3s ease;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .hero,.tabs,.forecast,.vip-forecast-card,.visit-counter,
+  .hero-line,.hero-line::after,.forecast::after,.vip-forecast-card::before,
+  .forecast .numbers,.vip-number-display,.visit-counter strong{
+    animation:none!important;
+  }
+  .stats-card,.forecast .numbers,.vip-number-display{transition:none!important}
+}
