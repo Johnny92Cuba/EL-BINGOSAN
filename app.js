@@ -53,8 +53,11 @@ window.setInterval(refreshLiveVisits,10000);
       const cold=[...digits].sort((a,b)=>a.count-b.count).slice(0,3);
       const overdue=[...digits].sort((a,b)=>b.missing-a.missing).slice(0,3);
       const pairs=data.pairs.slice(0,6);
+      const topNumbers=Array.isArray(data.topNumbers)?data.topNumbers:[];
+      const topNumbersHtml=topNumbers.length?'<div class="stats-numbers stats-top-picks">'+topNumbers.map((x,i)=>'<span class="stats-number"><small>#'+(i+1)+'</small><b>'+x.number+'</b><small>'+x.count+' veces</small></span>').join("")+'</div>':'<p class="stats-muted">Todavía no hay suficientes datos.</p>';
       const digitRows=list=>list.map(x=>'<span class="stats-number"><b>'+x.digit+'</b><small>'+x.count+' apariciones</small></span>').join("");
       grid.innerHTML=
+        card("⭐ 5 NÚMEROS DESTACADOS · POR FRECUENCIA",topNumbersHtml)+
         card("🔥 DÍGITOS CALIENTES",'<div class="stats-numbers">'+digitRows(hot)+'</div>')+
         card("❄️ DÍGITOS FRÍOS",'<div class="stats-numbers">'+digitRows(cold)+'</div>')+
         card("⏳ MÁS ATRASADOS",'<div class="stats-numbers">'+overdue.map(x=>'<span class="stats-number"><b>'+x.digit+'</b><small>'+x.missing+' sorteos sin salir</small></span>').join("")+'</div>')+
