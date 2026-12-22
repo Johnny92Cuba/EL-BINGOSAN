@@ -1088,3 +1088,61 @@ footer{
 .vip-number-display{min-height:0;padding:20px 12px;line-height:1.2;letter-spacing:normal}
 .vip-number-display .lottery-ball{width:clamp(52px,6vw,72px);height:clamp(52px,6vw,72px);font-size:clamp(20px,2.8vw,27px)}
 @media(max-width:560px){.numbers,.vip-number-display{gap:8px}.lottery-ball{width:49px;height:49px;font-size:19px}}
+
+
+/* ORGANIZACIÓN COMPACTA DE LAS BOLAS Y DESTELLO PARA DECENA / TERMINAL */
+.forecast{
+  padding:19px 17px;
+}
+.forecast .numbers,
+.vip-number-display{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:7px 8px;
+  max-width:100%;
+  padding:13px 8px;
+  line-height:1.2;
+  overflow-wrap:normal;
+}
+.lottery-ball{
+  width:clamp(43px,5vw,54px);
+  height:clamp(43px,5vw,54px);
+  font-size:clamp(17px,2.2vw,21px);
+  margin:0;
+}
+.vip-number-display .lottery-ball{
+  width:clamp(45px,5vw,57px);
+  height:clamp(45px,5vw,57px);
+  font-size:clamp(18px,2.3vw,22px);
+}
+.forecast-decena-terminal h3,
+.forecast-decena-terminal .vip-forecast-heading h3{
+  color:#fff0a8;
+  text-shadow:0 0 7px rgba(255,226,130,.95),0 0 16px rgba(255,194,45,.72),0 0 30px rgba(255,177,25,.38);
+  animation:bingosanDecenaGlow 2.2s ease-in-out infinite;
+}
+.forecast-decena-terminal .tag,
+.forecast-decena-terminal .vip-state-tag{
+  border-color:#ffe18a;
+  color:#fff0b8;
+  box-shadow:0 0 9px rgba(255,211,86,.35),inset 0 0 8px rgba(255,211,86,.10);
+}
+.forecast-decena-terminal .lottery-ball{
+  border-color:#fff0b2;
+  box-shadow:inset -4px -6px 10px rgba(85,48,5,.24),inset 4px 5px 10px rgba(255,255,255,.78),0 4px 10px rgba(0,0,0,.32),0 0 16px rgba(255,211,86,.34),0 0 27px rgba(255,211,86,.16);
+}
+@keyframes bingosanDecenaGlow{
+  0%,100%{filter:brightness(1);text-shadow:0 0 6px rgba(255,226,130,.72),0 0 14px rgba(255,194,45,.48)}
+  50%{filter:brightness(1.3);text-shadow:0 0 10px #fff0a8,0 0 23px rgba(255,194,45,.9),0 0 38px rgba(255,177,25,.55)}
+}
+@media(max-width:560px){
+  .forecast{padding:16px 12px}
+  .forecast .numbers,.vip-number-display{gap:6px;padding:10px 4px}
+  .lottery-ball{width:43px;height:43px;font-size:17px}
+  .vip-number-display .lottery-ball{width:44px;height:44px;font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .forecast-decena-terminal h3,.forecast-decena-terminal .vip-forecast-heading h3{animation:none}
+}
