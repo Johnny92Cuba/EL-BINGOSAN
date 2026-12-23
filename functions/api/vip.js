@@ -41,6 +41,38 @@ async function tables(env) {
       expires_at TEXT NOT NULL
     )
   `).run();
+
+  await env.DB.prepare(`
+    CREATE TABLE IF NOT EXISTS bingosan_migrations (
+      id TEXT PRIMARY KEY,
+      applied_at TEXT DEFAULT CURRENT_TIMESTAMP
+    )
+  `).run();
+}
+
+async function replaceVipForecastFor20261223(env) {
+  const migrationId = "vip-forecast-2026-12-23";
+  const applied = await env.DB.prepare(
+    "SELECT id FROM bingosan_migrations WHERE id = ?"
+  ).bind(migrationId).first();
+
+  if (applied) return;
+
+  await env.DB.batch([
+    env.DB.prepare("DELETE FROM pronosticos WHERE tipo = 'vip'"),
+    env.DB.prepare(
+      "INSERT INTO pronosticos (fecha, estado, categoria, numeros, tipo) VALUES (?, ?, ?, ?, 'vip')"
+    ).bind("2026-12-23", "Florida", "Números", "12-21-50-28-53"),
+    env.DB.prepare(
+      "INSERT INTO pronosticos (fecha, estado, categoria, numeros, tipo) VALUES (?, ?, ?, ?, 'vip')"
+    ).bind("2026-12-23", "Georgia", "Números", "12-21-50-28-53"),
+    env.DB.prepare(
+      "INSERT INTO pronosticos (fecha, estado, categoria, numeros, tipo) VALUES (?, ?, ?, ?, 'vip')"
+    ).bind("2026-12-23", "New York", "Números", "12-21-50-28-53"),
+    env.DB.prepare(
+      "INSERT INTO bingosan_migrations (id) VALUES (?)"
+    ).bind(migrationId)
+  ]);
 }
 
 function randomToken() {
@@ -148,6 +180,8 @@ export async function onRequestGet({ request, env }) {
         error: "Sesión vencida o membresía inactiva."
       }, 401);
     }
+
+    await replaceVipForecastFor20261223(env);
 
     const { results } = await env.DB.prepare(`
       SELECT id, fecha, estado, categoria, numeros, creado_en
