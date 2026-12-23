@@ -2087,3 +2087,41 @@ footer{
   .hero::before,.hero::after,.hero-line,#feed .forecast,#feed .forecast::before,
   .tabs .tab.active,.vip-banner::after{animation:none!important}
 }
+
+
+/* ACCESO ANIMADO Y PANEL DE DECENA / TERMINAL DEL DÍA */
+.daily-pick-access{margin:24px 0 12px;text-align:center}
+.daily-pick-access button{
+  width:100%;max-width:560px;min-height:60px;padding:16px 20px;
+  border:1px solid #45d4ff;border-radius:14px;
+  background:linear-gradient(110deg,#15101d,#10202b,#24101b);
+  color:#fff;font-size:clamp(15px,3vw,18px);font-weight:1000;
+  letter-spacing:.7px;cursor:pointer;
+  box-shadow:0 0 14px rgba(45,212,255,.22),0 0 25px rgba(255,45,85,.12);
+  animation:dailyPickPulse 3s ease-in-out infinite;
+  transition:transform .25s,box-shadow .25s;
+}
+.daily-pick-access button:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(45,212,255,.42),0 0 30px rgba(255,45,85,.2)}
+.daily-pick-panel{
+  margin:12px 0 28px;padding:22px 16px;text-align:center;
+  border:1px solid rgba(69,212,255,.65);border-radius:16px;
+  background:radial-gradient(ellipse at top,rgba(45,212,255,.15),transparent 55%),linear-gradient(145deg,#141321,#080b12);
+  box-shadow:0 0 25px rgba(45,212,255,.16),inset 0 0 25px rgba(255,45,85,.045);
+  animation:dailyPickReveal .45s ease-out both;
+}
+.daily-pick-panel[hidden]{display:none}
+.daily-pick-panel h2{margin:8px 0;color:#fff;font-size:clamp(23px,5vw,32px);letter-spacing:1px}
+.daily-pick-date{margin:8px 0 18px;color:#8de8ff;font-weight:900;letter-spacing:1.5px}
+.daily-pick-values{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.daily-pick-value{
+  min-width:118px;padding:12px 22px;border:1px solid #45d4ff;border-radius:13px;
+  background:linear-gradient(145deg,rgba(45,212,255,.12),rgba(255,45,85,.08),#090b12);
+  box-shadow:inset 0 0 18px rgba(45,212,255,.08),0 0 18px rgba(45,212,255,.12)
+}
+.daily-pick-value span{display:block;color:#b8efff;font-size:12px;font-weight:900;letter-spacing:2px}
+.daily-pick-value strong{display:block;margin-top:3px;color:#fff;font-size:clamp(48px,10vw,66px);line-height:1.1;text-shadow:0 0 12px #2dd4ff,0 0 25px rgba(255,45,85,.35)}
+.daily-pick-footer{margin:18px 0 5px;color:#f2d477;font-size:12px;font-weight:900;letter-spacing:1.2px}
+.daily-pick-panel small{color:#aaa}
+@keyframes dailyPickPulse{0%,100%{filter:brightness(.95);box-shadow:0 0 12px rgba(45,212,255,.18),0 0 20px rgba(255,45,85,.08)}50%{filter:brightness(1.2);box-shadow:0 0 23px rgba(45,212,255,.42),0 0 30px rgba(255,45,85,.2)}}
+@keyframes dailyPickReveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.daily-pick-access button,.daily-pick-panel{animation:none!important}}
