@@ -1584,12 +1584,19 @@ section[aria-label="Resultado Georgia tarde"]:hover{
 .zelle-support-banner .zelle-support-copy p{color:#57365e!important;margin:0 auto;max-width:650px}
 .zelle-showcase{
   display:grid;
-  grid-template-columns:minmax(260px,560px);
+  grid-template-columns:minmax(0,1fr) minmax(280px,1fr);
   align-items:center;
   gap:clamp(14px,3vw,28px);
   width:100%;
-  max-width:820px;
+  max-width:1040px;
   margin:0 auto;
+}
+.zelle-flamingo-art img{
+  width:100%;
+  max-width:100%;
+  max-height:340px;
+  border-radius:18px;
+  object-fit:contain;
 }
 .zelle-flamingo-art{
   min-height:245px;
