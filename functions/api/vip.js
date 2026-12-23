@@ -51,7 +51,7 @@ async function tables(env) {
 }
 
 async function replaceVipForecastFor20261223(env) {
-  const migrationId = "vip-forecast-2026-12-23";
+  const migrationId = "vip-forecast-2026-12-23-single";
   const applied = await env.DB.prepare(
     "SELECT id FROM bingosan_migrations WHERE id = ?"
   ).bind(migrationId).first();
@@ -62,13 +62,7 @@ async function replaceVipForecastFor20261223(env) {
     env.DB.prepare("DELETE FROM pronosticos WHERE tipo = 'vip'"),
     env.DB.prepare(
       "INSERT INTO pronosticos (fecha, estado, categoria, numeros, tipo) VALUES (?, ?, ?, ?, 'vip')"
-    ).bind("2026-12-23", "Florida", "Números", "12-21-50-28-53"),
-    env.DB.prepare(
-      "INSERT INTO pronosticos (fecha, estado, categoria, numeros, tipo) VALUES (?, ?, ?, ?, 'vip')"
-    ).bind("2026-12-23", "Georgia", "Números", "12-21-50-28-53"),
-    env.DB.prepare(
-      "INSERT INTO pronosticos (fecha, estado, categoria, numeros, tipo) VALUES (?, ?, ?, ?, 'vip')"
-    ).bind("2026-12-23", "New York", "Números", "12-21-50-28-53"),
+    ).bind("2026-12-23", "Florida · Georgia · New York", "Pronóstico del día", "12-21-50-28-53"),
     env.DB.prepare(
       "INSERT INTO bingosan_migrations (id) VALUES (?)"
     ).bind(migrationId)
