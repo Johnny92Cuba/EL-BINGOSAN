@@ -46,8 +46,13 @@
     <div class="hero-line"></div>
     <small>La visión y la suposición de Johnny92</small>
 
-    <!-- GIF ANIMADO JOHNNY92 -->
-    <div style="text-align:center;margin:25px auto;">
+    <!-- GIF ANIMADO JOHNNY92 CON MONEDAS Y BILLETES -->
+    <div style="display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,28px);width:100%;margin:25px auto;overflow:hidden;">
+      <div aria-hidden="true" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.5vw,24px);font-size:clamp(27px,5vw,48px);line-height:1;filter:drop-shadow(0 0 9px rgba(230,189,98,.55));animation:moneyFloat 3s ease-in-out infinite;">
+        <span style="transform:rotate(-16deg);">💵</span>
+        <span style="transform:rotate(12deg);">🪙</span>
+        <span style="transform:rotate(-8deg);">💸</span>
+      </div>
       <img
         src="/johnny92_bingosan.gif"
         alt="Johnny92 - EL BINGOSAN"
@@ -55,13 +60,26 @@
         style="
           display:block;
           width:260px;
-          max-width:85%;
+          max-width:62%;
           height:auto;
-          margin:0 auto;
+          margin:0;
           border-radius:18px;
           filter:drop-shadow(0 0 15px #d6ad52);
+          flex:0 1 260px;
         ">
+      <div aria-hidden="true" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.5vw,24px);font-size:clamp(27px,5vw,48px);line-height:1;filter:drop-shadow(0 0 9px rgba(230,189,98,.55));animation:moneyFloat 3s ease-in-out infinite .8s;">
+        <span style="transform:rotate(14deg);">🪙</span>
+        <span style="transform:rotate(-10deg);">💸</span>
+        <span style="transform:rotate(9deg);">💵</span>
+      </div>
     </div>
+    <style>
+      @keyframes moneyFloat{
+        0%,100%{transform:translateY(0) rotate(0)}
+        50%{transform:translateY(-8px) rotate(3deg)}
+      }
+      @media(prefers-reduced-motion:reduce){.hero [aria-hidden="true"]{animation:none!important}}
+    </style>
   </section>
 
   <nav class="tabs" aria-label="Estados">
