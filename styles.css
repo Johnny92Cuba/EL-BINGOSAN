@@ -1694,3 +1694,64 @@ section[aria-label="Resultado Georgia tarde"]:hover{
 @media(prefers-reduced-motion:reduce){
   .zelle-copy-button{transition:none}
 }
+
+
+/* APOYO BINGOSAN — VERSION COMPACTA */
+.zelle-support-banner{
+  padding:14px 18px;
+  gap:10px;
+  border-radius:18px;
+}
+.zelle-support-banner .zelle-support-copy .eyebrow{font-size:11px}
+.zelle-support-banner .zelle-support-copy h2{
+  font-size:clamp(21px,2.8vw,30px);
+  margin:3px 0;
+}
+.zelle-support-banner .zelle-support-copy p{
+  font-size:13px;
+  line-height:1.35;
+}
+.zelle-showcase{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  max-width:780px;
+  gap:12px;
+}
+.zelle-flamingo-art{
+  min-height:165px;
+  border-radius:16px;
+}
+.zelle-flamingo-art img{
+  width:min(100%,230px);
+  max-height:165px;
+}
+.zelle-donation-panel{
+  padding:13px!important;
+  border-radius:16px!important;
+}
+.zelle-brand{
+  font-size:27px;
+  gap:7px;
+  margin-bottom:7px;
+}
+.zelle-brand-mark{
+  width:38px;
+  height:38px;
+  border-radius:11px;
+  font-size:27px;
+}
+.zelle-panel-title{font-size:12px;margin-bottom:5px!important}
+.zelle-phone{
+  margin:6px 0 9px!important;
+  padding:7px 9px;
+  font-size:clamp(18px,2.2vw,23px)!important;
+}
+.zelle-copy-button{padding:10px 14px;font-size:13px}
+.zelle-copy-message{margin-top:7px!important;font-size:11px!important}
+.zelle-thanks{margin-top:7px!important;font-size:12px}
+@media(max-width:620px){
+  .zelle-support-banner{padding:12px;gap:9px}
+  .zelle-showcase{grid-template-columns:1fr;gap:9px}
+  .zelle-flamingo-art{min-height:125px}
+  .zelle-flamingo-art img{max-height:125px;width:min(78%,190px)}
+  .zelle-donation-panel{padding:12px!important}
+}
