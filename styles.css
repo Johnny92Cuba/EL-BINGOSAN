@@ -1869,3 +1869,140 @@ section[aria-label="Resultado Florida"] p{margin:8px 0 0!important;font-size:10p
     padding:8px 11px;
   }
 }
+
+
+/* JOHNNY92 — CAPA FUTURISTA: CORES, EFEITOS E ANIMACOES (CSS APENAS) */
+/* Se conserva la estructura, el contenido y el comportamiento existentes. */
+body{
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(255,45,85,.13),transparent 32%),
+    radial-gradient(ellipse at 88% 28%,rgba(45,212,255,.12),transparent 34%),
+    radial-gradient(ellipse at 50% 100%,rgba(79,124,255,.10),transparent 42%),
+    #050608;
+}
+.top{
+  border-bottom:1px solid rgba(45,212,255,.28);
+  background:linear-gradient(110deg,rgba(5,7,13,.97),rgba(13,10,19,.94),rgba(5,10,18,.97));
+  box-shadow:0 8px 28px rgba(0,0,0,.24),0 1px 18px rgba(45,212,255,.07);
+}
+.brand span{
+  color:#45d4ff;
+  text-shadow:0 0 8px rgba(45,212,255,.8),0 0 22px rgba(45,212,255,.35);
+}
+.admin-link{
+  border-color:rgba(45,212,255,.42);
+  box-shadow:inset 0 0 12px rgba(45,212,255,.04);
+}
+.admin-link:hover{
+  background:linear-gradient(110deg,#ff2d55,#2dd4ff);
+  color:#050608;
+  box-shadow:0 0 12px rgba(45,212,255,.55),0 0 25px rgba(255,45,85,.22);
+}
+.hero{
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 0,rgba(45,212,255,.10),transparent 55%),
+    radial-gradient(ellipse at 12% 55%,rgba(255,45,85,.08),transparent 38%);
+}
+.hero::before,.hero::after{
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  z-index:-1;
+}
+.hero::before{
+  inset:12% 4%;
+  border:1px solid rgba(45,212,255,.10);
+  border-radius:28px;
+  box-shadow:inset 0 0 34px rgba(45,212,255,.045),0 0 32px rgba(255,45,85,.05);
+  animation:johnnyHoloBreath 5s ease-in-out infinite;
+}
+.hero::after{
+  top:0;bottom:0;left:-45%;width:34%;
+  background:linear-gradient(100deg,transparent,rgba(45,212,255,.07),rgba(255,45,85,.055),transparent);
+  transform:skewX(-18deg);
+  animation:johnnyScanSweep 9s ease-in-out infinite;
+}
+.hero h1 em{
+  color:#45d4ff;
+  text-shadow:0 0 8px rgba(45,212,255,.72),0 0 24px rgba(45,212,255,.32),0 0 38px rgba(255,45,85,.15);
+}
+.hero-line{
+  background:linear-gradient(90deg,transparent,#ff2d55,#2dd4ff,transparent);
+  box-shadow:0 0 12px rgba(45,212,255,.65),0 0 24px rgba(255,45,85,.22);
+}
+.eyebrow{
+  color:#65ddff;
+  text-shadow:0 0 10px rgba(45,212,255,.4);
+}
+.tabs .tab,.tabs .outline-btn{
+  border-color:rgba(45,212,255,.28);
+  box-shadow:inset 0 0 14px rgba(45,212,255,.035);
+}
+.tabs .tab.active{
+  background:linear-gradient(115deg,#ff2d55,#4f7cff 58%,#2dd4ff);
+  color:#fff;
+  box-shadow:0 0 12px rgba(45,212,255,.35),0 0 25px rgba(255,45,85,.18);
+}
+#feed .forecast{
+  border-color:rgba(45,212,255,.24);
+  background:
+    radial-gradient(ellipse at 100% 0,rgba(45,212,255,.10),transparent 48%),
+    linear-gradient(145deg,rgba(18,22,34,.98),rgba(8,10,17,.98));
+  box-shadow:0 12px 35px rgba(0,0,0,.34),inset 0 0 22px rgba(45,212,255,.025);
+}
+#feed .forecast::before{
+  background:linear-gradient(90deg,transparent,#ff2d55,#2dd4ff,transparent);
+  box-shadow:0 0 13px rgba(45,212,255,.55);
+}
+#feed .forecast:hover{
+  border-color:rgba(45,212,255,.72);
+  box-shadow:0 15px 35px rgba(0,0,0,.5),0 0 18px rgba(45,212,255,.20),0 0 28px rgba(255,45,85,.10);
+}
+#feed .forecast h3{
+  color:#8de8ff;
+  text-shadow:0 0 12px rgba(45,212,255,.24);
+}
+.vip-banner{
+  border-color:rgba(45,212,255,.34);
+  background:
+    radial-gradient(circle at 92% 10%,rgba(45,212,255,.12),transparent 34%),
+    radial-gradient(circle at 5% 100%,rgba(255,45,85,.10),transparent 36%),
+    linear-gradient(115deg,#111321,#0a0d16 58%,#10101a);
+  box-shadow:0 12px 38px rgba(0,0,0,.32),0 0 20px rgba(45,212,255,.055);
+}
+.vip-banner:hover{
+  border-color:rgba(45,212,255,.7);
+  box-shadow:0 18px 42px rgba(0,0,0,.35),0 0 24px rgba(45,212,255,.16),0 0 28px rgba(255,45,85,.08);
+}
+.vip-banner::after{
+  background:linear-gradient(105deg,transparent,rgba(45,212,255,.14),rgba(255,45,85,.10),transparent);
+}
+.visit-counter{
+  border-color:rgba(45,212,255,.42);
+  background:
+    radial-gradient(circle at 50% 0,rgba(45,212,255,.14),transparent 65%),
+    linear-gradient(145deg,#141724,#090b12);
+  box-shadow:0 0 22px rgba(45,212,255,.08),inset 0 0 18px rgba(45,212,255,.035);
+}
+.visit-counter-label,.visit-counter strong{
+  color:#8de8ff;
+  text-shadow:0 0 12px rgba(45,212,255,.4),0 0 24px rgba(45,212,255,.18);
+}
+footer{
+  border-top-color:rgba(45,212,255,.22);
+  background:linear-gradient(90deg,#08090e,#10101a,#08090e);
+}
+@keyframes johnnyHoloBreath{
+  0%,100%{opacity:.42;box-shadow:inset 0 0 24px rgba(45,212,255,.025),0 0 18px rgba(255,45,85,.025)}
+  50%{opacity:.9;box-shadow:inset 0 0 36px rgba(45,212,255,.08),0 0 28px rgba(45,45,255,.10)}
+}
+@keyframes johnnyScanSweep{
+  0%,18%{left:-45%;opacity:0}
+  28%{opacity:1}
+  58%,100%{left:120%;opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero::before,.hero::after{animation:none!important}
+}
