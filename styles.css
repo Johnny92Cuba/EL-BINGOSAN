@@ -1755,3 +1755,51 @@ section[aria-label="Resultado Georgia tarde"]:hover{
   .zelle-flamingo-art img{max-height:125px;width:min(78%,190px)}
   .zelle-donation-panel{padding:12px!important}
 }
+
+
+/* RESULTADO GEORGIA TARDE — FORMATO COMPACTO */
+section[aria-label="Resultado Georgia tarde"]{
+  margin:14px 0!important;
+  padding:12px 12px!important;
+  border-radius:12px!important;
+  box-shadow:0 0 14px rgba(214,173,82,.14)!important;
+}
+section[aria-label="Resultado Georgia tarde"] > .eyebrow{
+  font-size:10px!important;
+  letter-spacing:.7px!important;
+}
+section[aria-label="Resultado Georgia tarde"] h2{
+  margin:5px 0 9px!important;
+  font-size:17px!important;
+}
+section[aria-label="Resultado Georgia tarde"] > div{
+  gap:7px!important;
+}
+section[aria-label="Resultado Georgia tarde"] strong[aria-label="Pick 3: 215"]{
+  min-width:82px!important;
+  padding:8px 12px!important;
+  border-radius:9px!important;
+  font-size:clamp(30px,6vw,40px)!important;
+  letter-spacing:2px!important;
+  box-shadow:0 0 15px rgba(230,195,106,.35)!important;
+}
+section[aria-label="Resultado Georgia tarde"] > div > span:not([aria-hidden="true"]){
+  padding:7px 10px!important;
+  border-radius:8px!important;
+  font-size:clamp(19px,4vw,25px)!important;
+  letter-spacing:2px!important;
+}
+section[aria-label="Resultado Georgia tarde"] > div > span[aria-hidden="true"]{
+  font-size:19px!important;
+}
+section[aria-label="Resultado Georgia tarde"] p{
+  margin:8px 0 0!important;
+  font-size:10px!important;
+}
+@media(max-width:480px){
+  section[aria-label="Resultado Georgia tarde"]{padding:10px 8px!important}
+  section[aria-label="Resultado Georgia tarde"] strong[aria-label="Pick 3: 215"]{
+    min-width:72px!important;
+    padding:7px 9px!important;
+  }
+}
