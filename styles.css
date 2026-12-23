@@ -1584,7 +1584,7 @@ section[aria-label="Resultado Georgia tarde"]:hover{
 .zelle-support-banner .zelle-support-copy p{color:#57365e!important;margin:0 auto;max-width:650px}
 .zelle-showcase{
   display:grid;
-  grid-template-columns:minmax(180px,.9fr) minmax(260px,1.1fr);
+  grid-template-columns:minmax(260px,560px);
   align-items:center;
   gap:clamp(14px,3vw,28px);
   width:100%;
