@@ -1392,3 +1392,99 @@ footer{
     50%{transform:translateY(-5px)}
   }
 }
+
+
+/* EFECTOS INDIVIDUALES PARA CADA SECCION - BINGOSAN GOLD */
+@keyframes bingosanSectionRise{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes bingosanSectionHalo{
+  0%,100%{box-shadow:0 14px 34px rgba(0,0,0,.24),0 0 0 rgba(230,189,98,0)}
+  50%{box-shadow:0 18px 40px rgba(0,0,0,.30),0 0 22px rgba(230,189,98,.13)}
+}
+@keyframes bingosanSectionShine{
+  0%{transform:translateX(-160%) skewX(-20deg);opacity:0}
+  20%{opacity:.55}
+  60%,100%{transform:translateX(260%) skewX(-20deg);opacity:0}
+}
+@keyframes bingosanResultPulse{
+  0%,100%{filter:brightness(1);transform:scale(1)}
+  50%{filter:brightness(1.08);transform:scale(1.012)}
+}
+@keyframes bingosanStatsEnter{
+  from{opacity:0;transform:translateY(14px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.hero{animation:bingosanSectionRise .8s cubic-bezier(.2,.7,.2,1) both}
+.tabs{animation:bingosanSectionRise .65s .08s both}
+.section-head{animation:bingosanSectionRise .65s .14s both}
+#feed .forecast{animation:bingosanSectionRise .65s both;animation-delay:calc(var(--card-index,0)*.08s)}
+section[aria-label="Resultado Georgia tarde"]{
+  position:relative;isolation:isolate;overflow:hidden;
+  animation:bingosanResultPulse 5s ease-in-out 1s infinite;
+  transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+}
+section[aria-label="Resultado Georgia tarde"]:hover{
+  transform:translateY(-4px);
+  border-color:#ffe8a6!important;
+  box-shadow:0 0 28px rgba(230,189,98,.28)!important;
+}
+.stats-section:not([hidden]){
+  animation:bingosanStatsEnter .55s ease both;
+}
+.vip-banner{
+  position:relative;isolation:isolate;overflow:hidden;
+  transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+.vip-banner::after{
+  content:"";position:absolute;z-index:0;top:0;bottom:0;left:0;width:32%;
+  pointer-events:none;
+  background:linear-gradient(105deg,transparent,rgba(255,239,177,.10),transparent);
+  transform:translateX(-160%) skewX(-20deg);
+}
+.vip-banner:hover{
+  transform:translateY(-4px);
+  border-color:rgba(255,225,138,.82);
+  box-shadow:0 20px 42px rgba(0,0,0,.32),0 0 23px rgba(230,189,98,.13);
+}
+.vip-banner:hover::after{animation:bingosanSectionShine 1.2s ease}
+.vip-banner > *{position:relative;z-index:1}
+#toggleStats,#toggleCharada{
+  position:relative;isolation:isolate;overflow:hidden;
+  transition:transform .25s ease,box-shadow .25s ease,filter .25s ease;
+}
+#toggleStats::after,#toggleCharada::after{
+  content:"";position:absolute;top:-30%;bottom:-30%;left:-65%;width:38%;
+  pointer-events:none;transform:skewX(-22deg);
+  background:linear-gradient(90deg,transparent,rgba(255,245,205,.38),transparent);
+}
+#toggleStats:hover,#toggleCharada:hover{
+  transform:translateY(-3px);
+  filter:brightness(1.12);
+  box-shadow:0 0 24px rgba(230,189,98,.28);
+}
+#toggleStats:hover::after,#toggleCharada:hover::after{
+  left:130%;transition:left .7s ease;
+}
+.visit-counter{
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.visit-counter:hover{
+  transform:translateY(-3px);
+  box-shadow:0 0 25px rgba(230,189,98,.20);
+}
+@media(hover:none){
+  .vip-banner:hover,section[aria-label="Resultado Georgia tarde"]:hover,
+  #toggleStats:hover,#toggleCharada:hover,.visit-counter:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero,.tabs,.section-head,#feed .forecast,
+  section[aria-label="Resultado Georgia tarde"],.stats-section:not([hidden]){
+    animation:none!important;
+  }
+  .vip-banner,.vip-banner::after,#toggleStats,#toggleCharada,
+  #toggleStats::after,#toggleCharada::after,.visit-counter{
+    transition:none!important;animation:none!important;
+  }
+}
