@@ -1803,3 +1803,41 @@ section[aria-label="Resultado Georgia tarde"] p{
     padding:7px 9px!important;
   }
 }
+
+
+/* ENCABEZADO PRINCIPAL: MARCA ARRIBA Y ACCESOS DEBAJO */
+.top{
+  min-height:0;
+  padding:14px 20px 13px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+}
+.top > .brand{
+  display:block;
+  width:100%;
+  text-align:center;
+  line-height:1.25;
+}
+.top > div{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
+@media(max-width:560px){
+  .top{
+    min-height:0;
+    padding:12px 12px 11px;
+    gap:10px;
+  }
+  .top > .brand{font-size:16px}
+  .top > div{gap:8px}
+  .top .admin-link{
+    font-size:11px;
+    padding:8px 11px;
+  }
+}
