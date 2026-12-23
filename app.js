@@ -5,6 +5,31 @@ function renderLotteryBalls(value){return esc(value)}
 async function load(){feed.innerHTML='<div class="empty">Cargando pronósticos...</div>';try{const r=await fetch("/api/pronosticos");if(!r.ok)throw Error("HTTP "+r.status);const data=await r.json();const items=(Array.isArray(data)?data:data.pronosticos||[]).filter(x=>x.tipo!=="vip"&&(selected==="todos"||x.estado===selected||x.categoria_estado===selected));document.getElementById("updated").textContent=items.length+" publicaciones";feed.innerHTML=items.length?items.map(x=>{const isQuincenal=/quincenal/i.test(String(x.categoria||""));return `<article class="forecast ${/decena|terminal/i.test(String(x.categoria||"")+" "+String(x.numeros||""))?"forecast-decena-terminal":""}"><span class="tag">${esc(x.estado||x.loteria||"Lotería")}</span><h3>${isQuincenal?"NÚMEROS A JUGAR DEL 16 AL 31 DE DICIEMBRE":esc(x.categoria)}</h3>${isQuincenal?'<a href="/assets/IMG-20261216-WA0155(1).jpg" target="_blank" rel="noopener noreferrer" aria-label="Abrir imagen del Pronóstico Quincenal" style="display:inline-flex;align-items:center;justify-content:center;margin:14px auto;padding:14px 24px;border:1px solid #e6bd62;border-radius:10px;background:linear-gradient(135deg,#b9852e,#ffe7a0,#c99a43);color:#17243a;font-weight:900;text-decoration:none;box-shadow:0 0 18px rgba(230,189,98,.25);">📅 VER PRONÓSTICO QUINCENAL</a>':'<div class="numbers">'+renderLotteryBalls(x.numeros)+'</div>'}<p class="meta">${esc(x.fecha||"")}</p></article>`}).join(""):'<div class="empty">Todavía no hay pronósticos públicos publicados.</div>'}catch(e){feed.innerHTML='<div class="empty">No se pudieron cargar los pronósticos. Revisa la conexión con la API.</div>'}}
 load();
 
+// RESULTADOS: OCULTAR AUTOMATICAMENTE 6 HORAS DESPUES DE SU PUBLICACION
+(function(){
+  const SIX_HOURS = 6 * 60 * 60 * 1000;
+  function expireResultCards(){
+    document.querySelectorAll('section[aria-label^="Resultado "]').forEach(card=>{
+      if(card.dataset.expiryConfigured === "true") return;
+      card.dataset.expiryConfigured = "true";
+      const publishedAt = Number(card.dataset.publishedAt);
+      if(!Number.isFinite(publishedAt) || publishedAt <= 0) return;
+      const remaining = publishedAt + SIX_HOURS - Date.now();
+      if(remaining <= 0){
+        card.remove();
+        return;
+      }
+      window.setTimeout(()=>card.remove(), remaining);
+    });
+  }
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", expireResultCards, {once:true});
+  } else {
+    expireResultCards();
+  }
+})();
+
+
 // CONTADOR DE VISITAS EN VIVO (páginas vistas)
 const liveVisits=document.getElementById("liveVisits");
 async function refreshLiveVisits(){
