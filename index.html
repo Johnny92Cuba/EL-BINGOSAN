@@ -32,6 +32,10 @@
     window.OneSignalDeferred.push(async function(OneSignal) {
       await OneSignal.init({
         appId: "58c2371f-2d98-42a4-b6d4-ea121fd27fe1",
+        notifyButton: {
+          enable: true,
+          position: "bottom-left"
+        },
         serviceWorkerPath: "push/onesignal/OneSignalSDKWorker.js",
         serviceWorkerParam: { scope: "/push/onesignal/" }
       });
