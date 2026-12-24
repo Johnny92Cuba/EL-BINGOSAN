@@ -2174,3 +2174,9 @@ footer{
 .result-number-separator{color:rgba(255,255,255,.55);font-size:clamp(17px,3vw,22px);font-weight:700}
 .result-other-numbers{color:#d6dbe3;font-size:clamp(19px,3.8vw,25px);font-weight:800;letter-spacing:1px}
 @media(max-width:520px){.result-pick3{font-size:clamp(31px,8vw,39px)}.result-other-numbers{font-size:clamp(17px,4.5vw,22px)}}
+
+
+/* Identidad visual de cada lotería en resultados oficiales */
+.result-lottery{display:inline-flex;align-items:center;gap:8px}
+.result-lottery-logo{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:linear-gradient(145deg,#fff,#e8e4d8);border:1px solid rgba(214,173,82,.65);font-size:23px;line-height:1;box-shadow:0 2px 9px rgba(0,0,0,.28)}
+@media(max-width:520px){.result-lottery-logo{width:34px;height:34px;flex-basis:34px;font-size:20px}}
