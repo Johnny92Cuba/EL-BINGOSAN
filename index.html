@@ -605,18 +605,49 @@
   const charadaGrid = document.getElementById("charadaGrid");
   const charadaSearch = document.getElementById("charadaSearch");
   const charadaCount = document.getElementById("charadaCount");
+  // Mostrar los números como botones; el significado aparece al seleccionar uno.
+  const charadaDetail = document.createElement("div");
+  charadaDetail.id = "charadaDetail";
+  charadaDetail.setAttribute("aria-live", "polite");
+  charadaDetail.style.cssText = "margin-top:14px;padding:15px;border:1px solid rgba(214,173,82,.55);border-radius:10px;background:linear-gradient(145deg,#211a0d,#090909);color:#eee;line-height:1.6;";
+  charadaDetail.textContent = "👆 Pulsa cualquier número para ver su significado.";
+  charadaGrid.insertAdjacentElement("afterend", charadaDetail);
+
   function renderCharada(query = "") {
     const q = query.trim().toLocaleLowerCase("es");
     const filtered = charada.filter(([number, meanings]) =>
       number.includes(q) || meanings.toLocaleLowerCase("es").includes(q));
     charadaCount.textContent = filtered.length + (filtered.length === 1 ? " resultado" : " resultados");
-    charadaGrid.innerHTML = filtered.map(([number, meanings]) =>
-      '<article style="padding:13px;border:1px solid rgba(214,173,82,.48);border-radius:10px;background:linear-gradient(145deg,#17130b,#090909);box-shadow:0 4px 14px rgba(0,0,0,.22);">' +
-      '<div style="font-size:24px;font-weight:900;letter-spacing:2px;color:#e6c36a;text-shadow:0 0 10px rgba(214,173,82,.25);">' + number + '</div>' +
-      '<div style="color:#eee;font-size:13px;line-height:1.55;margin-top:5px;">' + meanings + '</div></article>'
+    charadaGrid.innerHTML = filtered.map(([number]) =>
+      '<button type="button" data-charada-number="' + number + '" aria-label="Ver significado del número ' + number + '" style="padding:13px;border:1px solid rgba(214,173,82,.48);border-radius:10px;background:linear-gradient(145deg,#17130b,#090909);box-shadow:0 4px 14px rgba(0,0,0,.22);color:#e6c36a;font-size:24px;font-weight:900;letter-spacing:2px;text-shadow:0 0 10px rgba(214,173,82,.25);cursor:pointer;">' + number + '</button>'
     ).join("");
-    if (!filtered.length) charadaGrid.innerHTML = '<p style="color:#bbb;">No se encontraron significados. Prueba con otro número o palabra.</p>';
+    if (!filtered.length) {
+      charadaGrid.innerHTML = '<p style="color:#bbb;">No se encontraron significados. Prueba con otro número o palabra.</p>';
+      charadaDetail.textContent = "No hay ningún número seleccionado.";
+    } else {
+      charadaDetail.textContent = "👆 Pulsa cualquier número para ver su significado.";
+    }
   }
+
+  charadaGrid.addEventListener("click", event => {
+    const boton = event.target.closest("button[data-charada-number]");
+    if (!boton) return;
+    const seleccionado = charada.find(([number]) => number === boton.dataset.charadaNumber);
+    if (!seleccionado) return;
+    charadaDetail.replaceChildren();
+    const titulo = document.createElement("strong");
+    titulo.textContent = "NÚMERO " + seleccionado[0];
+    titulo.style.cssText = "display:block;margin-bottom:6px;color:#e6c36a;font-size:22px;letter-spacing:1px;";
+    const significado = document.createElement("span");
+    significado.textContent = seleccionado[1];
+    charadaDetail.append(titulo, significado);
+    charadaGrid.querySelectorAll("button[data-charada-number]").forEach(button => {
+      button.style.borderColor = button === boton ? "#e6c36a" : "rgba(214,173,82,.48)";
+      button.style.background = button === boton
+        ? "linear-gradient(145deg,#3a2b10,#17130b)"
+        : "linear-gradient(145deg,#17130b,#090909)";
+    });
+  });
   let charadaRendered = false;
   charadaSearch.addEventListener("input", () => renderCharada(charadaSearch.value));
   toggleCharada.addEventListener("click", () => {
