@@ -89,7 +89,7 @@ document.addEventListener("visibilitychange",()=>{
 })();
 
  
-// RESULTADOS OFICIALES: CARGA INDEPENDIENTE DE LOS PRONÓSTICOS
+// RESULTADOS OFICIALES: AGRUPADOS POR FECHA Y DÍA DE LA SEMANA
 (async function loadOfficialResults(){
   const feed=document.getElementById("resultsFeed");
   const updated=document.getElementById("resultsUpdated");
@@ -98,12 +98,37 @@ document.addEventListener("visibilitychange",()=>{
     const response=await fetch("/api/resultados",{cache:"no-store"});
     if(!response.ok)throw new Error("HTTP "+response.status);
     const results=await response.json();
-    feed.innerHTML=Array.isArray(results)&&results.length?results.map(item=>{
-      const date=String(item.fecha||"");
-      const dateLabel=/^\d{4}-\d{2}-\d{2}$/.test(date)?new Date(date+"T12:00:00").toLocaleDateString("es-ES",{day:"2-digit",month:"2-digit",year:"numeric"}):esc(date);
-      return `<article class="result-card"><div class="result-card-top"><span class="result-lottery">${esc(item.estado)}</span><span class="result-date">${dateLabel}</span></div><h3>${esc(item.sorteo||"Resultado")}</h3><div class="result-numbers">${esc(item.resultado)}</div></article>`;
-    }).join(""):'<div class="empty">Todavía no hay resultados publicados.</div>';
-    if(updated)updated.textContent=results.length+" resultados publicados";
+    if(!Array.isArray(results)||!results.length){
+      feed.innerHTML='<div class="empty">Todavía no hay resultados publicados.</div>';
+      if(updated)updated.textContent="Sin resultados publicados";
+      return;
+    }
+    const groups=new Map();
+    results.forEach(item=>{
+      const date=String(item.fecha||"Sin fecha");
+      if(!groups.has(date))groups.set(date,[]);
+      groups.get(date).push(item);
+    });
+    const dayFormatter=new Intl.DateTimeFormat("es-ES",{weekday:"long"});
+    const dateFormatter=new Intl.DateTimeFormat("es-ES",{day:"2-digit",month:"long",year:"numeric"});
+    feed.innerHTML=Array.from(groups.entries()).map(([date,items])=>{
+      const parsed=/^\\d{4}-\\d{2}-\\d{2}$/.test(date)?new Date(date+"T12:00:00"):null;
+      const weekday=parsed?dayFormatter.format(parsed):"Fecha pendiente";
+      const fullDate=parsed?dateFormatter.format(parsed):esc(date);
+      return `<section class="result-day-group">
+        <header class="result-day-heading">
+          <span class="result-weekday">${esc(weekday)}</span>
+          <span class="result-full-date">${esc(fullDate)}</span>
+        </header>
+        <div class="results-grid">${items.map(item=>`
+          <article class="result-card">
+            <div class="result-card-top"><span class="result-lottery">${esc(item.estado)}</span></div>
+            <h3>${esc(item.sorteo||"Resultado")}</h3>
+            <div class="result-numbers">${esc(item.resultado)}</div>
+          </article>`).join("")}</div>
+      </section>`;
+    }).join("");
+    if(updated)updated.textContent=groups.size+" días con resultados";
   }catch(error){
     feed.innerHTML='<div class="empty">No se pudieron cargar los resultados oficiales.</div>';
     if(updated)updated.textContent="Conexión no disponible";
