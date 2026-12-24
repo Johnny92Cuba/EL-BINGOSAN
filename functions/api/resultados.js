@@ -5,7 +5,7 @@ async function ensureTable(env){
   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS resultados (id INTEGER PRIMARY KEY AUTOINCREMENT, fecha TEXT NOT NULL, estado TEXT NOT NULL, sorteo TEXT NOT NULL DEFAULT 'Resultado', resultado TEXT NOT NULL, creado_en TEXT DEFAULT CURRENT_TIMESTAMP)`).run();
 }
 function valid(d){
-  return d&&["Florida","Georgia","New York"].includes(d.estado)&&typeof d.fecha==="string"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(d.fecha)&&typeof d.sorteo==="string"&&d.sorteo.trim().length>0&&d.sorteo.trim().length<=40&&typeof d.resultado==="string"&&d.resultado.trim().length>0&&d.resultado.trim().length<=300;
+  return d&&["Florida","Georgia","New York"].includes(d.estado)&&typeof d.fecha==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d.fecha)&&typeof d.sorteo==="string"&&d.sorteo.trim().length>0&&d.sorteo.trim().length<=40&&typeof d.resultado==="string"&&d.resultado.trim().length>0&&d.resultado.trim().length<=300;
 }
 export async function onRequestGet({request,env}){
   try{
