@@ -324,6 +324,17 @@
       <p id="installMessage" style="font-size:13px;margin-top:12px;">
         En iPhone: abre Compartir en Safari y selecciona «Añadir a pantalla de inicio».
       </p>
+
+      <!-- ACTIVACIÓN DE NOTIFICACIONES EN IPHONE -->
+      <div id="iosPushSetup" style="display:none;margin-top:18px;padding:16px;border:1px solid rgba(214,173,82,.55);border-radius:12px;background:rgba(0,0,0,.28);">
+        <p id="iosPushMessage" style="font-size:14px;line-height:1.55;margin:0 0 12px;">
+          Para recibir avisos de resultados y pronósticos, añade EL BINGOSAN a la pantalla de inicio.
+        </p>
+        <button id="iosPushSubscribe" type="button"
+          style="display:none;padding:13px 20px;border:0;border-radius:9px;background:#d6ad52;color:#111;font-weight:900;cursor:pointer;">
+          🔔 ACTIVAR NOTIFICACIONES
+        </button>
+      </div>
     </div>
 
     <span class="vip-mark">📱</span>
@@ -690,6 +701,55 @@
     botonInstalar.style.display = "none";
     mensajeInstalar.textContent = "¡EL BINGOSAN ya está instalado!";
     instalacionPendiente = null;
+  });
+
+  // NOTIFICACIONES IOS: iOS exige abrir la PWA desde el icono de inicio
+  // y solicitar permiso mediante un toque directo del usuario.
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  window.OneSignalDeferred.push(function(OneSignal) {
+    const iosPushSetup = document.getElementById("iosPushSetup");
+    const iosPushMessage = document.getElementById("iosPushMessage");
+    const iosPushSubscribe = document.getElementById("iosPushSubscribe");
+    const ua = navigator.userAgent || "";
+    const esIOS = /iphone|ipad|ipod/i.test(ua) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const esWebApp = window.navigator.standalone === true ||
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.matchMedia("(display-mode: fullscreen)").matches;
+
+    if (!esIOS || !iosPushSetup) return;
+
+    iosPushSetup.style.display = "block";
+
+    if (!esWebApp) {
+      iosPushMessage.textContent = "🍎 Para activar los avisos en iPhone/iPad: pulsa Compartir en el navegador, selecciona «Añadir a pantalla de inicio», deja activada la opción «Abrir como app» si aparece y abre EL BINGOSAN desde el nuevo icono.";
+      iosPushSubscribe.style.display = "none";
+      return;
+    }
+
+    iosPushMessage.textContent = "¡Ya tienes EL BINGOSAN instalado! Pulsa el botón para permitir avisos de nuevos resultados y pronósticos.";
+    iosPushSubscribe.style.display = "inline-block";
+
+    iosPushSubscribe.addEventListener("click", async () => {
+      iosPushSubscribe.disabled = true;
+      iosPushSubscribe.textContent = "SOLICITANDO PERMISO...";
+      try {
+        await OneSignal.Notifications.requestPermission();
+        if (OneSignal.Notifications.permission) {
+          iosPushMessage.textContent = "✅ Notificaciones activadas. ¡Recibirás los avisos de EL BINGOSAN!";
+          iosPushSubscribe.textContent = "🔔 NOTIFICACIONES ACTIVADAS";
+        } else {
+          iosPushMessage.textContent = "No se concedió el permiso. Puedes revisar las notificaciones de EL BINGOSAN en Ajustes del iPhone.";
+          iosPushSubscribe.textContent = "INTENTAR DE NUEVO";
+          iosPushSubscribe.disabled = false;
+        }
+      } catch (error) {
+        console.error("Error al activar notificaciones iOS:", error);
+        iosPushMessage.textContent = "No se pudo activar ahora. Comprueba que abriste EL BINGOSAN desde el icono de la pantalla de inicio y vuelve a intentarlo.";
+        iosPushSubscribe.textContent = "INTENTAR DE NUEVO";
+        iosPushSubscribe.disabled = false;
+      }
+    });
   });
 </script>
 
