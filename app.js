@@ -127,7 +127,7 @@ document.addEventListener("visibilitychange",()=>{
             : `<span class="result-pick3">${esc(item.resultado)}</span>`;
           return `
           <article class="result-card">
-            <div class="result-card-top"><span class="result-lottery"><span class="result-lottery-logo" aria-hidden="true">${String(item.estado||"").toLowerCase().includes("flor")?"🦩":String(item.estado||"").toLowerCase().includes("geor")?"🍑":String(item.estado||"").toLowerCase().includes("new")?"🗽":"🎟️"}</span><span>${esc(item.estado)}</span></span></div>
+            <div class="result-card-top"><span class="result-lottery"><img class="result-lottery-logo" src="${String(item.estado||"").toLowerCase().includes("flor")?"/assets/Quatro%20logos%20da%20Loteria%20da%20Fl%C3%B3rida%20animados.gif":String(item.estado||"").toLowerCase().includes("geor")?"/assets/Anima%C3%A7%C3%A3o%20da%20Loteria%20da%20Ge%C3%B3rgia%20em%20Festa.gif":String(item.estado||"").toLowerCase().includes("new")?"/assets/Anima%C3%A7%C3%A3o%20da%20Loteria%20de%20Nova%20York%20com%20Fogos.gif":""}" alt="Logo animado de ${esc(item.estado||"lotería")}" loading="lazy"><span>${esc(item.estado)}</span></span></div>
             <h3>${esc(item.sorteo||"Resultado")}</h3>
             <div class="result-numbers">${numbersHtml}</div>
           </article>`;
