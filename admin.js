@@ -77,6 +77,26 @@ document.addEventListener("DOMContentLoaded", () => {
       : '<div class="empty">Aún no has publicado pronósticos.</div>';
   }
 
+
+  function localToday(){
+    const now=new Date();
+    return new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  }
+  function resetResultForm(){
+    $("resultForm").reset();$("resultId").value="";$("resultFecha").value=localToday();
+    $("resultFormTitle").textContent="Publicar resultado oficial";$("saveResultBtn").textContent="Publicar resultado";
+    $("cancelResultEdit").hidden=true;$("resultMessage").textContent="";
+  }
+  async function loadResults(){
+    const feed=$("resultsAdminFeed");feed.innerHTML='<div class="empty">Cargando resultados oficiales...</div>';
+    try{
+      const response=await fetch("/api/resultados?todos=1",{headers:auth(),cache:"no-store"});
+      const data=await response.json();if(!response.ok)throw new Error(data.error||"No se pudieron cargar los resultados.");
+      const results=Array.isArray(data)?data:[];
+      feed.innerHTML=results.length?results.map(x=>`<article class="forecast"><span class="tag">${esc(x.estado)}</span><h3>${esc(x.sorteo)} · ${esc(x.fecha)}</h3><div class="numbers">${esc(x.resultado)}</div><div class="admin-card-actions"><button type="button" class="outline-btn" data-result-edit="${x.id}">Editar</button><button type="button" class="outline-btn" data-result-delete="${x.id}">Eliminar</button></div></article>`).join(""):'<div class="empty">Todavía no has publicado resultados oficiales.</div>';
+    }catch(error){feed.innerHTML=`<div class="empty">${esc(error.message)}</div>`;}
+  }
+
   async function loadMembers() {
     const feed = $("membersFeed");
     feed.innerHTML = '<div class="empty">Cargando miembros VIP...</div>';
@@ -145,7 +165,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       await loadAdmin();
       await loadMembers();
+      await loadResults();
       resetForm();
+      resetResultForm();
 
     } catch (err) {
       token = "";
@@ -162,6 +184,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   $("refreshMembers").addEventListener("click", loadMembers);
+  $("refreshResults").addEventListener("click", loadResults);
 
   $("memberForm").addEventListener("submit", async e => {
     e.preventDefault();
@@ -227,6 +250,38 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   $("cancelEdit").addEventListener("click", resetForm);
+
+
+  $("cancelResultEdit").addEventListener("click",resetResultForm);
+  $("resultForm").addEventListener("submit",async e=>{
+    e.preventDefault();const id=$("resultId").value;
+    const body={estado:$("resultEstado").value,fecha:$("resultFecha").value,sorteo:$("resultSorteo").value.trim(),resultado:$("resultNumbers").value.trim()};
+    $("resultMessage").textContent="Guardando resultado...";
+    try{
+      const response=await fetch("/api/resultados"+(id?"/"+id:""),{method:id?"PUT":"POST",headers:{...auth(),"Content-Type":"application/json"},body:JSON.stringify(body)});
+      const data=await response.json();if(!response.ok)throw new Error(data.error||"No se pudo guardar el resultado.");
+      resetResultForm();$("resultMessage").textContent=id?"Resultado actualizado.":"Resultado publicado correctamente.";await loadResults();
+    }catch(error){$("resultMessage").textContent=error.message;}
+  });
+  $("resultsAdminFeed").addEventListener("click",async e=>{
+    const edit=e.target.closest("[data-result-edit]");const del=e.target.closest("[data-result-delete]");
+    if(edit){
+      try{
+        const response=await fetch("/api/resultados?todos=1",{headers:auth(),cache:"no-store"});const all=await response.json();
+        if(!response.ok)throw new Error(all.error||"No se pudo recuperar el resultado.");
+        const item=all.find(x=>String(x.id)===edit.dataset.resultEdit);if(!item)return;
+        $("resultId").value=item.id;$("resultEstado").value=item.estado;$("resultFecha").value=item.fecha;
+        $("resultSorteo").value=item.sorteo;$("resultNumbers").value=item.resultado;
+        $("resultFormTitle").textContent="Editar resultado oficial";$("saveResultBtn").textContent="Guardar cambios";
+        $("cancelResultEdit").hidden=false;$("resultMessage").textContent="";
+        $("resultForm").scrollIntoView({behavior:"smooth",block:"center"});
+      }catch(error){$("resultMessage").textContent=error.message;}
+    }
+    if(del&&confirm("¿Eliminar este resultado oficial?")){
+      try{const response=await fetch("/api/resultados/"+del.dataset.resultDelete,{method:"DELETE",headers:auth()});const data=await response.json();if(!response.ok)throw new Error(data.error||"No se pudo eliminar.");await loadResults();}
+      catch(error){alert(error.message);}
+    }
+  });
 
   $("forecastForm").addEventListener("submit", async e => {
     e.preventDefault();
@@ -301,4 +356,5 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   resetForm();
+  resetResultForm();
 });
