@@ -4,7 +4,8 @@ ESTRUCTURA
 - index.html: página pública
 - admin.html: panel privado
 - styles.css, app.js, admin.js
-- functions/api/pronosticos.js: API para Cloudflare Pages + D1
+- functions/api/pronosticos.js: API de pronósticos para Cloudflare Pages + D1
+- functions/api/resultados.js y functions/api/resultados/[id].js: API independiente de resultados oficiales
 
 REQUISITOS EN CLOUDFLARE PAGES
 1. Sube todos los archivos conservando la carpeta functions/api.
@@ -18,6 +19,8 @@ REQUISITOS EN CLOUDFLARE PAGES
 
 IMPORTANTE
 - La API crea la tabla pronosticos automáticamente.
+- La API de resultados crea la tabla resultados automáticamente en la misma base D1.
+- En /admin.html puedes publicar, editar y eliminar resultados de Florida, Georgia y New York. La página pública los muestra en una sección separada de los pronósticos.
 - Si ya existe una tabla pronosticos con columnas id, fecha, categoria, numeros, tipo y creado_en, la función intenta añadir la columna estado.
 - La página pública muestra solo pronósticos públicos.
 - El panel /admin.html permite publicar, editar y eliminar pronósticos públicos y VIP.
