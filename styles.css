@@ -2166,3 +2166,11 @@ footer{
 .result-full-date{color:var(--muted);font-size:12px;font-weight:600;text-align:right}
 .result-day-group:first-child .result-day-heading{margin-top:2px}
 @media(max-width:420px){.result-day-heading{align-items:flex-start;flex-direction:column;gap:3px}.result-weekday{font-size:14px}.result-full-date{font-size:11px}}
+
+
+/* RESULTADOS: PICK 3 MAS GRANDE QUE LOS NUMEROS SECUNDARIOS */
+.result-numbers{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px}
+.result-pick3{display:inline-block;color:#ffe477;font-size:clamp(35px,6vw,44px);font-weight:1000;letter-spacing:2px;line-height:1.05;text-shadow:0 0 7px rgba(255,228,119,.75),0 0 18px rgba(214,173,82,.42)}
+.result-number-separator{color:rgba(255,255,255,.55);font-size:clamp(17px,3vw,22px);font-weight:700}
+.result-other-numbers{color:#d6dbe3;font-size:clamp(19px,3.8vw,25px);font-weight:800;letter-spacing:1px}
+@media(max-width:520px){.result-pick3{font-size:clamp(31px,8vw,39px)}.result-other-numbers{font-size:clamp(17px,4.5vw,22px)}}
