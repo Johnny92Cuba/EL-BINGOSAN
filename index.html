@@ -55,6 +55,14 @@
   </div>
 </header>
 
+<section id="pushOptInBanner" class="push-optin" style="display:none;" aria-live="polite">
+  <div class="push-optin-copy">
+    <strong>🔔 ¡NO TE PIERDAS NINGÚN AVISO DE EL BINGOSAN!</strong>
+    <span id="pushOptInMessage">Activa las notificaciones y recibe nuevos resultados, pronósticos y anuncios.</span>
+  </div>
+  <button id="pushOptInButton" type="button">ACTIVAR NOTIFICACIONES</button>
+</section>
+
 <main>
 
   <section class="hero">
@@ -703,10 +711,71 @@
     instalacionPendiente = null;
   });
 
-  // NOTIFICACIONES IOS: iOS exige abrir la PWA desde el icono de inicio
-  // y solicitar permiso mediante un toque directo del usuario.
+  // AVISO GENERAL DE NOTIFICACIONES PARA ANDROID Y COMPUTADORAS.
+  // El permiso del navegador solo se solicita después de pulsar el botón.
   window.OneSignalDeferred = window.OneSignalDeferred || [];
   window.OneSignalDeferred.push(function(OneSignal) {
+    const pushOptInBanner = document.getElementById("pushOptInBanner");
+    const pushOptInButton = document.getElementById("pushOptInButton");
+    const pushOptInMessage = document.getElementById("pushOptInMessage");
+    const ua = navigator.userAgent || "";
+    const esIOS = /iphone|ipad|ipod/i.test(ua) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+    if (pushOptInBanner && !esIOS) {
+      const actualizaAviso = () => {
+        const permiso = OneSignal.Notifications.permission;
+        const suscrito = OneSignal.User &&
+          OneSignal.User.PushSubscription &&
+          OneSignal.User.PushSubscription.optedIn;
+        if (permiso && suscrito) {
+          pushOptInBanner.style.display = "none";
+        } else {
+          pushOptInBanner.style.display = "flex";
+          if (Notification.permission === "denied") {
+            pushOptInMessage.textContent = "Las notificaciones están bloqueadas en tu navegador. Actívalas en los ajustes del sitio para recibir nuestros avisos.";
+            pushOptInButton.textContent = "CÓMO DESBLOQUEAR";
+          }
+        }
+      };
+
+      actualizaAviso();
+      pushOptInButton.addEventListener("click", async () => {
+        if (Notification.permission === "denied") {
+          pushOptInMessage.textContent = "Abre los permisos del sitio desde el candado junto a la dirección de EL BINGOSAN y permite las notificaciones.";
+          return;
+        }
+        pushOptInButton.disabled = true;
+        pushOptInButton.textContent = "ACTIVANDO...";
+        try {
+          if (!OneSignal.Notifications.permission) {
+            await OneSignal.Notifications.requestPermission();
+          }
+          if (OneSignal.Notifications.permission) {
+            await OneSignal.User.PushSubscription.optIn();
+            pushOptInMessage.textContent = "✅ ¡Notificaciones activadas! Recibirás los avisos de EL BINGOSAN.";
+            pushOptInButton.textContent = "NOTIFICACIONES ACTIVADAS";
+            actualizaAviso();
+            if (!(OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.optedIn)) {
+              pushOptInButton.disabled = false;
+              pushOptInButton.textContent = "INTENTAR DE NUEVO";
+            }
+          } else {
+            pushOptInMessage.textContent = "No se concedió el permiso. Puedes activarlo desde los ajustes de tu navegador.";
+            pushOptInButton.textContent = "INTENTAR DE NUEVO";
+            pushOptInButton.disabled = false;
+          }
+        } catch (error) {
+          console.error("Error al activar notificaciones:", error);
+          pushOptInMessage.textContent = "No se pudieron activar ahora. Comprueba los permisos del navegador e inténtalo de nuevo.";
+          pushOptInButton.textContent = "INTENTAR DE NUEVO";
+          pushOptInButton.disabled = false;
+        }
+      });
+    }
+
+    // NOTIFICACIONES IOS: iOS exige abrir la PWA desde el icono de inicio
+    // y solicitar permiso mediante un toque directo del usuario.
     const iosPushSetup = document.getElementById("iosPushSetup");
     const iosPushMessage = document.getElementById("iosPushMessage");
     const iosPushSubscribe = document.getElementById("iosPushSubscribe");
