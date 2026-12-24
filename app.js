@@ -120,12 +120,18 @@ document.addEventListener("visibilitychange",()=>{
           <span class="result-weekday">${esc(weekday)}</span>
           <span class="result-full-date">${esc(fullDate)}</span>
         </header>
-        <div class="results-grid">${items.map(item=>`
+        <div class="results-grid">${items.map(item=>{
+          const parts=String(item.resultado||"").split("-");
+          const numbersHtml=parts.length>=2
+            ? `<span class="result-pick3">${esc(parts[0])}</span><span class="result-number-separator">-</span><span class="result-other-numbers">${parts.slice(1).map(esc).join("-")}</span>`
+            : `<span class="result-pick3">${esc(item.resultado)}</span>`;
+          return `
           <article class="result-card">
             <div class="result-card-top"><span class="result-lottery">${esc(item.estado)}</span></div>
             <h3>${esc(item.sorteo||"Resultado")}</h3>
-            <div class="result-numbers">${esc(item.resultado)}</div>
-          </article>`).join("")}</div>
+            <div class="result-numbers">${numbersHtml}</div>
+          </article>`;
+        }).join("")}</div>
       </section>`;
     }).join("");
     if(updated)updated.textContent=groups.size+" días con resultados";
