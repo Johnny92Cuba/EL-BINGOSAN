@@ -779,9 +779,6 @@
     const iosPushSetup = document.getElementById("iosPushSetup");
     const iosPushMessage = document.getElementById("iosPushMessage");
     const iosPushSubscribe = document.getElementById("iosPushSubscribe");
-    const ua = navigator.userAgent || "";
-    const esIOS = /iphone|ipad|ipod/i.test(ua) ||
-      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     const esWebApp = window.navigator.standalone === true ||
       window.matchMedia("(display-mode: standalone)").matches ||
       window.matchMedia("(display-mode: fullscreen)").matches;
