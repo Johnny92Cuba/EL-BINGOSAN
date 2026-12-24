@@ -127,7 +127,7 @@ document.addEventListener("visibilitychange",()=>{
             : `<span class="result-pick3">${esc(item.resultado)}</span>`;
           return `
           <article class="result-card">
-            <div class="result-card-top"><span class="result-lottery">${esc(item.estado)}</span></div>
+            <div class="result-card-top"><span class="result-lottery"><span class="result-lottery-logo" aria-hidden="true">${String(item.estado||"").toLowerCase().includes("flor")?"🦩":String(item.estado||"").toLowerCase().includes("geor")?"🍑":String(item.estado||"").toLowerCase().includes("new")?"🗽":"🎟️"}</span><span>${esc(item.estado)}</span></span></div>
             <h3>${esc(item.sorteo||"Resultado")}</h3>
             <div class="result-numbers">${numbersHtml}</div>
           </article>`;
