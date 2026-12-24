@@ -19,7 +19,7 @@
   <section class="admin-title">
     <span class="eyebrow">PANEL PRIVADO</span>
     <h1>ADMINISTRAR <em>EL BINGOSAN</em></h1>
-    <p>Pronósticos y miembros VIP.</p>
+    <p>Resultados oficiales, pronósticos y miembros VIP.</p>
   </section>
 
   <section id="loginBox" class="panel login-panel">
@@ -72,6 +72,29 @@
     <div id="membersFeed" class="feed">
       <div class="empty">Cargando miembros...</div>
     </div>
+
+
+    <div class="divider"></div>
+    <div class="admin-actions">
+      <div><span class="eyebrow">PUBLICACIÓN PÚBLICA</span><h2>🏆 Resultados oficiales</h2></div>
+      <button id="refreshResults" class="outline-btn" type="button">Actualizar</button>
+    </div>
+    <form id="resultForm" class="panel">
+      <h3 id="resultFormTitle">Publicar resultado oficial</h3>
+      <input type="hidden" id="resultId">
+      <div class="form-grid">
+        <label>Lotería<select id="resultEstado" required><option>Florida</option><option>Georgia</option><option>New York</option></select></label>
+        <label>Fecha del sorteo<input id="resultFecha" type="date" required></label>
+        <label>Sorteo<input id="resultSorteo" maxlength="40" required placeholder="Ejemplo: Noche"></label>
+      </div>
+      <label>Resultado<input id="resultNumbers" maxlength="300" required placeholder="Ejemplo: 863-21-84"></label>
+      <div class="form-buttons">
+        <button class="gold-btn" id="saveResultBtn" type="submit">Publicar resultado</button>
+        <button class="outline-btn" id="cancelResultEdit" type="button" hidden>Cancelar edición</button>
+      </div>
+      <p id="resultMessage" class="muted" aria-live="polite"></p>
+    </form>
+    <div id="resultsAdminFeed" class="feed"><div class="empty">Cargando resultados...</div></div>
 
     <div class="divider"></div>
 
