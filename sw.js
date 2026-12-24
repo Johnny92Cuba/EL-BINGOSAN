@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "bingosan-v8";
+const CACHE_NAME = "bingosan-v9";
 
 const ARCHIVOS = [
   "/",
