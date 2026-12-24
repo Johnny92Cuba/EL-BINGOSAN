@@ -87,3 +87,25 @@ document.addEventListener("visibilitychange",()=>{
   refresh.addEventListener("click",loadStats);
   window.loadBingosanStats = loadStats;
 })();
+
+ 
+// RESULTADOS OFICIALES: CARGA INDEPENDIENTE DE LOS PRONÓSTICOS
+(async function loadOfficialResults(){
+  const feed=document.getElementById("resultsFeed");
+  const updated=document.getElementById("resultsUpdated");
+  if(!feed)return;
+  try{
+    const response=await fetch("/api/resultados",{cache:"no-store"});
+    if(!response.ok)throw new Error("HTTP "+response.status);
+    const results=await response.json();
+    feed.innerHTML=Array.isArray(results)&&results.length?results.map(item=>{
+      const date=String(item.fecha||"");
+      const dateLabel=/^\d{4}-\d{2}-\d{2}$/.test(date)?new Date(date+"T12:00:00").toLocaleDateString("es-ES",{day:"2-digit",month:"2-digit",year:"numeric"}):esc(date);
+      return `<article class="result-card"><div class="result-card-top"><span class="result-lottery">${esc(item.estado)}</span><span class="result-date">${dateLabel}</span></div><h3>${esc(item.sorteo||"Resultado")}</h3><div class="result-numbers">${esc(item.resultado)}</div></article>`;
+    }).join(""):'<div class="empty">Todavía no hay resultados publicados.</div>';
+    if(updated)updated.textContent=results.length+" resultados publicados";
+  }catch(error){
+    feed.innerHTML='<div class="empty">No se pudieron cargar los resultados oficiales.</div>';
+    if(updated)updated.textContent="Conexión no disponible";
+  }
+})();
