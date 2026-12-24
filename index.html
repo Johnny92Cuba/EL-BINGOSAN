@@ -630,13 +630,43 @@
 
 
 <script>
-  // REGISTRO DEL SERVICE WORKER
+  // REGISTRO Y COMPROBACIÓN DE ACTUALIZACIONES DE LA PWA
   if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js")
-        .then(() => console.log("BINGOSAN PWA activada"))
-        .catch(error => console.error("Error PWA:", error));
+    let registroPWA = null;
+    let yaEstabaControlada = Boolean(navigator.serviceWorker.controller);
+
+    // Si una versión nueva toma el control de una app ya abierta,
+    // recargar una sola vez para mostrar los archivos recién publicados.
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (yaEstabaControlada) {
+        window.location.reload();
+      } else {
+        yaEstabaControlada = true;
+      }
     });
+
+    const comprobarActualizacionPWA = () => {
+      if (registroPWA && document.visibilityState === "visible") {
+        registroPWA.update().catch(error =>
+          console.warn("No se pudo comprobar la actualización de BINGOSAN:", error)
+        );
+      }
+    };
+
+    window.addEventListener("load", async () => {
+      try {
+        registroPWA = await navigator.serviceWorker.register("/sw.js", {
+          updateViaCache: "none"
+        });
+        console.log("BINGOSAN PWA activada");
+        comprobarActualizacionPWA();
+      } catch (error) {
+        console.error("Error PWA:", error);
+      }
+    });
+
+    // Volver a comprobar cuando el usuario regrese a la aplicación.
+    document.addEventListener("visibilitychange", comprobarActualizacionPWA);
   }
 
   // COPIAR NÚMERO ZELLE
