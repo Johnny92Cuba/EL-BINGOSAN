@@ -2157,3 +2157,12 @@ footer{
 .result-numbers{color:#fff;font-size:clamp(27px,5vw,35px);font-weight:900;letter-spacing:2px;line-height:1.15;overflow-wrap:anywhere;text-shadow:0 0 14px rgba(255,255,255,.14)}
 @media(max-width:520px){.official-results{padding:15px 12px;margin-bottom:32px}.results-grid{grid-template-columns:1fr 1fr;gap:8px}.result-card{padding:11px 10px}.result-numbers{font-size:clamp(22px,6vw,30px);letter-spacing:1px}}
 @media(max-width:350px){.results-grid{grid-template-columns:1fr}}
+
+/* FECHA Y DÍA DE LA SEMANA PARA CADA JORNADA DE RESULTADOS */
+.results-grid{width:100%}
+.result-day-group{grid-column:1/-1;min-width:0}
+.result-day-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:17px 0 10px;padding:0 2px 8px;border-bottom:1px solid rgba(214,173,82,.35)}
+.result-weekday{color:var(--gold2);font-size:15px;font-weight:900;letter-spacing:.8px;text-transform:capitalize}
+.result-full-date{color:var(--muted);font-size:12px;font-weight:600;text-align:right}
+.result-day-group:first-child .result-day-heading{margin-top:2px}
+@media(max-width:420px){.result-day-heading{align-items:flex-start;flex-direction:column;gap:3px}.result-weekday{font-size:14px}.result-full-date{font-size:11px}}
