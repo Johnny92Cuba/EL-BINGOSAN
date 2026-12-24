@@ -326,28 +326,34 @@
 
 </main>
 
-<!-- ETIQUETA SOBRE EL BOTÓN DEL GRUPO -->
-<span
-  style="
-    position:fixed;
-    right:12px;
-    bottom:94px;
-    z-index:9999;
-    max-width:calc(100vw - 32px);
-    box-sizing:border-box;
-    padding:9px 13px;
-    border:1px solid rgba(255,255,255,.22);
-    border-radius:9px;
-    background:#128C4A;
-    color:#fff;
-    font-size:12px;
-    line-height:1.25;
-    font-weight:900;
-    letter-spacing:.35px;
-    text-align:center;
-    box-shadow:0 3px 12px rgba(0,0,0,.4);
+<!-- ETIQUETA 3D ANIMADA SOBRE EL BOTÓN DEL GRUPO -->
+<style>
+  @keyframes bingosanGroup3D {
+    0%, 100% { transform: perspective(600px) rotateX(0deg) translateY(0) scale(1); }
+    50% { transform: perspective(600px) rotateX(9deg) translateY(-5px) scale(1.035); }
+  }
+  @keyframes bingosanGroupGlow {
+    0%, 100% { box-shadow: 0 5px 0 #075b30, 0 8px 16px rgba(0,0,0,.42), 0 0 10px rgba(37,211,102,.25); }
+    50% { box-shadow: 0 5px 0 #075b30, 0 10px 22px rgba(0,0,0,.48), 0 0 22px rgba(37,211,102,.75); }
+  }
+  .bingosan-group-label {
+    position:fixed; right:12px; bottom:94px; z-index:9999;
+    max-width:calc(100vw - 32px); box-sizing:border-box;
+    padding:10px 14px; border:1px solid rgba(255,255,255,.42);
+    border-radius:10px;
+    background:linear-gradient(145deg,#39e879 0%,#128c4a 48%,#075b30 100%);
+    color:#fff; font-size:12px; line-height:1.25; font-weight:900;
+    letter-spacing:.4px; text-align:center;
+    text-shadow:0 1px 2px rgba(0,0,0,.65);
+    transform-origin:center bottom;
+    animation:bingosanGroup3D 2.4s ease-in-out infinite, bingosanGroupGlow 2.4s ease-in-out infinite;
     pointer-events:none;
-  ">GRUPO DE PRONÓSTICOS EN WHATSAPP</span>
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bingosan-group-label { animation:none; }
+  }
+</style>
+<span class="bingosan-group-label">GRUPO DE PRONÓSTICOS EN WHATSAPP</span>
 <!-- BOTÓN FLOTANTE PARA UNIRSE AL GRUPO DE WHATSAPP -->
 <a
   href="https://chat.whatsapp.com/KTbLpeIJWIu5DDrMulM0tT?s=cl&amp;p=a&amp;iam=2"
