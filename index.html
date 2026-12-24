@@ -796,13 +796,21 @@
         const suscrito = OneSignal.User &&
           OneSignal.User.PushSubscription &&
           OneSignal.User.PushSubscription.optedIn;
+        // Mantener siempre visible el acceso a notificaciones, incluso
+        // cuando el visitante ya está suscrito.
+        pushOptInBanner.style.display = "flex";
         if (permiso && suscrito) {
-          pushOptInBanner.style.display = "none";
+          pushOptInMessage.textContent = "✅ ¡Ya estás suscrito! Recibirás los avisos de EL BINGOSAN.";
+          pushOptInButton.textContent = "NOTIFICACIONES ACTIVADAS";
+          pushOptInButton.disabled = true;
         } else {
-          pushOptInBanner.style.display = "flex";
+          pushOptInButton.disabled = false;
+          pushOptInButton.textContent = "ACTIVAR NOTIFICACIONES";
           if (Notification.permission === "denied") {
             pushOptInMessage.textContent = "Las notificaciones están bloqueadas en tu navegador. Actívalas en los ajustes del sitio para recibir nuestros avisos.";
             pushOptInButton.textContent = "CÓMO DESBLOQUEAR";
+          } else {
+            pushOptInMessage.textContent = "Activa las notificaciones y recibe nuevos resultados, pronósticos y anuncios.";
           }
         }
       };
