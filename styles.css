@@ -2180,3 +2180,6 @@ footer{
 .result-lottery{display:inline-flex;align-items:center;gap:8px}
 .result-lottery-logo{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:linear-gradient(145deg,#fff,#e8e4d8);border:1px solid rgba(214,173,82,.65);font-size:23px;line-height:1;box-shadow:0 2px 9px rgba(0,0,0,.28)}
 @media(max-width:520px){.result-lottery-logo{width:34px;height:34px;flex-basis:34px;font-size:20px}}
+
+/* Los logos GIF conservan su animación dentro del círculo de resultados */
+img.result-lottery-logo{display:block;object-fit:contain;padding:2px;box-sizing:border-box}
