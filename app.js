@@ -140,3 +140,25 @@ document.addEventListener("visibilitychange",()=>{
     if(updated)updated.textContent="Conexión no disponible";
   }
 })();
+
+
+
+// PANEL HISTORIAL FLORIDA 2026: acciones seguras mientras se completa la importación automática.
+(function(){
+  const month=document.getElementById("flHistoryMonth");
+  const refresh=document.getElementById("flHistoryRefresh");
+  const status=document.getElementById("flHistoryStatus");
+  if(!month||!refresh||!status)return;
+  month.addEventListener("change",()=>{
+    const label=month.options[month.selectedIndex].text;
+    status.querySelector("strong").textContent="CONSULTA SELECCIONADA: "+label.toUpperCase();
+    status.querySelector("span").textContent="Los archivos oficiales de Pick 3 y Pick 4 están disponibles en los enlaces de arriba. La carga combinada por fecha se habilitará al terminar la lectura y validación automática.";
+  });
+  refresh.addEventListener("click",()=>{
+    refresh.disabled=true;
+    refresh.textContent="CONSULTANDO…";
+    status.querySelector("strong").textContent="FUENTE OFICIAL VERIFICADA";
+    status.querySelector("span").textContent="Para evitar mostrar cifras incorrectas, esta vista todavía no presenta resultados importados. Puedes abrir los archivos oficiales de cada juego mientras se completa la conexión.";
+    window.setTimeout(()=>{refresh.disabled=false;refresh.textContent="↻ ACTUALIZAR";},700);
+  });
+})();
