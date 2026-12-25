@@ -2235,3 +2235,61 @@ footer{
 
 /* Los logos GIF conservan su animación dentro del círculo de resultados */
 img.result-lottery-logo{display:block;object-fit:contain;padding:2px;box-sizing:border-box}
+
+
+/* EL BINGOSAN · TEMA NEÓN FUTURISTA
+   Capa visual añadida: no modifica HTML, datos ni lógica de la aplicación. */
+:root{color-scheme:dark;--bg:#050713;--panel:#0b1020;--gold:#42e8ff;--gold2:#c4f7ff;--text:#eef7ff;--muted:#91a4c2;--line:rgba(73,130,255,.34);--glow:rgba(50,220,255,.24)}
+html{background:#050713}
+body{background:radial-gradient(ellipse at 12% 8%,rgba(0,213,255,.16),transparent 34%),radial-gradient(ellipse at 88% 18%,rgba(145,55,255,.17),transparent 32%),radial-gradient(ellipse at 50% 78%,rgba(0,110,255,.08),transparent 45%),#050713;color:#eef7ff}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(73,130,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(73,130,255,.12) 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,black,transparent 82%)}
+.top{background:rgba(5,7,19,.92);border-bottom:1px solid rgba(66,232,255,.34);box-shadow:0 8px 30px rgba(0,0,0,.25),0 1px 18px rgba(66,232,255,.08)}
+.brand span,.eyebrow,.hero h1 em,.admin-title h1 em{color:#62edff;text-shadow:0 0 10px rgba(66,232,255,.65),0 0 24px rgba(66,232,255,.24)}
+.admin-link{color:#b9f7ff;border-color:rgba(66,232,255,.42);background:rgba(13,28,52,.58)}
+.admin-link:hover{background:#42dff7;color:#04101b;box-shadow:0 0 22px rgba(66,232,255,.42)}
+.hero{isolation:isolate;background:radial-gradient(ellipse at 50% 18%,rgba(60,82,255,.13),transparent 62%)}
+.hero h1,.admin-title h1{text-shadow:0 0 18px rgba(57,182,255,.18),0 6px 28px rgba(0,0,0,.8)}
+.hero p{color:#b8d8f2}.hero-line{background:linear-gradient(90deg,transparent,#42e8ff,#a46cff,transparent);box-shadow:0 0 18px rgba(66,232,255,.65)}
+.tab,.outline-btn{background:linear-gradient(145deg,rgba(13,24,48,.94),rgba(8,12,27,.96));border:1px solid rgba(66,232,255,.32);color:#dffaff}
+.tab:hover,.outline-btn:hover{border-color:#42e8ff;box-shadow:0 0 18px rgba(66,232,255,.24)}
+.tab.active,.gold-btn{background:linear-gradient(115deg,#087fbd,#35e3f5 55%,#9a7bff);color:#04101c;border:1px solid rgba(183,250,255,.8);box-shadow:0 0 18px rgba(66,232,255,.28),inset 0 1px rgba(255,255,255,.45)}
+.gold-btn:hover{box-shadow:0 0 26px rgba(66,232,255,.48),0 0 38px rgba(154,123,255,.18)}
+.forecast,.result-card,.stats-card,.panel{background:linear-gradient(145deg,rgba(13,23,47,.97),rgba(7,11,25,.98));border:1px solid rgba(66,177,255,.3);box-shadow:0 12px 34px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.035)}
+.forecast:before{background:linear-gradient(90deg,transparent,#42e8ff,#a46cff,transparent);box-shadow:0 0 12px rgba(66,232,255,.55)}
+.forecast:hover,.result-card:hover,.stats-card:hover,.panel:hover{border-color:rgba(66,232,255,.72);box-shadow:0 14px 38px rgba(0,0,0,.4),0 0 22px rgba(66,232,255,.13)}
+.forecast h3,.panel h2,.panel h3,.stats-card h3{color:#a9f4ff;text-shadow:0 0 12px rgba(66,232,255,.18)}
+.forecast .numbers{color:#f4fbff;text-shadow:0 0 13px rgba(66,232,255,.2)}
+.tag{background:rgba(66,232,255,.12);border:1px solid rgba(66,232,255,.38);color:#aaf5ff}
+.official-results{border-color:rgba(66,232,255,.38);background:radial-gradient(ellipse at 50% 0,rgba(66,232,255,.13),transparent 60%),linear-gradient(145deg,rgba(12,21,43,.97),rgba(6,10,24,.98));box-shadow:0 12px 34px rgba(0,0,0,.32),0 0 24px rgba(66,232,255,.08)}
+.official-results .section-head h2,.result-weekday{color:#aaf5ff;text-shadow:0 0 12px rgba(66,232,255,.24)}
+.result-card{border-color:rgba(66,232,255,.34);background:linear-gradient(145deg,rgba(15,29,55,.97),rgba(7,12,27,.98))}
+.result-lottery,.result-lottery span{color:#b7f7ff}.result-numbers{text-shadow:0 0 15px rgba(66,232,255,.24)}
+.result-pick3{color:#7cf2ff;text-shadow:0 0 8px rgba(66,232,255,.7),0 0 22px rgba(66,232,255,.36)}
+.result-other-numbers{color:#e3eaff}.result-day-heading{border-color:rgba(66,232,255,.3)}
+.daily-pick-value{border-color:#42e8ff;background:linear-gradient(145deg,rgba(45,212,255,.16),rgba(139,92,246,.12),#090b18);box-shadow:inset 0 0 18px rgba(45,212,255,.1),0 0 20px rgba(45,212,255,.15)}
+.daily-pick-value span,.daily-pick-footer{color:#aaf5ff}.daily-pick-value strong{text-shadow:0 0 12px #2dd4ff,0 0 28px rgba(139,92,246,.55)}
+.daily-pick-panel,.vip-banner,.visit-counter{border-color:rgba(66,232,255,.38);background:radial-gradient(circle at 88% 15%,rgba(139,92,246,.15),transparent 38%),linear-gradient(145deg,rgba(13,24,48,.97),rgba(6,10,24,.98));box-shadow:0 12px 38px rgba(0,0,0,.35),0 0 24px rgba(66,232,255,.08),inset 0 1px rgba(255,255,255,.04)}
+.vip-banner h2,.vip-mark{color:#aaf5ff;text-shadow:0 0 16px rgba(66,232,255,.28)}.vip-banner p{color:#b5c5dd}
+.vip-banner .gold-btn{background:linear-gradient(115deg,#087fbd,#35e3f5 55%,#9a7bff)!important;color:#04101c!important}
+.stats-number{background:rgba(66,232,255,.09);border-color:rgba(66,232,255,.25)}
+.stats-number b,.stats-pairs b{color:#aaf5ff;text-shadow:0 0 12px rgba(66,232,255,.28)}
+.stats-pairs span{background:rgba(66,232,255,.09);border:1px solid rgba(66,232,255,.18)}
+.stats-bar-row span{background:rgba(66,232,255,.1)}.stats-bar-row i{background:linear-gradient(90deg,#087fbd,#42e8ff,#a46cff)}
+.panel label{color:#d1e8ff}
+.panel input,.panel select,.panel textarea{background:#070d1d;border-color:rgba(66,177,255,.34);color:#f1f8ff}
+.panel input:focus,.panel select:focus,.panel textarea:focus{border-color:#42e8ff;box-shadow:0 0 0 3px rgba(66,232,255,.1),0 0 18px rgba(66,232,255,.2)}
+.login-panel,.vip-member-panel{border-color:rgba(66,232,255,.42)}
+.vip-page-heading .vip-heading-line{background:linear-gradient(90deg,transparent,#42e8ff,#a46cff,transparent);box-shadow:0 0 16px rgba(66,232,255,.45)}
+.vip-section-mark{color:#9df3ff}
+.push-optin{border-color:rgba(66,232,255,.5);background:linear-gradient(110deg,rgba(9,34,61,.98),rgba(12,14,34,.98));box-shadow:0 8px 28px rgba(0,0,0,.3),0 0 20px rgba(66,232,255,.14)}
+.push-optin-copy strong{color:#aaf5ff}
+#pushOptInButton{background:linear-gradient(115deg,#087fbd,#35e3f5 55%,#9a7bff);color:#04101c;border:0;box-shadow:0 0 18px rgba(66,232,255,.22)}
+#toggleDailyPick,#toggleStats,#toggleCharada{background:linear-gradient(120deg,rgba(8,33,62,.98),rgba(31,20,65,.98))!important;border:1px solid rgba(66,232,255,.58)!important;color:#baf7ff!important;box-shadow:0 0 20px rgba(66,232,255,.12)!important}
+#charadaSection{border-color:rgba(66,232,255,.5)!important;box-shadow:0 0 24px rgba(66,232,255,.12)!important}
+#bingosan-about-community{border-color:rgba(66,232,255,.48)!important;background:radial-gradient(circle at 90% 5%,rgba(66,232,255,.13),transparent 34%),linear-gradient(145deg,#0d1934,#080b19 68%)!important}
+#bingosan-about-community .eyebrow,#bingosan-about-community h2{color:#aaf5ff!important}
+.visit-counter-label,.visit-counter strong{color:#aaf5ff;text-shadow:0 0 16px rgba(66,232,255,.38)}
+footer{background:#050817;border-top:1px solid rgba(66,232,255,.24);color:#8498b8}
+button:focus-visible,a[href]:focus-visible,[role="button"]:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #72efff;outline-offset:3px;box-shadow:0 0 0 4px rgba(66,232,255,.14),0 0 22px rgba(66,232,255,.3)}
+@media(max-width:640px){.top{gap:10px;padding:10px 14px;min-height:66px}.brand{font-size:16px;letter-spacing:1px}.admin-link{padding:8px 10px;font-size:11px}.hero{padding:66px 14px 48px}.forecast{padding:18px}.vip-banner{padding:22px 18px}}
+@media(prefers-reduced-motion:no-preference){.tab.active,.gold-btn,#pushOptInButton{animation:bingosanNeonPulse 3.8s ease-in-out infinite}@keyframes bingosanNeonPulse{0%,100%{filter:brightness(1);box-shadow:0 0 14px rgba(66,232,255,.18)}50%{filter:brightness(1.08);box-shadow:0 0 24px rgba(66,232,255,.34),0 0 34px rgba(154,123,255,.12)}}}
