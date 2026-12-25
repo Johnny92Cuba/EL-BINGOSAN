@@ -2605,3 +2605,166 @@ body.holiday-mode .panel h2{ text-shadow:0 0 12px rgba(255,205,105,.2)}
 .fl-history-period h4{margin:0;text-align:center;font-size:11px;color:#91eaff;letter-spacing:.6px}
 .fl-history-period .fl-history-number{color:#fff;font-size:clamp(14px,3.5vw,19px);font-weight:900;letter-spacing:1px;text-shadow:0 0 9px rgba(40,217,255,.3);font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:420px){.fl-history-days{padding:8px}.fl-history-periods{gap:6px}.fl-history-period{padding:9px 4px}.fl-history-period .fl-history-number{font-size:14px;letter-spacing:.3px}}
+
+
+/* EL BINGOSAN · INTERACCIONES GLOBALES NEÓN 2026
+   Mejora visual transversal sin modificar la lógica de los controles. */
+:root{
+  --bingosan-cyan:#42e8ff;
+  --bingosan-gold:#e6bd62;
+  --bingosan-violet:#9a7bff;
+}
+button,
+a[href],
+[role="button"],
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+select{
+  -webkit-tap-highlight-color:transparent;
+  transition:
+    transform .22s cubic-bezier(.2,.75,.25,1),
+    filter .22s ease,
+    box-shadow .22s ease,
+    border-color .22s ease,
+    background-color .22s ease,
+    color .22s ease;
+}
+button:hover,
+a[href]:hover,
+[role="button"]:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover,
+input[type="reset"]:hover{
+  filter:brightness(1.12) saturate(1.12);
+  box-shadow:0 0 0 1px rgba(66,232,255,.16),0 0 16px rgba(66,232,255,.2),0 0 25px rgba(154,123,255,.1);
+}
+button:active,
+a[href]:active,
+[role="button"]:active,
+input[type="button"]:active,
+input[type="submit"]:active,
+input[type="reset"]:active{
+  transform:translateY(1px) scale(.97);
+  filter:brightness(1.22);
+}
+select:hover,
+input:not([type="checkbox"]):hover,
+textarea:hover{
+  border-color:rgba(66,232,255,.62);
+  box-shadow:0 0 12px rgba(66,232,255,.12);
+}
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible{
+  outline:2px solid rgba(66,232,255,.88);
+  outline-offset:3px;
+  border-color:var(--bingosan-cyan)!important;
+  box-shadow:0 0 0 4px rgba(66,232,255,.12),0 0 20px rgba(66,232,255,.2)!important;
+}
+.tab,
+.outline-btn,
+.fl-history-controls button,
+.daily-pick-access button,
+#toggleStats,
+#toggleCharada,
+#pushOptInButton,
+#installApp,
+#iosPushSubscribe,
+#copyZelle{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+.tab:hover,
+.outline-btn:hover,
+.fl-history-controls button:hover,
+.daily-pick-access button:hover,
+#toggleStats:hover,
+#toggleCharada:hover,
+#pushOptInButton:hover,
+#installApp:hover,
+#iosPushSubscribe:hover,
+#copyZelle:hover{
+  border-color:rgba(66,232,255,.9);
+  box-shadow:0 0 14px rgba(66,232,255,.25),0 0 28px rgba(154,123,255,.13);
+}
+.forecast,
+.result-card,
+.vip-banner,
+.stats-card,
+.fl-history-day,
+.fl-history-period,
+.visit-counter,
+.panel,
+.admin-card,
+.daily-pick-panel,
+.zelle-donation-panel{
+  transition:transform .28s cubic-bezier(.2,.75,.25,1),border-color .25s ease,box-shadow .25s ease,filter .25s ease;
+}
+.forecast:hover,
+.result-card:hover,
+.stats-card:hover,
+.fl-history-day:hover,
+.fl-history-period:hover,
+.panel:hover,
+.admin-card:hover,
+.zelle-donation-panel:hover{
+  transform:translateY(-3px);
+  border-color:rgba(66,232,255,.48);
+  box-shadow:0 12px 28px rgba(0,0,0,.28),0 0 18px rgba(66,232,255,.12);
+}
+.vip-banner:hover,
+.daily-pick-panel:hover{
+  border-color:rgba(230,189,98,.62);
+  box-shadow:0 14px 34px rgba(0,0,0,.3),0 0 22px rgba(230,189,98,.12);
+}
+.tabs .tab,
+.section-head,
+.fl-history-head,
+.result-day-heading{
+  transition:filter .25s ease,text-shadow .25s ease;
+}
+.tabs .tab.active{
+  filter:brightness(1.12);
+  box-shadow:0 0 16px rgba(66,232,255,.28),0 0 28px rgba(154,123,255,.12);
+}
+.brand,
+.admin-link,
+.gold-btn,
+.youtube-subscribe-btn,
+.whatsapp-contact-btn{
+  transition:transform .22s ease,filter .22s ease,box-shadow .22s ease;
+}
+.brand:hover,
+.admin-link:hover{
+  filter:brightness(1.2);
+  text-shadow:0 0 12px rgba(66,232,255,.42);
+}
+@media(hover:none){
+  .forecast:active,
+  .result-card:active,
+  .stats-card:active,
+  .fl-history-day:active,
+  .fl-history-period:active,
+  .vip-banner:active{
+    transform:scale(.99);
+    filter:brightness(1.05);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  button,a[href],[role="button"],input,select,textarea,
+  .forecast,.result-card,.vip-banner,.stats-card,.fl-history-day,
+  .fl-history-period,.visit-counter,.panel,.admin-card,
+  .daily-pick-panel,.zelle-donation-panel,.brand,.admin-link{
+    transition:none!important;
+    animation:none!important;
+    scroll-behavior:auto!important;
+  }
+  .forecast:hover,.result-card:hover,.stats-card:hover,
+  .fl-history-day:hover,.fl-history-period:hover,.panel:hover,
+  .admin-card:hover,.zelle-donation-panel:hover,.vip-banner:hover,
+  .daily-pick-panel:hover{
+    transform:none!important;
+  }
+}
