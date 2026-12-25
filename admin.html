@@ -98,31 +98,27 @@
 
     <div class="divider"></div>
 
-    <section class="panel" id="quickDigitsPanel">
-      <span class="eyebrow">EDICIÓN RÁPIDA · PUBLICACIÓN PÚBLICA</span>
-      <h2>🎯 Decena y terminal</h2>
-      <p class="muted">Cambia los números que aparecen en la página pública. Se conserva la fecha y el resto de los datos publicados.</p>
-      <div class="form-grid">
-        <label>Lotería
-          <select id="quickDigitsState">
-            <option>Florida</option>
-            <option>Georgia</option>
-            <option>New York</option>
-          </select>
-        </label>
-        <label>Decena
-          <input id="quickDecena" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required placeholder="0">
-        </label>
-        <label>Terminal
-          <input id="quickTerminal" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required placeholder="0">
-        </label>
-      </div>
-      <p id="quickDigitsCurrent" class="muted" aria-live="polite">Cargando decena y terminal actuales...</p>
-      <div class="form-buttons">
-        <button class="gold-btn" id="saveQuickDigits" type="button">Guardar decena y terminal</button>
-        <button class="outline-btn" id="reloadQuickDigits" type="button">Recargar actuales</button>
-      </div>
-      <p id="quickDigitsMessage" class="muted" aria-live="polite"></p>
+    <section class="panel" id="dailyPickAdminPanel">
+      <span class="eyebrow">CONTROL DE LA PÁGINA PÚBLICA</span>
+      <h2>🔥 Decena y terminal del día</h2>
+      <p class="muted">Edita exactamente los valores que aparecen al abrir el botón «Decena y terminal del día» en la página principal.</p>
+      <form id="dailyPickAdminForm">
+        <div class="form-grid">
+          <label>Fecha
+            <input id="dailyPickAdminDate" type="date" required>
+          </label>
+          <label>Decena
+            <input id="dailyPickAdminDecena" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required>
+          </label>
+          <label>Terminal
+            <input id="dailyPickAdminTerminal" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required>
+          </label>
+        </div>
+        <div class="form-buttons">
+          <button class="gold-btn" id="saveDailyPickAdmin" type="submit">Guardar cambios del botón público</button>
+        </div>
+        <p id="dailyPickAdminMessage" class="muted" aria-live="polite"></p>
+      </form>
     </section>
 
     <div class="divider"></div>
