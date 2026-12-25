@@ -183,22 +183,21 @@ document.addEventListener("visibilitychange",()=>{
     const pdf=await pdfjs.getDocument({data:bytes}).promise;
     const found=[];
     const digitGroup=game==="3"?"(\\d(?:\\s*-\\s*\\d){2})":"(\\d(?:\\s*-\\s*\\d){3})";
-    const rowPattern=new RegExp("(\\d{1,2}/\\d{1,2}/2026)\\s+"+digitGroup+"\\s+FB\\s+\\d\\s+"+digitGroup+"\\s+FB\\s+\\d","g");
+    const rowPattern=new RegExp("(\\d{1,2}/\\d{1,2}/\\d{4})\\s+"+digitGroup+"\\s+FB\\s+\\d\\s+"+digitGroup+"\\s+FB\\s+\\d","g");
     for(let pageNo=1;pageNo<=pdf.numPages;pageNo++){
       const page=await pdf.getPage(pageNo);
       const content=await page.getTextContent();
       const text=content.items.map(item=>item.str).join(" ").replace(/\s+/g," ");
+      let oldestRowDate="9999-99-99";
       for(const match of text.matchAll(rowPattern)){
         const parts=match[1].split("/");
         const date=parts[2]+"-"+parts[0].padStart(2,"0")+"-"+parts[1].padStart(2,"0");
-        if(date>=YEAR_START){
+        if(date<oldestRowDate)oldestRowDate=date;
+        if(date>=YEAR_START&&date<"2027-01-01"){
           found.push({date,midday:normalizeDigits(match[2]),evening:normalizeDigits(match[3])});
         }
       }
-      const dates=[...text.matchAll(/\b\d{1,2}\/\d{1,2}\/\d{4}\b/g)].map(m=>{
-        const p=m[0].split("/");return p[2]+"-"+p[0].padStart(2,"0")+"-"+p[1].padStart(2,"0");
-      });
-      if(dates.length&&dates.every(date=>date<YEAR_START))break;
+      if(oldestRowDate<YEAR_START)break;
     }
     if(!found.length)throw new Error("No se reconocieron filas del archivo oficial Pick "+game+".");
     return found;
