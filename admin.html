@@ -98,6 +98,35 @@
 
     <div class="divider"></div>
 
+    <section class="panel" id="quickDigitsPanel">
+      <span class="eyebrow">EDICIÓN RÁPIDA · PUBLICACIÓN PÚBLICA</span>
+      <h2>🎯 Decena y terminal</h2>
+      <p class="muted">Cambia los números que aparecen en la página pública. Se conserva la fecha y el resto de los datos publicados.</p>
+      <div class="form-grid">
+        <label>Lotería
+          <select id="quickDigitsState">
+            <option>Florida</option>
+            <option>Georgia</option>
+            <option>New York</option>
+          </select>
+        </label>
+        <label>Decena
+          <input id="quickDecena" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required placeholder="0">
+        </label>
+        <label>Terminal
+          <input id="quickTerminal" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required placeholder="0">
+        </label>
+      </div>
+      <p id="quickDigitsCurrent" class="muted" aria-live="polite">Cargando decena y terminal actuales...</p>
+      <div class="form-buttons">
+        <button class="gold-btn" id="saveQuickDigits" type="button">Guardar decena y terminal</button>
+        <button class="outline-btn" id="reloadQuickDigits" type="button">Recargar actuales</button>
+      </div>
+      <p id="quickDigitsMessage" class="muted" aria-live="polite"></p>
+    </section>
+
+    <div class="divider"></div>
+
     <div class="admin-actions">
       <h2>Pronósticos</h2>
     </div>
