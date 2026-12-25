@@ -2335,3 +2335,6 @@ button:focus-visible,a[href]:focus-visible,[role="button"]:focus-visible,input:f
 .fl-history-table td.fl-history-number{color:#fff;font-size:16px;font-weight:900;letter-spacing:1px;text-shadow:0 0 9px rgba(40,217,255,.22)}
 .fl-history-loading{padding:22px 14px;color:#b9c9d8;text-align:center;font-size:13px;line-height:1.6}
 .fl-history-count{padding:10px 12px;color:#91a4b7;font-size:10px;text-align:right}
+
+.fl-history-toggle{padding:10px 15px;border:1px solid rgba(166,107,255,.55);border-radius:8px;background:rgba(130,83,220,.13);color:#d8c0ff;font-weight:900;cursor:pointer}
+#flHistoryContent[hidden]{display:none!important}
