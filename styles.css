@@ -2532,3 +2532,65 @@ button:focus-visible,a[href]:focus-visible,[role="button"]:focus-visible,input:f
   from { box-shadow: 0 12px 32px rgba(0,0,0,.48), 0 0 10px rgba(214,173,82,.06); }
   to { box-shadow: 0 14px 36px rgba(0,0,0,.5), 0 0 22px rgba(66,232,255,.16); }
 }
+
+
+/* EL BINGOSAN · TEMPORADA NAVIDEÑA AUTOMÁTICA */
+/* Se activa solo entre el 1 de diciembre y el 6 de enero mediante body.holiday-mode. */
+body.holiday-mode{
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(0,213,255,.13),transparent 34%),
+    radial-gradient(ellipse at 88% 18%,rgba(190,35,55,.16),transparent 32%),
+    radial-gradient(ellipse at 50% 78%,rgba(24,130,75,.10),transparent 45%),
+    #050713;
+}
+body.holiday-mode .top{
+  border-bottom-color:rgba(255,205,105,.55);
+  box-shadow:0 8px 30px rgba(0,0,0,.25),0 1px 20px rgba(255,65,65,.12),0 0 18px rgba(55,220,145,.10);
+}
+body.holiday-mode .top:after{
+  content:"";position:absolute;left:0;right:0;bottom:-3px;height:5px;pointer-events:none;
+  background:radial-gradient(circle at 4% 50%,#ff5a63 0 3px,transparent 4px),
+    radial-gradient(circle at 13% 50%,#ffe18a 0 3px,transparent 4px),
+    radial-gradient(circle at 22% 50%,#55f0b0 0 3px,transparent 4px),
+    radial-gradient(circle at 31% 50%,#63dfff 0 3px,transparent 4px),
+    radial-gradient(circle at 40% 50%,#ff5a63 0 3px,transparent 4px),
+    radial-gradient(circle at 49% 50%,#ffe18a 0 3px,transparent 4px),
+    radial-gradient(circle at 58% 50%,#55f0b0 0 3px,transparent 4px),
+    radial-gradient(circle at 67% 50%,#63dfff 0 3px,transparent 4px),
+    radial-gradient(circle at 76% 50%,#ff5a63 0 3px,transparent 4px),
+    radial-gradient(circle at 85% 50%,#ffe18a 0 3px,transparent 4px),
+    radial-gradient(circle at 94% 50%,#55f0b0 0 3px,transparent 4px);
+  filter:drop-shadow(0 0 5px rgba(255,230,150,.65));
+  animation:holidayLightsGlow 2.8s ease-in-out infinite alternate;
+}
+body.holiday-mode:after{
+  content:"";position:fixed;inset:-12vh 0 0;z-index:20;pointer-events:none;
+  opacity:.46;
+  background-image:
+    radial-gradient(2px 2px at 8% 12%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 23% 38%,#d9f7ff 98%,transparent),
+    radial-gradient(3px 3px at 41% 8%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 57% 29%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 73% 16%,#d9f7ff 98%,transparent),
+    radial-gradient(3px 3px at 91% 44%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 15% 71%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 84% 78%,#d9f7ff 98%,transparent);
+  background-size:260px 310px;
+  animation:holidaySnowFall 16s linear infinite;
+}
+body.holiday-mode .hero h1 em,
+body.holiday-mode .brand span{color:#ffe29a;text-shadow:0 0 10px rgba(255,205,105,.65),0 0 24px rgba(255,65,65,.2)}
+body.holiday-mode .hero-line{background:linear-gradient(90deg,transparent,#ff5d69,#ffe29a,#55e5a5,transparent)}
+body.holiday-mode .forecast,
+body.holiday-mode .result-card{border-color:rgba(255,205,105,.34)}
+body.holiday-mode .forecast h3,
+body.holiday-mode .panel h2{ text-shadow:0 0 12px rgba(255,205,105,.2)}
+@keyframes holidaySnowFall{from{transform:translate3d(0,-8%,0)}to{transform:translate3d(-2%,18%,0)}}
+@keyframes holidayLightsGlow{from{opacity:.65;filter:brightness(.85) drop-shadow(0 0 3px rgba(255,230,150,.35))}to{opacity:1;filter:brightness(1.35) drop-shadow(0 0 8px rgba(255,230,150,.85))}}
+@media(max-width:640px){
+  body.holiday-mode:after{opacity:.3;background-size:220px 280px}
+}
+@media(prefers-reduced-motion:reduce){
+  body.holiday-mode:after{animation:none}
+  body.holiday-mode .top:after{animation:none}
+}
