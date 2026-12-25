@@ -226,37 +226,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   $("refreshMembers").addEventListener("click", loadMembers);
 
-  $("pushForm").addEventListener("submit", async e => {
-    e.preventDefault();
-    const button = $("sendPushBtn");
-    const status = $("pushMessageStatus");
-    const title = $("pushTitle").value.trim();
-    const message = $("pushMessage").value.trim();
-    if (!title || !message) {
-      status.textContent = "Escribe el título y el mensaje.";
-      return;
-    }
-    if (!confirm("¿Enviar esta notificación a todos los usuarios suscritos?")) return;
-    button.disabled = true;
-    button.textContent = "ENVIANDO...";
-    status.textContent = "Enviando notificación...";
-    try {
-      const response = await fetch("/api/notificaciones", {
-        method: "POST",
-        headers: { ...auth(), "Content-Type": "application/json" },
-        body: JSON.stringify({ title, message })
-      });
-      const data = await response.json();
-      if (!response.ok || !data.ok) throw new Error(data.error || data.push?.reason || "No se pudo enviar la notificación.");
-      status.textContent = "✅ Notificación enviada a OneSignal. Se entregará a los usuarios suscritos.";
-    } catch (error) {
-      status.textContent = "No se pudo enviar: " + error.message;
-    } finally {
-      button.disabled = false;
-      button.textContent = "ENVIAR NOTIFICACIÓN A LOS USUARIOS";
-    }
-  });
-
   $("refreshResults").addEventListener("click", loadResults);
 
   $("memberForm").addEventListener("submit", async e => {
