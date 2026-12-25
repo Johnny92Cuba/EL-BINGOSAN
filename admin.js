@@ -50,6 +50,75 @@ document.addEventListener("DOMContentLoaded", () => {
     $("fecha").value = new Date().toISOString().slice(0, 10);
   }
 
+  function latestDigitForecast(state, category) {
+    return items.find(x =>
+      x.tipo === "publico" &&
+      String(x.estado || "").toLowerCase() === state.toLowerCase() &&
+      String(x.categoria || "").toLowerCase() === category.toLowerCase()
+    ) || null;
+  }
+
+  async function loadQuickDigits() {
+    const state = $("quickDigitsState").value;
+    $("quickDigitsMessage").textContent = "Consultando publicaciones...";
+    try {
+      await loadAdmin();
+      const decena = latestDigitForecast(state, "Decena");
+      const terminal = latestDigitForecast(state, "Terminal");
+      $("quickDecena").value = decena ? String(decena.numeros).trim() : "";
+      $("quickTerminal").value = terminal ? String(terminal.numeros).trim() : "";
+      $("quickDigitsCurrent").textContent =
+        "Actual en " + state + ": Decena " + (decena ? decena.numeros : "sin publicar") +
+        " · Terminal " + (terminal ? terminal.numeros : "sin publicar");
+      $("quickDigitsMessage").textContent = "";
+    } catch (error) {
+      $("quickDigitsMessage").textContent = error.message;
+    }
+  }
+
+  async function saveQuickDigits() {
+    const state = $("quickDigitsState").value;
+    const decenaValue = $("quickDecena").value.trim();
+    const terminalValue = $("quickTerminal").value.trim();
+    if (!/^[0-9]$/.test(decenaValue) || !/^[0-9]$/.test(terminalValue)) {
+      $("quickDigitsMessage").textContent = "Escribe un solo dígito del 0 al 9 en cada campo.";
+      return;
+    }
+
+    const button = $("saveQuickDigits");
+    button.disabled = true;
+    $("quickDigitsMessage").textContent = "Guardando cambios...";
+    try {
+      await loadAdmin();
+      const entries = [
+        { category: "Decena", value: decenaValue, current: latestDigitForecast(state, "Decena") },
+        { category: "Terminal", value: terminalValue, current: latestDigitForecast(state, "Terminal") }
+      ];
+
+      for (const entry of entries) {
+        const current = entry.current;
+        const body = current
+          ? { estado: current.estado, fecha: current.fecha, categoria: current.categoria, numeros: entry.value, tipo: current.tipo }
+          : { estado: state, fecha: localToday(), categoria: entry.category, numeros: entry.value, tipo: "publico" };
+        const response = await fetch("/api/pronosticos" + (current ? "/" + current.id : ""), {
+          method: current ? "PUT" : "POST",
+          headers: { ...auth(), "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "No se pudo guardar " + entry.category + ".");
+      }
+
+      await loadQuickDigits();
+      $("quickDigitsMessage").textContent = "Decena y terminal actualizados correctamente en " + state + ".";
+    } catch (error) {
+      $("quickDigitsMessage").textContent = error.message;
+      try { await loadQuickDigits(); } catch (_) {}
+    } finally {
+      button.disabled = false;
+    }
+  }
+
   async function loadAdmin() {
     const r = await fetch("/api/pronosticos?todos=1", {
       headers: auth(),
@@ -164,6 +233,7 @@ document.addEventListener("DOMContentLoaded", () => {
       $("loginError").textContent = "";
 
       await loadAdmin();
+      await loadQuickDigits();
       await loadMembers();
       await loadResults();
       resetForm();
@@ -182,6 +252,10 @@ document.addEventListener("DOMContentLoaded", () => {
     $("password").value = "";
     $("loginError").textContent = "";
   });
+
+  $("quickDigitsState").addEventListener("change", loadQuickDigits);
+  $("saveQuickDigits").addEventListener("click", saveQuickDigits);
+  $("reloadQuickDigits").addEventListener("click", loadQuickDigits);
 
   $("refreshMembers").addEventListener("click", loadMembers);
   $("refreshResults").addEventListener("click", loadResults);
