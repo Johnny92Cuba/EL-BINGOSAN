@@ -2425,3 +2425,110 @@ button:focus-visible,a[href]:focus-visible,[role="button"]:focus-visible,input:f
   .feed .forecast,.feed .forecast::before,.feed .forecast::after,.feed .forecast .numbers{animation:none!important}
   .feed .forecast:hover{transform:none}
 }
+
+
+/* EL BINGOSAN · EXPERIENCIA ANIMADA PARA COMPUTADORAS
+   Solo efectos visuales en pantallas grandes; no modifica contenido ni funciones. */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  body:before {
+    animation: bingosanDesktopGrid 34s linear infinite;
+    will-change: background-position;
+  }
+
+  .top {
+    animation: bingosanHeaderGlow 7s ease-in-out infinite;
+  }
+
+  .hero .eyebrow {
+    animation: bingosanEyebrowGlow 3.6s ease-in-out infinite alternate;
+  }
+
+  .hero h1 {
+    animation: bingosanTitleGlow 5s ease-in-out infinite alternate;
+  }
+
+  .hero-line {
+    animation: bingosanHeroLine 3.2s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  .section-head h2,
+  .vip-section-heading h2 {
+    transition: color .3s ease, text-shadow .3s ease;
+  }
+
+  .section-head:hover h2,
+  .vip-section-heading:hover h2 {
+    color: #e8fcff;
+    text-shadow: 0 0 10px rgba(66,232,255,.6), 0 0 25px rgba(66,232,255,.28);
+  }
+
+  .feed .forecast:nth-child(2n) {
+    animation-delay: -2.5s;
+  }
+
+  .feed .forecast:nth-child(3n) {
+    animation-delay: -4s;
+  }
+
+  .result-card,
+  .stats-card,
+  .daily-pick-panel,
+  .official-results,
+  .fl-history {
+    transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+  }
+
+  .result-card:hover,
+  .stats-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 38px rgba(0,0,0,.42), 0 0 24px rgba(66,232,255,.2);
+  }
+
+  .result-pick3 {
+    animation: bingosanResultGlow 3.4s ease-in-out infinite alternate;
+  }
+
+  .vip-forecast-card {
+    animation: bingosanVipAura 5.5s ease-in-out infinite alternate;
+  }
+
+  .vip-forecast-card:nth-child(2n) {
+    animation-delay: -2.7s;
+  }
+}
+
+@keyframes bingosanDesktopGrid {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 38px 38px, 38px 38px; }
+}
+
+@keyframes bingosanHeaderGlow {
+  0%, 100% { box-shadow: 0 8px 30px rgba(0,0,0,.25), 0 1px 12px rgba(66,232,255,.06); }
+  50% { box-shadow: 0 8px 30px rgba(0,0,0,.25), 0 1px 22px rgba(66,232,255,.18); }
+}
+
+@keyframes bingosanEyebrowGlow {
+  from { text-shadow: 0 0 7px rgba(66,232,255,.35); }
+  to { text-shadow: 0 0 15px rgba(66,232,255,.85), 0 0 28px rgba(154,123,255,.3); }
+}
+
+@keyframes bingosanTitleGlow {
+  from { text-shadow: 0 0 12px rgba(57,182,255,.14), 0 6px 28px rgba(0,0,0,.8); }
+  to { text-shadow: 0 0 22px rgba(57,182,255,.32), 0 0 38px rgba(154,123,255,.16), 0 6px 28px rgba(0,0,0,.8); }
+}
+
+@keyframes bingosanHeroLine {
+  0%, 100% { opacity: .72; transform: scaleX(.82); filter: brightness(.9); }
+  50% { opacity: 1; transform: scaleX(1.12); filter: brightness(1.35); }
+}
+
+@keyframes bingosanResultGlow {
+  from { text-shadow: 0 0 6px rgba(66,232,255,.55), 0 0 14px rgba(66,232,255,.25); }
+  to { text-shadow: 0 0 10px rgba(66,232,255,.9), 0 0 24px rgba(66,232,255,.48); }
+}
+
+@keyframes bingosanVipAura {
+  from { box-shadow: 0 12px 32px rgba(0,0,0,.48), 0 0 10px rgba(214,173,82,.06); }
+  to { box-shadow: 0 14px 36px rgba(0,0,0,.5), 0 0 22px rgba(66,232,255,.16); }
+}
