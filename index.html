@@ -122,17 +122,20 @@
         <option value="10">Noviembre</option><option value="11">Diciembre</option>
       </select>
       <button type="button" id="flHistoryRefresh">↻ ACTUALIZAR</button>
+      <button type="button" id="flHistoryToggle" class="fl-history-toggle" aria-expanded="true" aria-controls="flHistoryContent">− CERRAR RESULTADOS</button>
     </div>
-    <div class="fl-history-status" id="flHistoryStatus" role="status" aria-live="polite">
-      <strong>PREPARANDO HISTORIAL…</strong>
-      <span>Conectando con los archivos oficiales de Florida Lottery. Los resultados se mostrarán aquí mismo.</span>
-    </div>
-    <div class="fl-history-table-wrap">
-      <div id="flHistoryTable" class="fl-history-table" aria-live="polite">
-        <div class="fl-history-loading">Cargando resultados oficiales de Pick 3 y Pick 4…</div>
+    <div id="flHistoryContent">
+      <div class="fl-history-status" id="flHistoryStatus" role="status" aria-live="polite">
+        <strong>PREPARANDO HISTORIAL…</strong>
+        <span>Conectando con los archivos oficiales de Florida Lottery. Los resultados se mostrarán aquí mismo.</span>
       </div>
+      <div class="fl-history-table-wrap">
+        <div id="flHistoryTable" class="fl-history-table" aria-live="polite">
+          <div class="fl-history-loading">Cargando resultados oficiales de Pick 3 y Pick 4…</div>
+        </div>
+      </div>
+      <p class="fl-history-note">Fuente: Florida Lottery · Pick 3 y Pick 4 · Mediodía y noche. Se conservan los ceros iniciales y no se incluye Fireball. La consulta se realiza dentro de EL BINGOSAN.</p>
     </div>
-    <p class="fl-history-note">Fuente: Florida Lottery · Pick 3 y Pick 4 · Mediodía y noche. Se conservan los ceros iniciales y no se incluye Fireball. La consulta se realiza dentro de EL BINGOSAN.</p>
   </section>
 
   <!-- RESULTADOS OFICIALES: SECCIÓN INDEPENDIENTE DE LOS PRONÓSTICOS -->
