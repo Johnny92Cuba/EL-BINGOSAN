@@ -123,23 +123,16 @@
       </select>
       <button type="button" id="flHistoryRefresh">↻ ACTUALIZAR</button>
     </div>
-    <div class="fl-history-columns">
-      <article class="fl-history-game">
-        <div class="fl-game-icon">3</div>
-        <div><span>PICK 3</span><strong>3 cifras</strong><small>Mediodía · Noche</small></div>
-        <a href="https://files.floridalottery.com/exptkt/Pick_3_winning_numbers_history.pdf" target="_blank" rel="noopener noreferrer">ABRIR ARCHIVO OFICIAL ↗</a>
-      </article>
-      <article class="fl-history-game">
-        <div class="fl-game-icon four">4</div>
-        <div><span>PICK 4</span><strong>4 cifras</strong><small>Mediodía · Noche</small></div>
-        <a href="https://files.floridalottery.com/exptkt/Pick_4_winning_numbers_history.pdf" target="_blank" rel="noopener noreferrer">ABRIR ARCHIVO OFICIAL ↗</a>
-      </article>
+    <div class="fl-history-status" id="flHistoryStatus" role="status" aria-live="polite">
+      <strong>PREPARANDO HISTORIAL…</strong>
+      <span>Conectando con los archivos oficiales de Florida Lottery. Los resultados se mostrarán aquí mismo.</span>
     </div>
-    <div class="fl-history-status" id="flHistoryStatus" role="status">
-      <strong>ARCHIVO EN PREPARACIÓN</strong>
-      <span>La sección ya está visible. Estamos conectando la lectura automática de los archivos oficiales para mostrar cada fecha con sus dos juegos y turnos, sin inventar ni alterar resultados.</span>
+    <div class="fl-history-table-wrap">
+      <div id="flHistoryTable" class="fl-history-table" aria-live="polite">
+        <div class="fl-history-loading">Cargando resultados oficiales de Pick 3 y Pick 4…</div>
+      </div>
     </div>
-    <p class="fl-history-note">Fuente: Florida Lottery. En caso de discrepancia, prevalece el registro oficial de la Lotería de Florida.</p>
+    <p class="fl-history-note">Fuente: Florida Lottery · Pick 3 y Pick 4 · Mediodía y noche. Se conservan los ceros iniciales y no se incluye Fireball. La consulta se realiza dentro de EL BINGOSAN.</p>
   </section>
 
   <!-- RESULTADOS OFICIALES: SECCIÓN INDEPENDIENTE DE LOS PRONÓSTICOS -->
@@ -494,6 +487,7 @@
   © <span id="year"></span> EL BINGOSAN JOHNNY92 · SUERTE Y BENDICIONES
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 <script src="/app.js"></script>
 
 <script>
