@@ -2322,3 +2322,16 @@ button:focus-visible,a[href]:focus-visible,[role="button"]:focus-visible,input:f
 .fl-history-status span{color:#c3cbd5;font-size:12px;line-height:1.6}
 .fl-history-note{margin:12px 0 0;color:#778899;font-size:10px;line-height:1.5}
 @media(max-width:560px){.fl-history-columns{grid-template-columns:1fr}.fl-history-head{gap:10px}.fl-history-game{padding:12px}.fl-history-controls select{min-width:120px}}
+
+/* HISTORIAL FLORIDA: tabla de resultados dentro de EL BINGOSAN */
+.fl-history-table-wrap{width:100%;overflow-x:auto;margin-top:14px;border:1px solid rgba(40,217,255,.22);border-radius:12px;background:rgba(3,9,16,.72);-webkit-overflow-scrolling:touch}
+.fl-history-table{min-width:650px}
+.fl-history-table table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.fl-history-table th{padding:12px 9px;background:rgba(22,49,67,.9);color:#91eaff;font-size:10px;letter-spacing:.6px;text-align:center;white-space:nowrap}
+.fl-history-table th:first-child,.fl-history-table td:first-child{text-align:left}
+.fl-history-table th small{font-size:9px;color:#8b9cad}
+.fl-history-table td{padding:10px 9px;border-top:1px solid rgba(120,160,190,.13);color:#c8d6e3;font-size:12px;text-align:center;white-space:nowrap}
+.fl-history-table tbody tr:nth-child(even){background:rgba(255,255,255,.025)}
+.fl-history-table td.fl-history-number{color:#fff;font-size:16px;font-weight:900;letter-spacing:1px;text-shadow:0 0 9px rgba(40,217,255,.22)}
+.fl-history-loading{padding:22px 14px;color:#b9c9d8;text-align:center;font-size:13px;line-height:1.6}
+.fl-history-count{padding:10px 12px;color:#91a4b7;font-size:10px;text-align:right}
