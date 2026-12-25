@@ -112,7 +112,7 @@ document.addEventListener("visibilitychange",()=>{
     const dayFormatter=new Intl.DateTimeFormat("es-ES",{weekday:"long"});
     const dateFormatter=new Intl.DateTimeFormat("es-ES",{day:"2-digit",month:"long",year:"numeric"});
     feed.innerHTML=Array.from(groups.entries()).map(([date,items])=>{
-      const parsed=/^\\d{4}-\\d{2}-\\d{2}$/.test(date)?new Date(date+"T12:00:00"):null;
+      const parsed=/^\d{4}-\d{2}-\d{2}$/.test(date)?new Date(date+"T12:00:00"):null;
       const weekday=parsed?dayFormatter.format(parsed):"Fecha pendiente";
       const fullDate=parsed?dateFormatter.format(parsed):esc(date);
       return `<section class="result-day-group">
