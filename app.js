@@ -212,7 +212,7 @@ document.addEventListener("visibilitychange",()=>{
       return;
     }
     const fmt=new Intl.DateTimeFormat("es-ES",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"});
-    table.innerHTML='<table><thead><tr><th>FECHA</th><th>PICK 3<br><small>MEDIODÍA</small></th><th>PICK 3<br><small>NOCHE</small></th><th>PICK 4<br><small>MEDIODÍA</small></th><th>PICK 4<br><small>NOCHE</small></th></tr></thead><tbody>'+
+    table.innerHTML='<table><thead><tr><th rowspan="2">FECHA</th><th colspan="2">MEDIODÍA</th><th colspan="2">NOCHE</th></tr><tr><th>PICK 3</th><th>PICK 4</th><th>PICK 3</th><th>PICK 4</th></tr></thead><tbody>'+
       rows.map(row=>'<tr><td>'+fmt.format(new Date(row.date+"T12:00:00Z"))+'</td><td class="fl-history-number">'+(row.p3m||"—")+'</td><td class="fl-history-number">'+(row.p3e||"—")+'</td><td class="fl-history-number">'+(row.p4m||"—")+'</td><td class="fl-history-number">'+(row.p4e||"—")+'</td></tr>').join("")+
       '</tbody></table><div class="fl-history-count">'+rows.length+' días mostrados · '+allRows.length+' días cargados</div>';
   }
