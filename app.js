@@ -211,10 +211,16 @@ document.addEventListener("visibilitychange",()=>{
       table.innerHTML='<div class="fl-history-loading">No hay resultados disponibles para este mes.</div>';
       return;
     }
-    const fmt=new Intl.DateTimeFormat("es-ES",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"});
-    table.innerHTML='<table><thead><tr><th>FECHA</th><th>HORARIO</th><th>PICK 3</th><th>PICK 4</th></tr></thead><tbody>'+
-      rows.map(row=>'<tr class="fl-history-midday"><td rowspan="2">'+fmt.format(new Date(row.date+"T12:00:00Z"))+'</td><td>☀️ MEDIODÍA</td><td class="fl-history-number">'+(row.p3m||"—")+'</td><td class="fl-history-number">'+(row.p4m||"—")+'</td></tr><tr class="fl-history-night"><td>🌙 NOCHE</td><td class="fl-history-number">'+(row.p3e||"—")+'</td><td class="fl-history-number">'+(row.p4e||"—")+'</td></tr>').join("")+
-      '</tbody></table><div class="fl-history-count">'+rows.length+' días mostrados · '+allRows.length+' días cargados</div>';
+    const fmt=new Intl.DateTimeFormat("es-ES",{day:"2-digit",month:"long",year:"numeric",timeZone:"UTC"});
+    const pair=(p3,p4)=>{
+      const three=p3||"—";
+      const four=String(p4||"");
+      const fourDisplay=four.length===4?four.slice(0,2)+"-"+four.slice(2):four||"—";
+      return three+"-"+fourDisplay;
+    };
+    table.innerHTML='<div class="fl-history-days">'+
+      rows.map(row=>'<section class="fl-history-day"><h3>'+fmt.format(new Date(row.date+"T12:00:00Z"))+'</h3><div class="fl-history-periods"><div class="fl-history-period fl-history-midday"><h4>☀️ MEDIODÍA</h4><strong class="fl-history-number">'+pair(row.p3m,row.p4m)+'</strong></div><div class="fl-history-period fl-history-night"><h4>🌙 NOCHE</h4><strong class="fl-history-number">'+pair(row.p3e,row.p4e)+'</strong></div></div></section>').join("")+
+      '</div><div class="fl-history-count">'+rows.length+' días mostrados · '+allRows.length+' días cargados</div>';
   }
   async function load(){
     if(loading)return;

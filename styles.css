@@ -2594,3 +2594,14 @@ body.holiday-mode .panel h2{ text-shadow:0 0 12px rgba(255,205,105,.2)}
   body.holiday-mode:after{animation:none}
   body.holiday-mode .top:after{animation:none}
 }
+
+/* Florida 2026: dos columnas por fecha, con Pick 3 y Pick 4 unidos */
+.fl-history-table{min-width:0}
+.fl-history-days{display:grid;gap:12px;padding:12px}
+.fl-history-day{padding:12px;border:1px solid rgba(40,217,255,.2);border-radius:12px;background:rgba(7,16,27,.72)}
+.fl-history-day h3{margin:0 0 10px;color:#eafaff;font-size:13px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;text-align:center}
+.fl-history-periods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fl-history-period{display:flex;min-width:0;flex-direction:column;align-items:center;gap:9px;padding:10px;border:1px solid rgba(40,217,255,.2);border-radius:9px;background:rgba(12,26,40,.8)}
+.fl-history-period h4{margin:0;text-align:center;font-size:11px;color:#91eaff;letter-spacing:.6px}
+.fl-history-period .fl-history-number{color:#fff;font-size:clamp(14px,3.5vw,19px);font-weight:900;letter-spacing:1px;text-shadow:0 0 9px rgba(40,217,255,.3);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:420px){.fl-history-days{padding:8px}.fl-history-periods{gap:6px}.fl-history-period{padding:9px 4px}.fl-history-period .fl-history-number{font-size:14px;letter-spacing:.3px}}
