@@ -143,22 +143,104 @@ document.addEventListener("visibilitychange",()=>{
 
 
 
-// PANEL HISTORIAL FLORIDA 2026: acciones seguras mientras se completa la importación automática.
+// HISTORIAL FLORIDA 2026: lectura en la página de los PDF oficiales Pick 3 y Pick 4.
 (function(){
   const month=document.getElementById("flHistoryMonth");
   const refresh=document.getElementById("flHistoryRefresh");
   const status=document.getElementById("flHistoryStatus");
-  if(!month||!refresh||!status)return;
-  month.addEventListener("change",()=>{
-    const label=month.options[month.selectedIndex].text;
-    status.querySelector("strong").textContent="CONSULTA SELECCIONADA: "+label.toUpperCase();
-    status.querySelector("span").textContent="Los archivos oficiales de Pick 3 y Pick 4 están disponibles en los enlaces de arriba. La carga combinada por fecha se habilitará al terminar la lectura y validación automática.";
-  });
-  refresh.addEventListener("click",()=>{
-    refresh.disabled=true;
-    refresh.textContent="CONSULTANDO…";
-    status.querySelector("strong").textContent="FUENTE OFICIAL VERIFICADA";
-    status.querySelector("span").textContent="Para evitar mostrar cifras incorrectas, esta vista todavía no presenta resultados importados. Puedes abrir los archivos oficiales de cada juego mientras se completa la conexión.";
-    window.setTimeout(()=>{refresh.disabled=false;refresh.textContent="↻ ACTUALIZAR";},700);
-  });
+  const table=document.getElementById("flHistoryTable");
+  if(!month||!refresh||!status||!table)return;
+  const PDFJS_VERSION="3.11.174";
+  const YEAR_START="2026-01-01";
+  let allRows=[];
+  let loading=false;
+  const setStatus=(title,message)=>{
+    status.querySelector("strong").textContent=title;
+    status.querySelector("span").textContent=message;
+  };
+  const loadPdfJs=()=>{
+    if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);
+    return new Promise((resolve,reject)=>{
+      const existing=document.querySelector('script[data-fl-pdfjs="1"]');
+      if(existing){
+        existing.addEventListener("load",()=>window.pdfjsLib?resolve(window.pdfjsLib):reject(new Error("No se pudo iniciar el lector PDF.")),{once:true});
+        existing.addEventListener("error",()=>reject(new Error("No se pudo cargar el lector PDF.")),{once:true});
+        return;
+      }
+      const script=document.createElement("script");
+      script.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/"+PDFJS_VERSION+"/pdf.min.js";
+      script.dataset.flPdfjs="1";
+      script.onload=()=>window.pdfjsLib?resolve(window.pdfjsLib):reject(new Error("El lector PDF no está disponible."));
+      script.onerror=()=>reject(new Error("No se pudo cargar el lector PDF."));
+      document.head.appendChild(script);
+    });
+  };
+  const normalizeDigits=value=>value.replace(/\s|-/g,"");
+  async function readGame(pdfjs,game){
+    const response=await fetch("/api/florida-pdf?juego="+game,{cache:"no-store"});
+    if(!response.ok)throw new Error("No se pudo descargar el archivo oficial Pick "+game+" (HTTP "+response.status+").");
+    const bytes=new Uint8Array(await response.arrayBuffer());
+    const pdf=await pdfjs.getDocument({data:bytes}).promise;
+    const found=[];
+    const digitGroup=game==="3"?"(\\d(?:\\s*-\\s*\\d){2})":"(\\d(?:\\s*-\\s*\\d){3})";
+    const rowPattern=new RegExp("(\\d{1,2}/\\d{1,2}/2026)\\s+"+digitGroup+"\\s+FB\\s+\\d\\s+"+digitGroup+"\\s+FB\\s+\\d","g");
+    for(let pageNo=1;pageNo<=pdf.numPages;pageNo++){
+      const page=await pdf.getPage(pageNo);
+      const content=await page.getTextContent();
+      const text=content.items.map(item=>item.str).join(" ").replace(/\s+/g," ");
+      for(const match of text.matchAll(rowPattern)){
+        const parts=match[1].split("/");
+        const date=parts[2]+"-"+parts[0].padStart(2,"0")+"-"+parts[1].padStart(2,"0");
+        if(date>=YEAR_START){
+          found.push({date,midday:normalizeDigits(match[2]),evening:normalizeDigits(match[3])});
+        }
+      }
+      const dates=[...text.matchAll(/\b\d{1,2}\/\d{1,2}\/\d{4}\b/g)].map(m=>{
+        const p=m[0].split("/");return p[2]+"-"+p[0].padStart(2,"0")+"-"+p[1].padStart(2,"0");
+      });
+      if(dates.length&&dates.every(date=>date<YEAR_START))break;
+    }
+    if(!found.length)throw new Error("No se reconocieron filas del archivo oficial Pick "+game+".");
+    return found;
+  }
+  function render(){
+    const selected=month.value;
+    const rows=allRows.filter(row=>selected==="all"||Number(row.date.slice(5,7))-1===Number(selected));
+    if(!rows.length){
+      table.innerHTML='<div class="fl-history-loading">No hay resultados disponibles para este mes.</div>';
+      return;
+    }
+    const fmt=new Intl.DateTimeFormat("es-ES",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"});
+    table.innerHTML='<table><thead><tr><th>FECHA</th><th>PICK 3<br><small>MEDIODÍA</small></th><th>PICK 3<br><small>NOCHE</small></th><th>PICK 4<br><small>MEDIODÍA</small></th><th>PICK 4<br><small>NOCHE</small></th></tr></thead><tbody>'+
+      rows.map(row=>'<tr><td>'+fmt.format(new Date(row.date+"T12:00:00Z"))+'</td><td class="fl-history-number">'+(row.p3m||"—")+'</td><td class="fl-history-number">'+(row.p3e||"—")+'</td><td class="fl-history-number">'+(row.p4m||"—")+'</td><td class="fl-history-number">'+(row.p4e||"—")+'</td></tr>').join("")+
+      '</tbody></table><div class="fl-history-count">'+rows.length+' días mostrados · '+allRows.length+' días cargados</div>';
+  }
+  async function load(){
+    if(loading)return;
+    loading=true;refresh.disabled=true;refresh.textContent="CARGANDO…";
+    table.innerHTML='<div class="fl-history-loading">Descargando y leyendo los archivos oficiales…</div>';
+    setStatus("CONECTANDO CON FLORIDA LOTTERY","Leyendo los historiales oficiales de Pick 3 y Pick 4. Los resultados aparecerán aquí, sin abrir otras páginas.");
+    try{
+      const pdfjs=await loadPdfJs();
+      pdfjs.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/"+PDFJS_VERSION+"/pdf.worker.min.js";
+      const [p3,p4]=await Promise.all([readGame(pdfjs,"3"),readGame(pdfjs,"4")]);
+      const merged=new Map();
+      p3.forEach(row=>{const item=merged.get(row.date)||{date:row.date};item.p3m=row.midday;item.p3e=row.evening;merged.set(row.date,item);});
+      p4.forEach(row=>{const item=merged.get(row.date)||{date:row.date};item.p4m=row.midday;item.p4e=row.evening;merged.set(row.date,item);});
+      allRows=[...merged.values()].sort((a,b)=>b.date.localeCompare(a.date));
+      if(!allRows.length)throw new Error("Los archivos oficiales no contienen resultados de 2026.");
+      render();
+      const last=allRows[0].date;
+      setStatus("HISTORIAL CARGADO · "+allRows.length+" DÍAS","Fuente oficial consultada. Última fecha disponible en los archivos: "+last+". Pulsa ACTUALIZAR para volver a consultar.");
+    }catch(error){
+      console.error("Historial Florida:",error);
+      table.innerHTML='<div class="fl-history-loading">No se pudo cargar el historial. '+String(error.message||error)+'</div>';
+      setStatus("NO SE PUDO CARGAR","Comprueba tu conexión y vuelve a pulsar ACTUALIZAR. No se mostrarán números que no hayan podido verificarse.");
+    }finally{
+      loading=false;refresh.disabled=false;refresh.textContent="↻ ACTUALIZAR";
+    }
+  }
+  month.addEventListener("change",()=>{if(allRows.length)render();});
+  refresh.addEventListener("click",load);
+  load();
 })();
