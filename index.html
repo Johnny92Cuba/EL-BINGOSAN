@@ -934,5 +934,18 @@
   });
 </script>
 
+
+<script>
+/* Temporada navideña automática: del 1 de diciembre al 6 de enero,
+   según la fecha local del dispositivo. El 7 de enero vuelve el tema normal. */
+(function bingosanHolidaySeason(){
+  const now = new Date();
+  const month = now.getMonth();
+  const day = now.getDate();
+  const active = (month === 11) || (month === 0 && day <= 6);
+  document.body.classList.toggle("holiday-mode", active);
+})();
+</script>
+
 </body>
 </html>
