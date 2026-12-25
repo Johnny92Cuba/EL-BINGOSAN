@@ -100,6 +100,48 @@
   </nav>
 
 
+  <!-- HISTORIAL FLORIDA 2026: PANEL VISUAL INDEPENDIENTE -->
+  <section class="fl-history" id="floridaHistory" aria-labelledby="flHistoryTitle">
+    <div class="fl-history-head">
+      <div>
+        <span class="eyebrow">ARCHIVO HISTÓRICO · FUENTE OFICIAL</span>
+        <h2 id="flHistoryTitle">📚 HISTORIAL FLORIDA 2026</h2>
+        <p>Pick 3 + Pick 4 · Mediodía y noche · Desde el 1 de enero de 2026</p>
+      </div>
+      <span class="fl-history-live"><i></i> FUENTE OFICIAL</span>
+    </div>
+    <div class="fl-history-controls">
+      <label for="flHistoryMonth">Consultar mes</label>
+      <select id="flHistoryMonth">
+        <option value="all">Todo 2026</option>
+        <option value="0">Enero</option><option value="1">Febrero</option>
+        <option value="2">Marzo</option><option value="3">Abril</option>
+        <option value="4">Mayo</option><option value="5">Junio</option>
+        <option value="6">Julio</option><option value="7">Agosto</option>
+        <option value="8">Septiembre</option><option value="9">Octubre</option>
+        <option value="10">Noviembre</option><option value="11">Diciembre</option>
+      </select>
+      <button type="button" id="flHistoryRefresh">↻ ACTUALIZAR</button>
+    </div>
+    <div class="fl-history-columns">
+      <article class="fl-history-game">
+        <div class="fl-game-icon">3</div>
+        <div><span>PICK 3</span><strong>3 cifras</strong><small>Mediodía · Noche</small></div>
+        <a href="https://files.floridalottery.com/exptkt/Pick_3_winning_numbers_history.pdf" target="_blank" rel="noopener noreferrer">ABRIR ARCHIVO OFICIAL ↗</a>
+      </article>
+      <article class="fl-history-game">
+        <div class="fl-game-icon four">4</div>
+        <div><span>PICK 4</span><strong>4 cifras</strong><small>Mediodía · Noche</small></div>
+        <a href="https://files.floridalottery.com/exptkt/Pick_4_winning_numbers_history.pdf" target="_blank" rel="noopener noreferrer">ABRIR ARCHIVO OFICIAL ↗</a>
+      </article>
+    </div>
+    <div class="fl-history-status" id="flHistoryStatus" role="status">
+      <strong>ARCHIVO EN PREPARACIÓN</strong>
+      <span>La sección ya está visible. Estamos conectando la lectura automática de los archivos oficiales para mostrar cada fecha con sus dos juegos y turnos, sin inventar ni alterar resultados.</span>
+    </div>
+    <p class="fl-history-note">Fuente: Florida Lottery. En caso de discrepancia, prevalece el registro oficial de la Lotería de Florida.</p>
+  </section>
+
   <!-- RESULTADOS OFICIALES: SECCIÓN INDEPENDIENTE DE LOS PRONÓSTICOS -->
   <section class="official-results" aria-labelledby="officialResultsTitle">
     <div class="section-head">
