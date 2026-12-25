@@ -2338,3 +2338,90 @@ button:focus-visible,a[href]:focus-visible,[role="button"]:focus-visible,input:f
 
 .fl-history-toggle{padding:10px 15px;border:1px solid rgba(166,107,255,.55);border-radius:8px;background:rgba(130,83,220,.13);color:#d8c0ff;font-weight:900;cursor:pointer}
 #flHistoryContent[hidden]{display:none!important}
+
+
+/* PRONOSTICOS PUBLICOS · NEON ANIMADO Y NUMEROS RADIANTES */
+.feed .forecast{
+  isolation:isolate;
+  border-color:rgba(48,218,255,.42);
+  background:
+    radial-gradient(ellipse at 50% 0,rgba(30,210,255,.13),transparent 58%),
+    linear-gradient(145deg,rgba(12,27,43,.98),rgba(5,9,22,.99));
+  box-shadow:0 10px 30px rgba(0,0,0,.38),0 0 15px rgba(0,205,255,.09),inset 0 0 22px rgba(35,190,255,.035);
+  animation:publicForecastFloat 5s ease-in-out infinite;
+}
+.feed .forecast::before{
+  height:2px;
+  background:linear-gradient(90deg,transparent,#34eaff,#b45cff,#34eaff,transparent);
+  background-size:220% 100%;
+  animation:publicForecastLine 3.8s linear infinite;
+  box-shadow:0 0 12px rgba(52,234,255,.72);
+}
+.feed .forecast::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:-35%;
+  left:-70%;
+  width:48%;
+  height:170%;
+  pointer-events:none;
+  transform:rotate(22deg);
+  background:linear-gradient(90deg,transparent,rgba(92,235,255,.075),transparent);
+  animation:publicForecastSweep 6.5s ease-in-out infinite;
+}
+.feed .forecast:hover{
+  transform:translateY(-6px) scale(1.012);
+  border-color:#75f2ff;
+  box-shadow:0 16px 38px rgba(0,0,0,.5),0 0 25px rgba(0,218,255,.25),inset 0 0 24px rgba(35,190,255,.07);
+}
+.feed .forecast .tag{
+  border-color:rgba(67,226,255,.55);
+  color:#a9f6ff;
+  background:rgba(15,190,230,.09);
+  box-shadow:0 0 12px rgba(38,218,255,.13);
+}
+.feed .forecast h3{
+  color:#c8faff;
+  text-shadow:0 0 8px rgba(65,224,255,.4),0 0 17px rgba(65,224,255,.18);
+}
+.feed .forecast .numbers{
+  display:block;
+  padding:13px 12px;
+  margin:14px 0 10px;
+  border:1px solid rgba(61,220,255,.2);
+  border-radius:10px;
+  background:linear-gradient(110deg,rgba(0,18,32,.75),rgba(12,17,42,.68));
+  color:#fff;
+  font-size:clamp(22px,3.2vw,29px);
+  font-weight:1000;
+  letter-spacing:3px;
+  word-spacing:9px;
+  line-height:2;
+  text-align:center;
+  text-shadow:0 0 5px #fff,0 0 12px rgba(62,230,255,.95),0 0 25px rgba(62,180,255,.65);
+  box-shadow:inset 0 0 18px rgba(42,207,255,.08),0 0 14px rgba(42,207,255,.08);
+  animation:publicNumbersGlow 2.8s ease-in-out infinite alternate;
+}
+@keyframes publicForecastFloat{
+  0%,100%{box-shadow:0 10px 30px rgba(0,0,0,.38),0 0 13px rgba(0,205,255,.08),inset 0 0 22px rgba(35,190,255,.03)}
+  50%{box-shadow:0 12px 32px rgba(0,0,0,.4),0 0 21px rgba(0,205,255,.17),inset 0 0 25px rgba(35,190,255,.06)}
+}
+@keyframes publicForecastLine{to{background-position:220% 0}}
+@keyframes publicForecastSweep{
+  0%,18%{left:-70%;opacity:0}
+  35%{opacity:1}
+  62%,100%{left:135%;opacity:0}
+}
+@keyframes publicNumbersGlow{
+  from{filter:brightness(.94);text-shadow:0 0 5px #fff,0 0 10px rgba(62,230,255,.72),0 0 19px rgba(62,180,255,.42)}
+  to{filter:brightness(1.16);text-shadow:0 0 7px #fff,0 0 15px rgba(62,230,255,1),0 0 29px rgba(62,180,255,.82)}
+}
+@media(max-width:520px){
+  .feed .forecast{padding:17px}
+  .feed .forecast .numbers{font-size:clamp(20px,5.6vw,26px);letter-spacing:2px;word-spacing:6px;padding:11px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .feed .forecast,.feed .forecast::before,.feed .forecast::after,.feed .forecast .numbers{animation:none!important}
+  .feed .forecast:hover{transform:none}
+}
