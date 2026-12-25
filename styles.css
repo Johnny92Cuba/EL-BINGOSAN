@@ -2801,3 +2801,29 @@ textarea:focus-visible{
   box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 2px 5px rgba(0,0,0,.18);
   vertical-align:middle;
 }
+
+
+/* RESULTADOS OFICIALES · TARJETAS MÁS COMPACTAS */
+.official-results{padding:14px 13px;margin:10px 0 28px}
+.official-results .section-head{margin-bottom:9px}
+.official-results .section-head h2{font-size:clamp(18px,3.5vw,23px)}
+.results-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.result-card{padding:9px 10px;border-radius:10px}
+.result-lottery{gap:6px;font-size:9px;letter-spacing:.8px}
+.result-card h3{margin:5px 0 3px;font-size:10px;letter-spacing:.6px}
+.result-lottery-logo{width:29px;height:29px;flex-basis:29px;font-size:18px}
+.result-pick3{font-size:clamp(30px,5vw,37px);letter-spacing:1px}
+.result-number-separator{font-size:clamp(15px,2.5vw,19px)}
+.result-other-numbers{font-size:clamp(16px,3.2vw,21px);letter-spacing:.5px}
+.result-numbers{gap:2px}
+.result-day-heading{margin:12px 0 7px;padding-bottom:6px}
+.result-weekday{font-size:13px}
+.result-full-date{font-size:11px}
+@media(max-width:520px){
+  .official-results{padding:11px 9px;margin-bottom:22px}
+  .results-grid{grid-template-columns:1fr 1fr;gap:6px}
+  .result-card{padding:8px 7px}
+  .result-lottery-logo{width:25px;height:25px;flex-basis:25px}
+  .result-pick3{font-size:clamp(27px,7vw,34px)}
+  .result-other-numbers{font-size:clamp(14px,4vw,19px)}
+}
