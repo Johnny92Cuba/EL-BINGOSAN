@@ -99,6 +99,55 @@
     <button class="tab" data-state="New York">New York</button>
   </nav>
 
+  <!-- PROMOCIÓN: RIFA ESPECIAL -->
+  <section class="rifa-promo" aria-label="Rifa especial">
+    <button id="rifaEspecialToggle" class="rifa-promo-toggle" type="button"
+      aria-expanded="false" aria-controls="rifaEspecialPanel">
+      🎟️ RIFA <span id="rifaEspecialArrow" aria-hidden="true">＋</span>
+    </button>
+
+    <div id="rifaEspecialPanel" class="rifa-promo-panel" hidden>
+      <div class="rifa-promo-kicker">🍀 PROMOCIÓN ESPECIAL · EL BINGOSAN</div>
+      <h2>🎉 ¡GRAN RIFA ESPECIAL! 📺🍀</h2>
+      <p>Todos los participantes que <strong>jueguen más de $500 CUP</strong> tendrán derecho a participar en una rifa especial por el Fijo de la <strong>Florida</strong>.</p>
+      <div class="rifa-prize">
+        <span>🏆 PREMIO</span>
+        <strong>Un televisor de 32 pulgadas</strong>
+        <small>¡Para el ganador!</small>
+      </div>
+      <p>🚚 <strong>¡Y lo mejor!</strong> El premio será enviado hasta la puerta de su casa.</p>
+      <p class="rifa-promo-highlight">🍀 ¡Participa, juega y tendrás la oportunidad de llevarte este magnífico premio!</p>
+      <a class="rifa-whatsapp-link"
+        href="https://chat.whatsapp.com/LcexQePHyax0JmEFoP4HID?s=cl&amp;p=i&amp;iam=2"
+        target="_blank" rel="noopener noreferrer">
+        <span aria-hidden="true">🟢</span> ENTRAR AL GRUPO Y PARTICIPAR
+      </a>
+      <p class="rifa-promo-luck">¡Mucha suerte para todos! 🎱</p>
+    </div>
+  </section>
+
+  <style>
+    .rifa-promo{width:100%;max-width:760px;margin:18px auto 24px;padding:0 2px;box-sizing:border-box}
+    .rifa-promo-toggle{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;padding:14px 20px;border:1px solid #d6ad52;border-radius:12px;background:linear-gradient(120deg,#17130b,#090909);color:#f2d27c;font-size:17px;font-weight:900;letter-spacing:1.5px;cursor:pointer;box-shadow:0 0 16px rgba(214,173,82,.18);transition:transform .2s,box-shadow .2s,border-color .2s}
+    .rifa-promo-toggle:hover{transform:translateY(-2px);border-color:#ffe6a0;box-shadow:0 0 22px rgba(214,173,82,.3)}
+    .rifa-promo-panel{margin-top:12px;padding:clamp(18px,4vw,28px);border:1px solid rgba(214,173,82,.65);border-radius:16px;background:radial-gradient(ellipse at top,rgba(107,75,20,.22),transparent 58%),linear-gradient(145deg,#17130b,#080808 72%);color:#f5f1e7;text-align:center;box-shadow:0 12px 35px rgba(0,0,0,.4);animation:rifaPanelIn .35s ease both}
+    .rifa-promo-panel[hidden]{display:none!important}
+    .rifa-promo-kicker{color:#e6bd62;font-size:11px;font-weight:900;letter-spacing:2px}
+    .rifa-promo-panel h2{margin:12px 0 16px;color:#ffe29a;font-size:clamp(20px,4.5vw,27px);line-height:1.25}
+    .rifa-promo-panel p{margin:13px 0;color:#eee;font-size:15px;line-height:1.7}
+    .rifa-promo-panel p strong{color:#ffe29a}
+    .rifa-prize{display:flex;flex-direction:column;gap:5px;margin:18px auto;padding:16px 12px;max-width:440px;border:1px solid rgba(230,189,98,.55);border-radius:12px;background:rgba(214,173,82,.08)}
+    .rifa-prize span{color:#e6bd62;font-size:12px;font-weight:900;letter-spacing:2px}
+    .rifa-prize strong{color:#fff0bf;font-size:clamp(19px,4vw,24px)}
+    .rifa-prize small{color:#c9c1af;font-size:13px}
+    .rifa-promo-panel .rifa-promo-highlight{color:#ffe29a;font-weight:800}
+    .rifa-whatsapp-link{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;max-width:470px;min-height:52px;box-sizing:border-box;margin:20px auto 10px;padding:14px 18px;border:1px solid #49d889;border-radius:10px;background:linear-gradient(135deg,#087c43,#16a05b);color:#fff;text-decoration:none;font-size:14px;font-weight:900;letter-spacing:.4px;box-shadow:0 0 18px rgba(22,160,91,.22);transition:transform .2s,filter .2s}
+    .rifa-whatsapp-link:hover{transform:translateY(-2px);filter:brightness(1.12)}
+    .rifa-promo-panel .rifa-promo-luck{margin-bottom:0;color:#e6bd62;font-weight:800}
+    @keyframes rifaPanelIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+    @media(prefers-reduced-motion:reduce){.rifa-promo-toggle,.rifa-whatsapp-link{transition:none}.rifa-promo-panel{animation:none}}
+  </style>
+
 
   <!-- HISTORIAL FLORIDA 2026: PANEL VISUAL INDEPENDIENTE -->
   <section class="fl-history" id="floridaHistory" aria-labelledby="flHistoryTitle">
@@ -955,5 +1004,21 @@
 })();
 </script>
 
+
+<script>
+  // ABRIR Y CERRAR LA PROMOCIÓN DE LA RIFA ESPECIAL
+  (() => {
+    const boton = document.getElementById("rifaEspecialToggle");
+    const panel = document.getElementById("rifaEspecialPanel");
+    const flecha = document.getElementById("rifaEspecialArrow");
+    if (!boton || !panel || !flecha) return;
+    boton.addEventListener("click", () => {
+      const abrir = panel.hidden;
+      panel.hidden = !abrir;
+      boton.setAttribute("aria-expanded", String(abrir));
+      flecha.textContent = abrir ? "－" : "＋";
+    });
+  })();
+</script>
 </body>
 </html>
