@@ -147,9 +147,11 @@ document.addEventListener("visibilitychange",()=>{
 (function(){
   const month=document.getElementById("flHistoryMonth");
   const refresh=document.getElementById("flHistoryRefresh");
+  const toggle=document.getElementById("flHistoryToggle");
+  const content=document.getElementById("flHistoryContent");
   const status=document.getElementById("flHistoryStatus");
   const table=document.getElementById("flHistoryTable");
-  if(!month||!refresh||!status||!table)return;
+  if(!month||!refresh||!toggle||!content||!status||!table)return;
   const PDFJS_VERSION="3.11.174";
   const YEAR_START="2026-01-01";
   let allRows=[];
@@ -239,6 +241,12 @@ document.addEventListener("visibilitychange",()=>{
       loading=false;refresh.disabled=false;refresh.textContent="↻ ACTUALIZAR";
     }
   }
+  toggle.addEventListener("click",()=>{
+    const isOpen=toggle.getAttribute("aria-expanded")==="true";
+    content.hidden=isOpen;
+    toggle.setAttribute("aria-expanded",String(!isOpen));
+    toggle.textContent=isOpen?"＋ VER RESULTADOS":"− CERRAR RESULTADOS";
+  });
   month.addEventListener("change",()=>{if(allRows.length)render();});
   refresh.addEventListener("click",load);
   load();
