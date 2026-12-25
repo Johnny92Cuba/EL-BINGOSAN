@@ -1,3 +1,26 @@
+// CARGAR LOS VALORES EDITABLES DEL BOTÓN "DECENA Y TERMINAL DEL DÍA"
+(async function loadDailyPickPublic() {
+  try {
+    const response = await fetch("/api/daily-pick", { cache: "no-store" });
+    if (!response.ok) return;
+    const data = await response.json();
+    const date = document.getElementById("dailyPickPublicDate");
+    const decena = document.getElementById("dailyPickPublicDecena");
+    const terminal = document.getElementById("dailyPickPublicTerminal");
+    if (date && data.fecha) {
+      const [year, month, day] = data.fecha.split("-").map(Number);
+      const parsed = new Date(year, month - 1, day);
+      date.textContent = new Intl.DateTimeFormat("es-ES", {
+        weekday: "long", day: "2-digit", month: "2-digit", year: "numeric"
+      }).format(parsed).toLocaleUpperCase("es-ES");
+    }
+    if (decena) decena.textContent = data.decena;
+    if (terminal) terminal.textContent = data.terminal;
+  } catch (error) {
+    console.error("No se pudo cargar la decena y terminal del día:", error);
+  }
+})();
+
 const feed=document.getElementById("feed");let selected="todos";document.getElementById("year").textContent=new Date().getFullYear();
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");selected=b.dataset.state;load()}));
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
