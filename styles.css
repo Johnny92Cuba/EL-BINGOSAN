@@ -2768,3 +2768,36 @@ textarea:focus-visible{
     transform:none!important;
   }
 }
+
+
+/* PRONOSTICOS PUBLICOS: NUMEROS CLAROS EN CUADROS */
+.forecast .numbers{
+  display:block;
+  color:#f4f7fb;
+  font-size:19px;
+  font-weight:800;
+  line-height:2;
+  text-shadow:none!important;
+  animation:none!important;
+  white-space:pre-wrap;
+}
+.forecast .numbers .forecast-number-box{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:46px;
+  min-height:39px;
+  margin:3px 5px 3px 0;
+  padding:5px 9px;
+  border:1px solid rgba(125,185,237,.38);
+  border-radius:7px;
+  background:linear-gradient(180deg,rgba(25,51,79,.98),rgba(13,31,51,.98));
+  color:#ffffff;
+  font-size:19px;
+  font-weight:850;
+  line-height:1;
+  letter-spacing:.4px;
+  text-shadow:none!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 2px 5px rgba(0,0,0,.18);
+  vertical-align:middle;
+}
