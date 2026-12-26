@@ -2906,3 +2906,12 @@ body{
   @keyframes welcomeGlow{from{box-shadow:0 8px 26px rgba(0,0,0,.28),0 0 12px rgba(45,210,115,.05)}to{box-shadow:0 8px 28px rgba(0,0,0,.3),0 0 20px rgba(45,210,115,.13)}}
 }
 @media(prefers-reduced-motion:reduce){.welcome-card{animation:none}}
+
+
+/* EL BINGOSAN · SELECTOR DE IDIOMA */
+.language-bar{display:flex;align-items:center;justify-content:center;gap:7px;margin:8px auto 10px;padding:0 12px}
+.language-bar label{font-size:16px}
+.language-bar select{max-width:220px;padding:7px 12px;border:1px solid rgba(214,173,82,.55);border-radius:20px;background:#10130f;color:#f4dfaa;font-size:12px;font-weight:700;outline:none}
+#google_translate_element{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.goog-te-banner-frame,.goog-te-balloon-frame{display:none!important}
+body{top:0!important}
