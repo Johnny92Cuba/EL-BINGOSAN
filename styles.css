@@ -3052,3 +3052,30 @@ body{
 @media(max-width:640px){
   body{background-attachment:scroll}
 }
+
+/* EL BINGOSAN · PARPADEO DECENA Y TERMINAL */
+@keyframes dailyPickNumberBlink{
+  0%,100%{
+    opacity:1;
+    filter:brightness(1.18);
+    text-shadow:0 0 8px rgba(255,218,112,.55),0 0 20px rgba(255,190,48,.38);
+  }
+  50%{
+    opacity:.42;
+    filter:brightness(.78);
+    text-shadow:0 0 2px rgba(255,218,112,.18);
+  }
+}
+#dailyPickPublicDecena,
+#dailyPickPublicTerminal{
+  animation:dailyPickNumberBlink 1.15s ease-in-out infinite;
+  will-change:opacity,filter,text-shadow;
+}
+@media(prefers-reduced-motion:reduce){
+  #dailyPickPublicDecena,
+  #dailyPickPublicTerminal{
+    animation:none!important;
+    opacity:1;
+    filter:none;
+  }
+}
