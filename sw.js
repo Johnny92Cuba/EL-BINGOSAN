@@ -1,11 +1,12 @@
 
-const CACHE_NAME = "bingosan-v9";
+const CACHE_NAME = "bingosan-v10";
 
 const ARCHIVOS = [
   "/",
   "/index.html",
   "/styles.css",
   "/app.js",
+  "/welcome.js",
   "/manifest.webmanifest"
 ];
 
