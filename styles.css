@@ -3031,6 +3031,12 @@ body{top:0!important}
 }
 
 
+@property --bingosan-neon-angle{
+  syntax:"<angle>";
+  inherits:false;
+  initial-value:0deg;
+}
+
 /* FONDO NEON LOTERIA — EL BINGOSAN */
 body{
   background-color:#030512;
@@ -3048,21 +3054,22 @@ body::before{
   inset:5px;
   z-index:9998;
   pointer-events:none;
-  border:2px solid transparent;
+  border:3px solid transparent;
   border-radius:15px;
-  background:
-    linear-gradient(#02040d,#02040d) padding-box,
-    conic-gradient(from var(--bingosan-neon-angle,0deg),#00eaff,#684dff,#ff36cf,#ffd45c,#00eaff) border-box;
-  opacity:.88;
+  background:conic-gradient(from var(--bingosan-neon-angle),#00eaff,#684dff,#ff36cf,#ffd45c,#00eaff) border-box;
+  -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  opacity:.9;
   filter:drop-shadow(0 0 7px rgba(0,225,255,.75)) drop-shadow(0 0 13px rgba(255,54,207,.45));
   animation:bingosanNeonFrame 8s linear infinite;
 }
 @keyframes bingosanNeonFrame{
-  to{--bingosan-neon-angle:360deg;filter:drop-shadow(0 0 10px rgba(0,225,255,.9)) drop-shadow(0 0 17px rgba(255,54,207,.6))}
+  to{--bingosan-neon-angle:360deg}
 }
 @media(max-width:640px){
   body{background-attachment:scroll,scroll;background-position:center,center}
-  body::before{inset:3px;border-radius:10px;opacity:.75}
+  body::before{inset:3px;border-radius:10px;opacity:.78}
 }
 @media(prefers-reduced-motion:reduce){
   body::before{animation:none}
