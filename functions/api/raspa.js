@@ -33,6 +33,12 @@ async function ensureTable(env) {
   `).run();
   await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_raspa_plays_24h_ip_created ON raspa_plays_24h (ip_hash, created_at)").run();
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS raspa_migrations (name TEXT PRIMARY KEY)").run();
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS raspa_control (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    active INTEGER NOT NULL DEFAULT 1,
+    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  )`).run();
+  await env.DB.prepare("INSERT OR IGNORE INTO raspa_control (id, active) VALUES (1, 1)").run();
 
   const migrated = await env.DB.prepare("SELECT name FROM raspa_migrations WHERE name = 'legacy_to_24h'").first();
   if (!migrated) {
@@ -97,6 +103,8 @@ export async function onRequestGet({ request, env }) {
   try {
     await ensureTable(env);
     if (!env.ADMIN_PASSWORD) return json({ error: "El juego necesita que esté configurado ADMIN_PASSWORD en Cloudflare." }, 503);
+    const control = await env.DB.prepare("SELECT active FROM raspa_control WHERE id = 1").first();
+    if (!control?.active) return json({ played: false, paused: true });
     const ip = request.headers.get("CF-Connecting-IP");
     if (!ip) return json({ error: "No se pudo verificar la dirección IP." }, 400);
     const ipHash = await hashIp(ip, env.ADMIN_PASSWORD);
@@ -111,6 +119,8 @@ export async function onRequestPost({ request, env }) {
   try {
     await ensureTable(env);
     if (!env.ADMIN_PASSWORD) return json({ error: "El juego necesita que esté configurado ADMIN_PASSWORD en Cloudflare." }, 503);
+    const control = await env.DB.prepare("SELECT active FROM raspa_control WHERE id = 1").first();
+    if (!control?.active) return json({ error: "El juego está pausado porque ya hay un ganador. Espera el próximo boleto." }, 423);
     const ip = request.headers.get("CF-Connecting-IP");
     if (!ip) return json({ error: "No se pudo verificar la dirección IP." }, 400);
     const ipHash = await hashIp(ip, env.ADMIN_PASSWORD);
@@ -133,6 +143,9 @@ export async function onRequestPost({ request, env }) {
     ]);
 
     const saved = await findRecent(env, ipHash);
+    if (saved && Number(saved.winner) === 1) {
+      await env.DB.prepare("UPDATE raspa_control SET active = 0, updated_at = CURRENT_TIMESTAMP WHERE id = 1").run();
+    }
     if (!saved) throw new Error("No se pudo guardar tu boleto. Inténtalo de nuevo.");
     const createdNow = saved.numbers === JSON.stringify(numbers);
     return json(publicPlay(saved, !createdNow), createdNow ? 201 : 200);
