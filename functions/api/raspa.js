@@ -6,28 +6,32 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), {
   }
 });
 
-function saoPauloDate() {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: "America/Sao_Paulo",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit"
-  }).format(new Date());
-}
-
 async function ensureTable(env) {
   if (!env.DB) throw new Error("Falta la vinculación D1 llamada DB.");
+
+  // Conservamos el historial anterior, pero usamos una tabla nueva sin
+  // la antigua restricción de una jugada por fecha calendario.
   await env.DB.prepare(`
-    CREATE TABLE IF NOT EXISTS raspa_plays (
+    CREATE TABLE IF NOT EXISTS raspa_plays_24h (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       ip_hash TEXT NOT NULL,
-      play_date TEXT NOT NULL,
       numbers TEXT NOT NULL,
       winner INTEGER NOT NULL DEFAULT 0,
-      created_at TEXT DEFAULT CURRENT_TIMESTAMP,
-      UNIQUE(ip_hash, play_date)
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     )
   `).run();
+  await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_raspa_plays_24h_ip_created ON raspa_plays_24h (ip_hash, created_at)").run();
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS raspa_migrations (name TEXT PRIMARY KEY)").run();
+
+  const migrated = await env.DB.prepare("SELECT name FROM raspa_migrations WHERE name = 'legacy_to_24h'").first();
+  if (!migrated) {
+    await env.DB.prepare(`
+      INSERT INTO raspa_plays_24h (ip_hash, numbers, winner, created_at)
+      SELECT ip_hash, numbers, winner, COALESCE(created_at, CURRENT_TIMESTAMP)
+      FROM raspa_plays
+    `).run();
+    await env.DB.prepare("INSERT OR IGNORE INTO raspa_migrations (name) VALUES ('legacy_to_24h')").run();
+  }
 }
 
 async function hashIp(ip, secret) {
@@ -52,14 +56,21 @@ function publicPlay(row, alreadyPlayed = false) {
     alreadyPlayed,
     numbers: JSON.parse(row.numbers),
     winner: Number(row.winner) === 1,
-    date: row.play_date
+    remainingSeconds: Math.max(0, Number(row.remaining_seconds) || 0),
+    nextPlayAt: row.next_play_at
   };
 }
 
-async function findToday(env, ipHash, date) {
-  return env.DB.prepare(
-    "SELECT numbers, winner, play_date FROM raspa_plays WHERE ip_hash = ? AND play_date = ?"
-  ).bind(ipHash, date).first();
+async function findRecent(env, ipHash) {
+  return env.DB.prepare(`
+    SELECT numbers, winner, created_at,
+      MAX(0, CAST((julianday(created_at, '+24 hours') - julianday('now')) * 86400 AS INTEGER)) AS remaining_seconds,
+      datetime(created_at, '+24 hours') || 'Z' AS next_play_at
+    FROM raspa_plays_24h
+    WHERE ip_hash = ? AND julianday(created_at) > julianday('now', '-24 hours')
+    ORDER BY julianday(created_at) DESC
+    LIMIT 1
+  `).bind(ipHash).first();
 }
 
 function makeNumbers() {
@@ -77,10 +88,9 @@ export async function onRequestGet({ request, env }) {
     if (!env.ADMIN_PASSWORD) return json({ error: "El juego necesita que esté configurado ADMIN_PASSWORD en Cloudflare." }, 503);
     const ip = request.headers.get("CF-Connecting-IP");
     if (!ip) return json({ error: "No se pudo verificar la dirección IP." }, 400);
-    const date = saoPauloDate();
     const ipHash = await hashIp(ip, env.ADMIN_PASSWORD);
-    const existing = await findToday(env, ipHash, date);
-    return existing ? json(publicPlay(existing, true)) : json({ played: false, date });
+    const existing = await findRecent(env, ipHash);
+    return existing ? json(publicPlay(existing, true)) : json({ played: false });
   } catch (error) {
     return json({ error: error.message || "Error al consultar el juego." }, 500);
   }
@@ -92,22 +102,29 @@ export async function onRequestPost({ request, env }) {
     if (!env.ADMIN_PASSWORD) return json({ error: "El juego necesita que esté configurado ADMIN_PASSWORD en Cloudflare." }, 503);
     const ip = request.headers.get("CF-Connecting-IP");
     if (!ip) return json({ error: "No se pudo verificar la dirección IP." }, 400);
-    const date = saoPauloDate();
     const ipHash = await hashIp(ip, env.ADMIN_PASSWORD);
-    const existing = await findToday(env, ipHash, date);
-    if (existing) return json(publicPlay(existing, true));
-
     const numbers = makeNumbers();
     const winningCombination = ["81", "23", "09", "12", "46"];
     const sortedNumbers = [...numbers].sort();
     const winner = sortedNumbers.every((number, index) => number === [...winningCombination].sort()[index]);
-    await env.DB.prepare(
-      "INSERT OR IGNORE INTO raspa_plays (ip_hash, play_date, numbers, winner) VALUES (?, ?, ?, ?)"
-    ).bind(ipHash, date, JSON.stringify(numbers), winner ? 1 : 0).run();
 
-    const saved = await findToday(env, ipHash, date);
-    if (!saved) throw new Error("No se pudo guardar tu boleto.");
-    return json(publicPlay(saved, false), 201);
+    // La inserción condicional y la consulta se ejecutan en un batch D1.
+    // La condición se basa en 24 horas reales desde created_at, no en el día.
+    await env.DB.batch([
+      env.DB.prepare(`
+        INSERT INTO raspa_plays_24h (ip_hash, numbers, winner)
+        SELECT ?, ?, ?
+        WHERE NOT EXISTS (
+          SELECT 1 FROM raspa_plays_24h
+          WHERE ip_hash = ? AND julianday(created_at) > julianday('now', '-24 hours')
+        )
+      `).bind(ipHash, JSON.stringify(numbers), winner ? 1 : 0, ipHash)
+    ]);
+
+    const saved = await findRecent(env, ipHash);
+    if (!saved) throw new Error("No se pudo guardar tu boleto. Inténtalo de nuevo.");
+    const createdNow = saved.numbers === JSON.stringify(numbers);
+    return json(publicPlay(saved, !createdNow), createdNow ? 201 : 200);
   } catch (error) {
     return json({ error: error.message || "No se pudo crear el boleto." }, 500);
   }
