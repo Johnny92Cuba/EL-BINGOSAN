@@ -12,6 +12,11 @@
   let revealed = false;
   let ctx;
   let cooldownTimer = null;
+  const winnerChoices = document.getElementById("scratchWinnerChoices");
+  const cashChoice = document.getElementById("scratchCashChoice");
+  const vipChoice = document.getElementById("scratchVipChoice");
+  const choiceNote = document.getElementById("scratchChoiceNote");
+  const whatsappNumber = "5548988339871";
 
   function startCooldown(seconds) {
     if (cooldownTimer) clearInterval(cooldownTimer);
@@ -101,7 +106,11 @@
     if (isWinner) {
       win.innerHTML = "🎉 ¡FELICIDADES! ¡COMBINACIÓN GANADORA!<br>Has ganado 2.000 CUP.<br><small>Johnny92 verificará tu boleto y coordinará la entrega.</small>";
       win.classList.add("show");
+      winnerChoices.classList.add("show");
+      choiceNote.classList.add("show");
     } else {
+      winnerChoices.classList.remove("show");
+      choiceNote.classList.remove("show");
       win.innerHTML = "🍀 Gracias por jugar. ¡Mucha suerte en la próxima!";
       win.classList.add("show");
     }
@@ -143,6 +152,16 @@
   });
   canvas.addEventListener("pointerup", () => { drawing = false; scratchedEnough(); });
   canvas.addEventListener("pointercancel", () => { drawing = false; scratchedEnough(); });
+
+  function sendWinnerChoice(choice) {
+    const numbers = currentNumbers.join(" - ");
+    const messageText = "Hola Johnny92. ¡Gané en Raspa y Gana de EL BINGOSAN! Mi boleto: " + numbers + ". Mi decisión es: " + choice + ". Solicito verificar mi premio y coordinar la entrega.";
+    const url = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(messageText);
+    window.open(url, "_blank", "noopener");
+  }
+
+  cashChoice.addEventListener("click", () => sendWinnerChoice("RETIRAR EL PREMIO DE 2.000 CUP"));
+  vipChoice.addEventListener("click", () => sendWinnerChoice("RECIBIR UN MES DE ACCESO AL GRUPO VIP EN LUGAR DEL DINERO"));
 
   playButton.addEventListener("click", async () => {
     playButton.disabled = true;
