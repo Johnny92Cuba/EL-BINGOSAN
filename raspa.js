@@ -196,7 +196,7 @@
       const messageText = "Hola Johnny92. ¡Gané en Raspa y Gana de EL BINGOSAN! Reclamación #" + result.claim.id + ". Mi boleto: " + numbers + ". Mi decisión: " + selected + ". Solicito verificar mi premio y coordinar la entrega.";
       const url = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(messageText);
       message("¡Elección registrada! Ahora envía el mensaje de WhatsApp para avisar a Johnny92.");
-      window.open(url, "_blank", "noopener");
+      window.location.href = url;
     } catch (error) {
       message(error.message);
       cashChoice.disabled = false;
