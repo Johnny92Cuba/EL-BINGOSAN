@@ -3037,7 +3037,7 @@ body{top:0!important}
   initial-value:0deg;
 }
 
-/* FONDO CASINO LAS VEGAS — EL BINGOSAN */
+/* FONDO CASINO LAS VEGAS — EL BINGOSAN (SIN MARCO) */
 body{
   background-color:#03040b;
   background-image:
@@ -3049,29 +3049,6 @@ body{
   background-attachment:fixed;
   background-repeat:no-repeat;
 }
-body::before{
-  content:"";
-  position:fixed;
-  inset:5px;
-  z-index:9998;
-  pointer-events:none;
-  border:3px solid transparent;
-  border-radius:15px;
-  background:conic-gradient(from var(--bingosan-neon-angle),#ffd45c,#ff315f,#ff8a28,#00dfff,#674dff,#ff36cf,#ffd45c) border-box;
-  -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;
-  mask-composite:exclude;
-  opacity:.94;
-  filter:drop-shadow(0 0 7px rgba(255,190,48,.7)) drop-shadow(0 0 13px rgba(0,210,255,.4));
-  animation:bingosanNeonFrame 10s linear infinite;
-}
-@keyframes bingosanNeonFrame{
-  to{--bingosan-neon-angle:360deg}
-}
 @media(max-width:640px){
   body{background-attachment:scroll}
-  body::before{inset:3px;border-radius:10px;opacity:.82}
-}
-@media(prefers-reduced-motion:reduce){
-  body::before{animation:none}
 }
