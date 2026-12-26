@@ -2927,3 +2927,15 @@ body{top:0!important}
 .raspa-access-button:hover{transform:translateY(-2px);filter:brightness(1.08)}
 @media(max-width:560px){.raspa-access{align-items:stretch;flex-direction:column;gap:13px;margin:16px 0;padding:15px}.raspa-access-button{width:100%;box-sizing:border-box}}
 @media(prefers-reduced-motion:reduce){.raspa-access-button{transition:none}}
+
+
+/* EL BINGOSAN · ACCESO RASPA Y GANA CON MOVIMIENTO */
+.raspa-access{position:relative;isolation:isolate;overflow:hidden;animation:raspaAccessGlow 3.8s ease-in-out infinite alternate}
+.raspa-access:after{content:"✦";position:absolute;z-index:-1;right:34%;top:12%;color:rgba(255,226,154,.42);font-size:18px;pointer-events:none;text-shadow:0 0 12px rgba(255,226,154,.5);animation:raspaSparkle 2.8s ease-in-out infinite}
+.raspa-access-button{position:relative;overflow:hidden;animation:raspaAccessButton 2.5s ease-in-out infinite}
+.raspa-access-button:after{content:"";position:absolute;top:-30%;bottom:-30%;left:-60%;width:35%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:raspaAccessShine 3.2s ease-in-out infinite}
+@keyframes raspaAccessGlow{from{box-shadow:0 8px 28px rgba(0,0,0,.35),0 0 12px rgba(214,173,82,.08)}to{box-shadow:0 10px 32px rgba(0,0,0,.4),0 0 25px rgba(214,173,82,.23)}}
+@keyframes raspaSparkle{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(45deg)}}
+@keyframes raspaAccessButton{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes raspaAccessShine{0%,28%{left:-60%}68%,100%{left:130%}}
+@media(prefers-reduced-motion:reduce){.raspa-access,.raspa-access:after,.raspa-access-button,.raspa-access-button:after{animation:none!important;transition:none!important}}
