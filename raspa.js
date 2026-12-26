@@ -11,6 +11,30 @@
   let drawing = false;
   let revealed = false;
   let ctx;
+  let cooldownTimer = null;
+
+  function startCooldown(seconds) {
+    if (cooldownTimer) clearInterval(cooldownTimer);
+    let remaining = Math.max(0, Number(seconds) || 0);
+    const update = () => {
+      if (remaining <= 0) {
+        clearInterval(cooldownTimer);
+        cooldownTimer = null;
+        playButton.hidden = false;
+        playButton.disabled = false;
+        playButton.textContent = "🎫 JUGAR DE NUEVO";
+        message("¡Ya pasaron 24 horas! Puedes obtener un nuevo boleto.");
+        return;
+      }
+      const hours = Math.floor(remaining / 3600);
+      const minutes = Math.floor((remaining % 3600) / 60);
+      const secondsLeft = remaining % 60;
+      message("Ya jugaste. Podrás volver a jugar en " + String(hours).padStart(2, "0") + ":" + String(minutes).padStart(2, "0") + ":" + String(secondsLeft).padStart(2, "0") + ".");
+      remaining--;
+    };
+    update();
+    cooldownTimer = setInterval(update, 1000);
+  }
 
   function message(text) { status.textContent = text; }
 
@@ -65,6 +89,7 @@
     requestAnimationFrame(paintCover);
     playButton.hidden = true;
     message(data.alreadyPlayed ? "Ya jugaste en las últimas 24 horas. Este es tu boleto; podrás volver a jugar cuando termine el contador." : "¡Boleto creado! Raspa la tarjeta para descubrir tus números.");
+    startCooldown(data.remainingSeconds);
   }
 
   function revealCard() {
