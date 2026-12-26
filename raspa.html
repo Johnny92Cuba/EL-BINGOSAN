@@ -42,6 +42,12 @@
     .scratch-number{animation:scratchNumberPop .5s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 3px 9px rgba(101,67,15,.16)}
     .scratch-number:nth-child(2){animation-delay:.07s}.scratch-number:nth-child(3){animation-delay:.14s}.scratch-number:nth-child(4){animation-delay:.21s}.scratch-number:nth-child(5){animation-delay:.28s}
     .scratch-win.show{animation:scratchWinIn .55s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 0 22px rgba(76,219,145,.16)}
+    .scratch-choice{display:none;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px auto 0}
+    .scratch-choice.show{display:flex;animation:scratchWinIn .55s ease both}
+    .scratch-choice button{flex:1 1 190px;min-height:48px;padding:12px 15px;border:1px solid #e6bd62;border-radius:10px;background:linear-gradient(120deg,#8c6119,#f8dc8b,#b88935);color:#17120a;font-size:12px;font-weight:1000;cursor:pointer;box-shadow:0 4px 14px rgba(214,173,82,.18)}
+    .scratch-choice button:hover{filter:brightness(1.1);transform:translateY(-2px)}
+    .scratch-choice-note{display:none;margin:9px auto 0;color:#e8d9b5;font-size:11px;line-height:1.5}
+    .scratch-choice-note.show{display:block}
     @keyframes scratchPanelIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
     @keyframes scratchSheen{0%,18%{transform:translateX(-65%)}65%,100%{transform:translateX(65%)}}
     @keyframes scratchTextGlow{from{text-shadow:0 0 3px rgba(230,189,98,.15)}to{text-shadow:0 0 12px rgba(230,189,98,.65)}}
@@ -72,6 +78,11 @@
       <button id="scratchPlay" class="scratch-action" type="button">🎫 JUGAR HOY</button>
       <p id="scratchStatus" class="scratch-status" role="status" aria-live="polite">Cada dirección IP puede jugar una vez cada 24 horas.</p>
       <div id="scratchWin" class="scratch-win" role="status"></div>
+      <div id="scratchWinnerChoices" class="scratch-choice" aria-label="Escoge cómo recibir tu premio">
+        <button id="scratchCashChoice" type="button">💵 RETIRAR LOS 2.000 CUP</button>
+        <button id="scratchVipChoice" type="button">👑 ENTRAR AL GRUPO VIP 1 MES</button>
+      </div>
+      <p id="scratchChoiceNote" class="scratch-choice-note">Al pulsar, se abrirá WhatsApp con tu decisión y los números de tu boleto. Solo tendrás que enviar el mensaje para que Johnny92 pueda verificarlo.</p>
       <p class="scratch-rules">Una jugada cada 24 horas por dirección IP. Para ganar, deben coincidir los cinco números de la combinación 81 · 23 · 09 · 12 · 46 (en cualquier orden). El premio se entrega manualmente por Johnny92 tras verificar el boleto. La limitación por IP puede afectar a personas que comparten la misma conexión.</p>
     </section>
   </main>
