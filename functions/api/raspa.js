@@ -12,6 +12,17 @@ async function ensureTable(env) {
   // Conservamos el historial anterior, pero usamos una tabla nueva sin
   // la antigua restricción de una jugada por fecha calendario.
   await env.DB.prepare(`
+    CREATE TABLE IF NOT EXISTS raspa_plays (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      ip_hash TEXT NOT NULL,
+      play_date TEXT NOT NULL,
+      numbers TEXT NOT NULL,
+      winner INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+      UNIQUE(ip_hash, play_date)
+    )
+  `).run();
+  await env.DB.prepare(`
     CREATE TABLE IF NOT EXISTS raspa_plays_24h (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       ip_hash TEXT NOT NULL,
