@@ -64,7 +64,7 @@
     canvas.classList.remove("is-gone");
     requestAnimationFrame(paintCover);
     playButton.hidden = true;
-    message(data.alreadyPlayed ? "Ya utilizaste tu jugada de hoy. Este es tu boleto; puedes terminar de rasparlo." : "¡Boleto creado! Raspa la tarjeta para descubrir tus números.");
+    message(data.alreadyPlayed ? "Ya jugaste en las últimas 24 horas. Este es tu boleto; podrás volver a jugar cuando termine el contador." : "¡Boleto creado! Raspa la tarjeta para descubrir tus números.");
   }
 
   function revealCard() {
@@ -135,7 +135,7 @@
     try {
       const data = await request("/api/raspa");
       if (data.played) renderGame({ ...data, alreadyPlayed: true });
-      else message("Cada dirección IP puede jugar una vez al día. Pulsa «Jugar hoy» para comenzar.");
+      else message("Puedes jugar una vez cada 24 horas por dirección IP. Pulsa «Jugar hoy» para comenzar.");
     } catch (error) {
       message(error.message);
       playButton.disabled = true;
