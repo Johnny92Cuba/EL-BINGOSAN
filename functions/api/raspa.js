@@ -103,13 +103,14 @@ export async function onRequestGet({ request, env }) {
   try {
     await ensureTable(env);
     if (!env.ADMIN_PASSWORD) return json({ error: "El juego necesita que esté configurado ADMIN_PASSWORD en Cloudflare." }, 503);
-    const control = await env.DB.prepare("SELECT active FROM raspa_control WHERE id = 1").first();
-    if (!control?.active) return json({ played: false, paused: true });
     const ip = request.headers.get("CF-Connecting-IP");
     if (!ip) return json({ error: "No se pudo verificar la dirección IP." }, 400);
     const ipHash = await hashIp(ip, env.ADMIN_PASSWORD);
     const existing = await findRecent(env, ipHash);
-    return existing ? json(publicPlay(existing, true)) : json({ played: false });
+    if (existing) return json(publicPlay(existing, true));
+    const control = await env.DB.prepare("SELECT active FROM raspa_control WHERE id = 1").first();
+    if (!control?.active) return json({ played: false, paused: true });
+    return json({ played: false });
   } catch (error) {
     return json({ error: error.message || "Error al consultar el juego." }, 500);
   }
