@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <radialGradient id="bg"><stop stop-color="#071b50"/><stop offset=".62" stop-color="#05091c"/><stop offset="1" stop-color="#02030a"/></radialGradient>
+ <linearGradient id="neon" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#00eaff"/><stop offset=".35" stop-color="#6b4dff"/><stop offset=".68" stop-color="#ff36cf"/><stop offset="1" stop-color="#ffd45c"/></linearGradient>
+ <radialGradient id="ball"><stop stop-color="#fff"/><stop offset=".18" stop-color="#a9faff"/><stop offset=".65" stop-color="#0878ff"/><stop offset="1" stop-color="#03133d"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<g fill="none" stroke="url(#neon)" stroke-width="5" filter="url(#glow)" opacity=".85">
+ <path d="M-80 120 Q400 -80 800 80 T1680 100"><animate attributeName="stroke-dashoffset" values="0;900" dur="12s" repeatCount="indefinite"/></path>
+ <path d="M-80 790 Q400 980 800 820 T1680 800" stroke-width="7"><animate attributeName="stroke-dashoffset" values="900;0" dur="10s" repeatCount="indefinite"/></path>
+ <path d="M55 -40 Q-30 450 55 940 M1545 -40 Q1630 450 1545 940" stroke-width="4"/>
+</g>
+<g fill="none" stroke="#00dfff" opacity=".3" stroke-width="2">
+ <path d="M120 0V900 M1480 0V900" stroke-dasharray="4 24"><animate attributeName="stroke-dashoffset" values="0;280" dur="8s" repeatCount="indefinite"/></path>
+</g>
+<g filter="url(#glow)" font-family="Arial,sans-serif" font-weight="900" text-anchor="middle">
+ <g transform="translate(120 430)"><circle r="48" fill="url(#ball)" stroke="#35eaff" stroke-width="5"/><text y="17" font-size="52" fill="#06122d">5</text></g>
+ <g transform="translate(1480 430)"><circle r="48" fill="#ffb52c" stroke="#ffe18a" stroke-width="5"/><text y="17" font-size="52" fill="#321400">8</text></g>
+ <g transform="translate(120 690)"><circle r="42" fill="#e92fba" stroke="#ff9de9" stroke-width="5"/><text y="15" font-size="46" fill="#fff">7</text></g>
+ <g transform="translate(1480 690)"><circle r="42" fill="#19d66e" stroke="#9affbe" stroke-width="5"/><text y="15" font-size="46" fill="#032d19">1</text></g>
+</g>
+<g fill="#ffd56a" filter="url(#glow)" opacity=".8">
+ <path d="M260 145l10 26 27 10-27 10-10 27-10-27-27-10 27-10z"><animateTransform attributeName="transform" type="rotate" from="0 260 180" to="360 260 180" dur="18s" repeatCount="indefinite"/></path>
+ <path d="M1340 145l10 26 27 10-27 10-10 27-10-27-27-10 27-10z"><animateTransform attributeName="transform" type="rotate" from="360 1340 180" to="0 1340 180" dur="16s" repeatCount="indefinite"/></path>
+ <circle cx="370" cy="770" r="10"><animate attributeName="cy" values="770;735;770" dur="3s" repeatCount="indefinite"/></circle>
+ <circle cx="1230" cy="770" r="10"><animate attributeName="cy" values="770;735;770" dur="3.5s" repeatCount="indefinite"/></circle>
+</g>
+<g fill="none" stroke="#ffd56a" stroke-width="3" opacity=".55" filter="url(#glow)">
+ <ellipse cx="800" cy="90" rx="230" ry="35"><animate attributeName="rx" values="210;250;210" dur="6s" repeatCount="indefinite"/></ellipse>
+ <ellipse cx="800" cy="810" rx="300" ry="24"><animate attributeName="rx" values="280;330;280" dur="7s" repeatCount="indefinite"/></ellipse>
+</g>
+</svg>
