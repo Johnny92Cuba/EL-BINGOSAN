@@ -3037,16 +3037,17 @@ body{top:0!important}
   initial-value:0deg;
 }
 
-/* FONDO NEON LOTERIA — EL BINGOSAN */
+/* FONDO CASINO LAS VEGAS — EL BINGOSAN */
 body{
-  background-color:#030512;
+  background-color:#03040b;
   background-image:
-    linear-gradient(rgba(2,4,15,.76),rgba(2,4,15,.80)),
-    url("/assets/neon-lottery-bg.svg");
-  background-size:cover,cover;
-  background-position:center,center;
-  background-attachment:fixed,fixed;
-  background-repeat:no-repeat,no-repeat;
+    radial-gradient(ellipse at 50% -8%,rgba(0,174,255,.19),transparent 38%),
+    radial-gradient(ellipse at 0% 28%,rgba(255,35,120,.13),transparent 34%),
+    radial-gradient(ellipse at 100% 62%,rgba(255,190,48,.12),transparent 36%),
+    radial-gradient(ellipse at 50% 100%,rgba(91,54,255,.14),transparent 42%),
+    linear-gradient(180deg,#03040b 0%,#070817 52%,#03040b 100%);
+  background-attachment:fixed;
+  background-repeat:no-repeat;
 }
 body::before{
   content:"";
@@ -3056,20 +3057,20 @@ body::before{
   pointer-events:none;
   border:3px solid transparent;
   border-radius:15px;
-  background:conic-gradient(from var(--bingosan-neon-angle),#00eaff,#684dff,#ff36cf,#ffd45c,#00eaff) border-box;
+  background:conic-gradient(from var(--bingosan-neon-angle),#ffd45c,#ff315f,#ff8a28,#00dfff,#674dff,#ff36cf,#ffd45c) border-box;
   -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;
   mask-composite:exclude;
-  opacity:.9;
-  filter:drop-shadow(0 0 7px rgba(0,225,255,.75)) drop-shadow(0 0 13px rgba(255,54,207,.45));
-  animation:bingosanNeonFrame 8s linear infinite;
+  opacity:.94;
+  filter:drop-shadow(0 0 7px rgba(255,190,48,.7)) drop-shadow(0 0 13px rgba(0,210,255,.4));
+  animation:bingosanNeonFrame 10s linear infinite;
 }
 @keyframes bingosanNeonFrame{
   to{--bingosan-neon-angle:360deg}
 }
 @media(max-width:640px){
-  body{background-attachment:scroll,scroll;background-position:center,center}
-  body::before{inset:3px;border-radius:10px;opacity:.78}
+  body{background-attachment:scroll}
+  body::before{inset:3px;border-radius:10px;opacity:.82}
 }
 @media(prefers-reduced-motion:reduce){
   body::before{animation:none}
