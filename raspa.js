@@ -86,6 +86,8 @@
     currentNumbers = data.numbers || [];
     isWinner = !!data.winner;
     revealed = false;
+    winnerChoices.classList.remove("show");
+    choiceNote.classList.remove("show");
     numbersBox.innerHTML = currentNumbers.map(n => '<span class="scratch-number">' + String(n).replace(/[^0-9]/g, "") + '</span>').join("");
     ticket.hidden = false;
     hint.hidden = false;
