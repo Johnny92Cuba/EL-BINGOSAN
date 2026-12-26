@@ -181,15 +181,31 @@
   canvas.addEventListener("pointerup", () => { drawing = false; scratchedEnough(); });
   canvas.addEventListener("pointercancel", () => { drawing = false; scratchedEnough(); });
 
-  function sendWinnerChoice(choice) {
-    const numbers = currentNumbers.join(" - ");
-    const messageText = "Hola Johnny92. ¡Gané en Raspa y Gana de EL BINGOSAN! Mi boleto: " + numbers + ". Mi decisión es: " + choice + ". Solicito verificar mi premio y coordinar la entrega.";
-    const url = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(messageText);
-    window.open(url, "_blank", "noopener");
+  async function sendWinnerChoice(choice) {
+    cashChoice.disabled = true;
+    vipChoice.disabled = true;
+    message("Registrando tu elección y verificando el boleto...");
+    try {
+      const result = await request("/api/raspa-claim", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ choice })
+      });
+      const numbers = currentNumbers.join(" - ");
+      const selected = choice === "dinero" ? "RETIRAR EL PREMIO DE 2.000 CUP" : "RECIBIR UN MES DE ACCESO AL GRUPO VIP EN LUGAR DEL DINERO";
+      const messageText = "Hola Johnny92. ¡Gané en Raspa y Gana de EL BINGOSAN! Reclamación #" + result.claim.id + ". Mi boleto: " + numbers + ". Mi decisión: " + selected + ". Solicito verificar mi premio y coordinar la entrega.";
+      const url = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(messageText);
+      message("¡Elección registrada! Ahora envía el mensaje de WhatsApp para avisar a Johnny92.");
+      window.open(url, "_blank", "noopener");
+    } catch (error) {
+      message(error.message);
+      cashChoice.disabled = false;
+      vipChoice.disabled = false;
+    }
   }
 
-  cashChoice.addEventListener("click", () => sendWinnerChoice("RETIRAR EL PREMIO DE 2.000 CUP"));
-  vipChoice.addEventListener("click", () => sendWinnerChoice("RECIBIR UN MES DE ACCESO AL GRUPO VIP EN LUGAR DEL DINERO"));
+  cashChoice.addEventListener("click", () => sendWinnerChoice("dinero"));
+  vipChoice.addEventListener("click", () => sendWinnerChoice("vip"));
 
   playButton.addEventListener("click", async () => {
     playButton.disabled = true;
@@ -207,7 +223,11 @@
     try {
       const data = await request("/api/raspa");
       if (data.played) renderGame({ ...data, alreadyPlayed: true });
-      else message("Puedes jugar una vez cada 24 horas por dirección IP. Pulsa «Jugar hoy» para comenzar.");
+      else if (data.paused) {
+        playButton.hidden = true;
+        countdown.hidden = true;
+        message("🏆 ¡Ya tenemos un ganador! El juego está temporalmente cerrado. Johnny92 anunciará el próximo boleto.");
+      } else message("Puedes jugar una vez cada 24 horas por dirección IP. Pulsa «Jugar hoy» para comenzar.");
     } catch (error) {
       message(error.message);
       playButton.disabled = true;
