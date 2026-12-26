@@ -29,6 +29,30 @@
     .scratch-win.show{display:block}
     .scratch-rules{max-width:480px;margin:20px auto 0;color:#aaa99f;font-size:11px;line-height:1.65}
     @media(max-width:420px){.scratch-numbers{gap:4px;padding:8px 7px 14px}.scratch-number{font-size:17px}.scratch-page{width:min(100% - 18px,680px);margin-top:16px}}
+    /* Animaciones del juego: brillo, entrada y celebración */
+    .scratch-panel{position:relative;isolation:isolate;overflow:hidden;animation:scratchPanelIn .75s cubic-bezier(.2,.8,.2,1) both}
+    .scratch-panel:before{content:"";position:absolute;z-index:-1;inset:-45% -70%;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(255,226,154,.075) 49%,rgba(255,255,255,.13) 50%,rgba(255,226,154,.075) 51%,transparent 58%);transform:translateX(-65%);animation:scratchSheen 8s ease-in-out infinite}
+    .scratch-kicker{animation:scratchTextGlow 2.8s ease-in-out infinite alternate}
+    .scratch-panel h1{text-shadow:0 0 10px rgba(255,226,154,.22),0 0 28px rgba(214,173,82,.22);animation:scratchTitleGlow 3s ease-in-out infinite alternate}
+    .scratch-prize{box-shadow:0 0 14px rgba(230,189,98,.13),inset 0 0 14px rgba(230,189,98,.06);animation:scratchPrizePulse 2.2s ease-in-out infinite}
+    .scratch-action{position:relative;overflow:hidden;box-shadow:0 5px 18px rgba(214,173,82,.25),0 0 22px rgba(214,173,82,.15);animation:scratchButtonFloat 2.4s ease-in-out infinite}
+    .scratch-action:before{content:"";position:absolute;top:-30%;bottom:-30%;left:-55%;width:35%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.58),transparent);animation:scratchButtonShine 3.4s ease-in-out infinite}
+    .scratch-action:focus-visible{outline:3px solid #fff0b3;outline-offset:4px}
+    .scratch-ticket{animation:scratchTicketIn .65s cubic-bezier(.2,.8,.2,1) both}
+    .scratch-number{animation:scratchNumberPop .5s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 3px 9px rgba(101,67,15,.16)}
+    .scratch-number:nth-child(2){animation-delay:.07s}.scratch-number:nth-child(3){animation-delay:.14s}.scratch-number:nth-child(4){animation-delay:.21s}.scratch-number:nth-child(5){animation-delay:.28s}
+    .scratch-win.show{animation:scratchWinIn .55s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 0 22px rgba(76,219,145,.16)}
+    @keyframes scratchPanelIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @keyframes scratchSheen{0%,18%{transform:translateX(-65%)}65%,100%{transform:translateX(65%)}}
+    @keyframes scratchTextGlow{from{text-shadow:0 0 3px rgba(230,189,98,.15)}to{text-shadow:0 0 12px rgba(230,189,98,.65)}}
+    @keyframes scratchTitleGlow{from{filter:brightness(1)}to{filter:brightness(1.22);text-shadow:0 0 14px rgba(255,226,154,.48),0 0 34px rgba(214,173,82,.35)}}
+    @keyframes scratchPrizePulse{0%,100%{transform:scale(1);box-shadow:0 0 12px rgba(230,189,98,.12)}50%{transform:scale(1.035);box-shadow:0 0 24px rgba(230,189,98,.3)}}
+    @keyframes scratchButtonFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+    @keyframes scratchButtonShine{0%,30%{left:-55%}65%,100%{left:125%}}
+    @keyframes scratchTicketIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @keyframes scratchNumberPop{from{opacity:0;transform:scale(.65) rotate(-10deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+    @keyframes scratchWinIn{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @media(prefers-reduced-motion:reduce){.scratch-panel,.scratch-kicker,.scratch-panel h1,.scratch-prize,.scratch-action,.scratch-action:before,.scratch-ticket,.scratch-number,.scratch-win.show,.scratch-panel:before{animation:none!important;transition:none!important}}
   </style>
 </head>
 <body>
