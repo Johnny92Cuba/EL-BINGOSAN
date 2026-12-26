@@ -16,6 +16,7 @@
   const cashChoice = document.getElementById("scratchCashChoice");
   const vipChoice = document.getElementById("scratchVipChoice");
   const choiceNote = document.getElementById("scratchChoiceNote");
+  const countdown = document.getElementById("scratchCountdown");
   const whatsappNumber = "5548988339871";
 
   function startCooldown(seconds) {
@@ -34,7 +35,9 @@
       const hours = Math.floor(remaining / 3600);
       const minutes = Math.floor((remaining % 3600) / 60);
       const secondsLeft = remaining % 60;
-      message("Ya jugaste. Podrás volver a jugar en " + String(hours).padStart(2, "0") + ":" + String(minutes).padStart(2, "0") + ":" + String(secondsLeft).padStart(2, "0") + ".");
+      const clock = String(hours).padStart(2, "0") + ":" + String(minutes).padStart(2, "0") + ":" + String(secondsLeft).padStart(2, "0");
+      countdown.querySelector(".scratch-countdown-time").textContent = clock;
+      message("Ya jugaste. Podrás volver a jugar en " + clock + ".");
       remaining--;
     };
     update();
@@ -85,26 +88,49 @@
   function renderGame(data) {
     currentNumbers = data.numbers || [];
     isWinner = !!data.winner;
-    revealed = false;
+    const savedReveal = localStorage.getItem("bingosan_raspa_revealed_" + currentNumbers.join("-")) === "1";
+    revealed = savedReveal;
     winnerChoices.classList.remove("show");
     choiceNote.classList.remove("show");
     numbersBox.innerHTML = currentNumbers.map(n => '<span class="scratch-number">' + String(n).replace(/[^0-9]/g, "") + '</span>').join("");
-    ticket.hidden = false;
-    hint.hidden = false;
+    ticket.hidden = savedReveal;
+    hint.hidden = savedReveal;
+    countdown.hidden = !savedReveal;
     win.classList.remove("show");
     canvas.classList.remove("is-gone");
-    requestAnimationFrame(paintCover);
+    if (!savedReveal) requestAnimationFrame(paintCover);
+    else canvas.classList.add("is-gone");
     playButton.hidden = true;
-    message(data.alreadyPlayed ? "Ya jugaste en las últimas 24 horas. Este es tu boleto; podrás volver a jugar cuando termine el contador." : "¡Boleto creado! Raspa la tarjeta para descubrir tus números.");
+    message(data.alreadyPlayed ? "Ya jugaste en las últimas 24 horas." : "¡Boleto creado! Raspa la tarjeta para descubrir tus números.");
     startCooldown(data.remainingSeconds);
+    if (savedReveal) showCompletedState();
+  }
+
+  function showCompletedState() {
+    ticket.hidden = true;
+    hint.hidden = true;
+    countdown.hidden = false;
+    if (isWinner) {
+      win.innerHTML = "🎉 ¡FELICIDADES! ¡COMBINACIÓN GANADORA!<br>Has ganado 2.000 CUP.<br><small>Johnny92 verificará tu boleto y coordinará la entrega.</small>";
+      win.classList.add("show");
+      winnerChoices.classList.add("show");
+      choiceNote.classList.add("show");
+    } else {
+      win.classList.remove("show");
+      winnerChoices.classList.remove("show");
+      choiceNote.classList.remove("show");
+    }
   }
 
   function revealCard() {
     if (revealed) return;
     revealed = true;
+    localStorage.setItem("bingosan_raspa_revealed_" + currentNumbers.join("-"), "1");
     canvas.classList.add("is-gone");
     hint.hidden = true;
-    message("Tus números: " + currentNumbers.join(" · "));
+    ticket.hidden = true;
+    countdown.hidden = false;
+    message("Ya descubriste tu boleto. Podrás volver a jugar cuando termine la cuenta regresiva.");
     if (isWinner) {
       win.innerHTML = "🎉 ¡FELICIDADES! ¡COMBINACIÓN GANADORA!<br>Has ganado 2.000 CUP.<br><small>Johnny92 verificará tu boleto y coordinará la entrega.</small>";
       win.classList.add("show");
