@@ -59,6 +59,12 @@
     @keyframes scratchButtonFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
     @keyframes scratchButtonShine{0%,30%{left:-55%}65%,100%{left:125%}}
     @keyframes scratchTicketIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+    /* PARPADEO SUAVE DE LA TARJETA RASPA Y GANA */
+    .scratch-ticket{animation:scratchTicketIn .65s cubic-bezier(.2,.8,.2,1) both,scratchTicketBlink 1.6s ease-in-out .8s infinite}
+    @keyframes scratchTicketBlink{
+      0%,100%{border-color:#d6ad52;box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 10px rgba(255,220,130,.18)}
+      50%{border-color:#fff0b3;box-shadow:0 8px 26px rgba(0,0,0,.38),0 0 25px rgba(255,220,130,.72),0 0 42px rgba(214,173,82,.28)}
+    }
     @keyframes scratchNumberPop{from{opacity:0;transform:scale(.65) rotate(-10deg)}to{opacity:1;transform:scale(1) rotate(0)}}
     @keyframes scratchWinIn{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
     @media(prefers-reduced-motion:reduce){.scratch-panel,.scratch-kicker,.scratch-panel h1,.scratch-prize,.scratch-action,.scratch-action:before,.scratch-ticket,.scratch-number,.scratch-win.show,.scratch-panel:before{animation:none!important;transition:none!important}}
