@@ -3079,27 +3079,3 @@ body{
     filter:none;
   }
 }
-
-
-/* RELOJ DE SORTEOS · PANEL PREMIUM LAS VEGAS */
-.draw-countdowns{
-  width:100%;max-width:920px;box-sizing:border-box;margin:22px auto 30px;padding:clamp(17px,3vw,25px);
-  border:1px solid rgba(230,195,106,.42);border-radius:18px;
-  background:radial-gradient(ellipse at 50% 0,rgba(24,157,211,.13),transparent 52%),linear-gradient(145deg,rgba(15,20,32,.97),rgba(5,8,16,.98));
-  box-shadow:0 12px 30px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.05);
-}
-.draw-countdowns-head{text-align:center;margin-bottom:20px}
-.draw-countdowns-head .eyebrow{display:block;font-weight:900;letter-spacing:1.5px}
-.draw-countdowns-head h2{margin:7px 0;color:#ffe29a;font-size:clamp(22px,4vw,30px);letter-spacing:1px;text-shadow:0 0 15px rgba(230,189,98,.24)}
-.draw-countdowns-head p{margin:5px 0;color:#e8edf5;font-size:14px}
-.draw-countdowns-head small{color:#9eacbd;font-size:11px}
-.draw-state-group{margin-top:18px}
-.draw-state-group h3{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px;color:#aaf5ff;font-size:14px;font-weight:1000;letter-spacing:1.1px;text-align:center}
-.draw-clock-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.draw-clock{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;padding:14px 9px;border:1px solid rgba(230,195,106,.28);border-radius:12px;background:linear-gradient(145deg,rgba(20,29,43,.96),rgba(7,12,21,.98));box-shadow:inset 0 0 18px rgba(38,184,230,.05)}
-.draw-clock-label{color:#c4ceda;font-size:10px;font-weight:900;letter-spacing:1.3px}
-.draw-clock-time{color:#ffe29a;font-size:clamp(23px,5vw,32px);font-variant-numeric:tabular-nums;letter-spacing:1px;line-height:1.15;text-shadow:0 0 12px rgba(255,203,91,.24)}
-.draw-clock small{color:#8deaff;font-size:11px;font-weight:800}
-.draw-clock-note{margin:18px 0 0;color:#98a5b6;font-size:10px;line-height:1.5;text-align:center}
-@media(max-width:520px){.draw-countdowns{padding:16px 11px;margin:18px auto 24px}.draw-clock-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.draw-clock{padding:12px 5px}.draw-clock-time{font-size:clamp(21px,6vw,27px)}.draw-state-group h3{font-size:12px}}
-@media(prefers-reduced-motion:reduce){.draw-clock{scroll-behavior:auto}}
