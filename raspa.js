@@ -1,0 +1,149 @@
+(() => {
+  const ticket = document.getElementById("scratchTicket");
+  const numbersBox = document.getElementById("scratchNumbers");
+  const canvas = document.getElementById("scratchCover");
+  const playButton = document.getElementById("scratchPlay");
+  const status = document.getElementById("scratchStatus");
+  const hint = document.getElementById("scratchHint");
+  const win = document.getElementById("scratchWin");
+  let currentNumbers = [];
+  let isWinner = false;
+  let drawing = false;
+  let revealed = false;
+  let ctx;
+
+  function message(text) { status.textContent = text; }
+
+  async function request(url, options) {
+    const response = await fetch(url, { cache: "no-store", ...options });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || "No se pudo conectar con el juego.");
+    return data;
+  }
+
+  function paintCover() {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(rect.width * ratio);
+    canvas.height = Math.round(rect.height * ratio);
+    ctx = canvas.getContext("2d", { willReadFrequently: true });
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const gradient = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+    gradient.addColorStop(0, "#77736a");
+    gradient.addColorStop(.35, "#d9d5c9");
+    gradient.addColorStop(.7, "#8c887e");
+    gradient.addColorStop(1, "#c9c4b7");
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, rect.width, rect.height);
+    ctx.fillStyle = "rgba(30,28,24,.16)";
+    for (let i = 0; i < 850; i++) {
+      ctx.beginPath();
+      ctx.arc(Math.random() * rect.width, Math.random() * rect.height, Math.random() * 1.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = "#24211b";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = "900 19px Arial";
+    ctx.fillText("RASPA AQUÍ ✨", rect.width / 2, rect.height / 2);
+    ctx.font = "700 10px Arial";
+    ctx.fillText("DESCUBRE TUS NÚMEROS", rect.width / 2, rect.height / 2 + 26);
+    ctx.globalCompositeOperation = "destination-out";
+  }
+
+  function renderGame(data) {
+    currentNumbers = data.numbers || [];
+    isWinner = !!data.winner;
+    revealed = false;
+    numbersBox.innerHTML = currentNumbers.map(n => '<span class="scratch-number">' + String(n).replace(/[^0-9]/g, "") + '</span>').join("");
+    ticket.hidden = false;
+    hint.hidden = false;
+    win.classList.remove("show");
+    canvas.classList.remove("is-gone");
+    requestAnimationFrame(paintCover);
+    playButton.hidden = true;
+    message(data.alreadyPlayed ? "Ya utilizaste tu jugada de hoy. Este es tu boleto; puedes terminar de rasparlo." : "¡Boleto creado! Raspa la tarjeta para descubrir tus números.");
+  }
+
+  function revealCard() {
+    if (revealed) return;
+    revealed = true;
+    canvas.classList.add("is-gone");
+    hint.hidden = true;
+    message("Tus números: " + currentNumbers.join(" · "));
+    if (isWinner) {
+      win.innerHTML = "🎉 ¡FELICIDADES! ¡COMBINACIÓN GANADORA!<br>Has ganado 2.000 CUP.<br><small>Johnny92 verificará tu boleto y coordinará la entrega.</small>";
+      win.classList.add("show");
+    } else {
+      win.innerHTML = "🍀 Gracias por jugar. ¡Mucha suerte en la próxima!";
+      win.classList.add("show");
+    }
+  }
+
+  function scratchAt(event) {
+    if (!drawing || revealed || !ctx) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    ctx.beginPath();
+    ctx.arc(x, y, 22, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function scratchedEnough() {
+    if (!ctx || revealed) return;
+    const rect = canvas.getBoundingClientRect();
+    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    const step = Math.max(4, Math.floor(Math.min(canvas.width, canvas.height) / 80)) * 4;
+    let clear = 0;
+    let total = 0;
+    for (let i = 3; i < pixels.length; i += step) {
+      total++;
+      if (pixels[i] < 80) clear++;
+    }
+    if (total && clear / total > .38) revealCard();
+  }
+
+  canvas.addEventListener("pointerdown", event => {
+    if (revealed) return;
+    drawing = true;
+    canvas.setPointerCapture?.(event.pointerId);
+    scratchAt(event);
+  });
+  canvas.addEventListener("pointermove", event => {
+    if (!drawing) return;
+    scratchAt(event);
+  });
+  canvas.addEventListener("pointerup", () => { drawing = false; scratchedEnough(); });
+  canvas.addEventListener("pointercancel", () => { drawing = false; scratchedEnough(); });
+
+  playButton.addEventListener("click", async () => {
+    playButton.disabled = true;
+    message("Preparando tu boleto...");
+    try {
+      const data = await request("/api/raspa", { method: "POST" });
+      renderGame(data);
+    } catch (error) {
+      message(error.message);
+      playButton.disabled = false;
+    }
+  });
+
+  (async () => {
+    try {
+      const data = await request("/api/raspa");
+      if (data.played) renderGame({ ...data, alreadyPlayed: true });
+      else message("Cada dirección IP puede jugar una vez al día. Pulsa «Jugar hoy» para comenzar.");
+    } catch (error) {
+      message(error.message);
+      playButton.disabled = true;
+    }
+  })();
+
+  window.addEventListener("resize", () => {
+    if (ticket.hidden || revealed) return;
+    paintCover();
+  });
+})();
