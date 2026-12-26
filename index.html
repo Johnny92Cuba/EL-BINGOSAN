@@ -55,6 +55,24 @@
   </div>
 </header>
 
+<section class="welcome-card" id="welcomeCard" aria-label="Bienvenida personalizada">
+  <div class="welcome-icon" aria-hidden="true">✨</div>
+  <div class="welcome-copy">
+    <span class="welcome-kicker" id="welcomeTime">SUERTE Y BENDICIONES</span>
+    <h2 id="welcomeTitle">¡Bienvenido a EL BINGOSAN!</h2>
+    <p id="welcomeMessage">Comparte un momento de suerte con nuestra comunidad.</p>
+    <form class="welcome-form" id="welcomeNameForm">
+      <label for="welcomeName">¿Cómo te llamas?</label>
+      <div class="welcome-input-row">
+        <input id="welcomeName" name="name" type="text" maxlength="24" autocomplete="given-name" placeholder="Escribe tu nombre" required>
+        <button type="submit">GUARDAR</button>
+      </div>
+    </form>
+    <button class="welcome-change" id="welcomeChangeName" type="button" hidden>CAMBIAR NOMBRE</button>
+    <small class="welcome-privacy">Tu nombre se guarda solamente en este dispositivo.</small>
+  </div>
+</section>
+
 <section id="pushOptInBanner" class="push-optin" style="display:none;" aria-live="polite">
   <div class="push-optin-copy">
     <strong>🔔 ¡NO TE PIERDAS NINGÚN AVISO DE EL BINGOSAN!</strong>
@@ -1021,5 +1039,6 @@
   })();
 </script>
   <script src="/matrix.js" defer></script>
+  <script src="/welcome.js" defer></script>
 </body>
 </html>
