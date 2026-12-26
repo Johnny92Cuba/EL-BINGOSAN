@@ -49,7 +49,7 @@ export async function onRequestPost({ request, env }) {
     `).bind(ipHash, play.numbers).first();
 
     if (!result.meta?.changes) {
-      return json({ error: "Este boleto ya tiene una reclamación registrada.", claim }, 409);
+      return json({ ok: true, alreadyRegistered: true, claim });
     }
     return json({ ok: true, claim }, 201);
   } catch (error) {
