@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Raspa y Gana de EL BINGOSAN JOHNNY92.">
+  <title>Raspa y Gana | EL BINGOSAN</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .scratch-page{width:min(100% - 28px,680px);margin:26px auto 50px}
+    .scratch-back{display:inline-flex;align-items:center;gap:8px;color:#e6bd62;text-decoration:none;font-size:13px;font-weight:800;margin-bottom:18px}
+    .scratch-panel{padding:clamp(18px,4vw,30px);border:1px solid rgba(214,173,82,.55);border-radius:18px;background:radial-gradient(ellipse at top,rgba(115,78,20,.22),transparent 55%),linear-gradient(145deg,#17130b,#080a09 75%);box-shadow:0 14px 38px rgba(0,0,0,.4);text-align:center}
+    .scratch-kicker{color:#e6bd62;font-size:11px;font-weight:900;letter-spacing:2px}
+    .scratch-panel h1{margin:9px 0;color:#ffe29a;font-size:clamp(27px,6vw,40px);letter-spacing:1px}
+    .scratch-lead{max-width:480px;margin:0 auto 20px;color:#d2d0c9;font-size:14px;line-height:1.6}
+    .scratch-prize{display:inline-block;margin:0 auto 18px;padding:10px 18px;border:1px solid rgba(230,189,98,.5);border-radius:12px;background:rgba(214,173,82,.08);color:#ffe29a;font-size:14px;font-weight:900}
+    .scratch-ticket{position:relative;overflow:hidden;max-width:480px;margin:0 auto;border:2px solid #d6ad52;border-radius:16px;background:linear-gradient(135deg,#fff3c7,#e8bd63 55%,#fff0b3);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+    .scratch-ticket-head{padding:13px 10px 9px;color:#2a1c08;font-weight:1000;letter-spacing:1.3px;font-size:13px}
+    .scratch-numbers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:10px 12px 18px}
+    .scratch-number{display:grid;place-items:center;aspect-ratio:1;border:2px solid rgba(101,67,15,.45);border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff,#ffe9a0 65%,#d6a83e);color:#211708;font-size:clamp(17px,4.5vw,25px);font-weight:1000;text-shadow:0 1px 0 #fff}
+    .scratch-cover{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+    .scratch-cover.is-gone{display:none}
+    .scratch-hint{margin:12px 0 0;color:#f3d98f;font-size:12px;font-weight:800}
+    .scratch-action{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin:18px auto 0;padding:12px 24px;border:1px solid #ffe29a;border-radius:10px;background:linear-gradient(120deg,#9b6b19,#f8dc8b,#b88935);color:#17120a;font-size:13px;font-weight:1000;letter-spacing:.6px;cursor:pointer}
+    .scratch-action:disabled{opacity:.55;cursor:wait}
+    .scratch-status{min-height:24px;margin:14px 0 0;color:#ddd5c2;font-size:13px;line-height:1.5}
+    .scratch-win{display:none;margin:18px auto 0;padding:16px;border:1px solid #4cdb91;border-radius:12px;background:rgba(24,130,75,.14);color:#c9ffdf;font-weight:800;line-height:1.6}
+    .scratch-win.show{display:block}
+    .scratch-rules{max-width:480px;margin:20px auto 0;color:#aaa99f;font-size:11px;line-height:1.65}
+    @media(max-width:420px){.scratch-numbers{gap:4px;padding:8px 7px 14px}.scratch-number{font-size:17px}.scratch-page{width:min(100% - 18px,680px);margin-top:16px}}
+  </style>
+</head>
+<body>
+  <main class="scratch-page">
+    <a class="scratch-back" href="/">← VOLVER A EL BINGOSAN</a>
+    <section class="scratch-panel">
+      <div class="scratch-kicker">🎟️ JUEGO ESPECIAL · JOHNNY92</div>
+      <h1>RASPA Y GANA</h1>
+      <p class="scratch-lead">Pulsa para obtener tu boleto y raspa la tarjeta para descubrir tus cinco números.</p>
+      <div class="scratch-prize">🏆 PREMIO: 2.000 CUP</div>
+      <div id="scratchTicket" class="scratch-ticket" hidden>
+        <div class="scratch-ticket-head">✨ TUS 5 NÚMEROS ✨</div>
+        <div id="scratchNumbers" class="scratch-numbers" aria-label="Números del boleto"></div>
+        <canvas id="scratchCover" class="scratch-cover" aria-label="Raspa aquí para descubrir tus números"></canvas>
+      </div>
+      <p id="scratchHint" class="scratch-hint" hidden>☝️ Desliza el dedo o el ratón sobre la tarjeta para raspar.</p>
+      <button id="scratchPlay" class="scratch-action" type="button">🎫 JUGAR HOY</button>
+      <p id="scratchStatus" class="scratch-status" role="status" aria-live="polite">Cada dirección IP puede jugar una vez al día.</p>
+      <div id="scratchWin" class="scratch-win" role="status"></div>
+      <p class="scratch-rules">Una jugada diaria por dirección IP. Para ganar, deben coincidir los cinco números de la combinación 81 · 23 · 09 · 12 · 46 (en cualquier orden). El premio se entrega manualmente por Johnny92 tras verificar el boleto. La limitación por IP puede afectar a personas que comparten la misma conexión.</p>
+    </section>
+  </main>
+  <script src="/raspa.js"></script>
+</body>
+</html>
