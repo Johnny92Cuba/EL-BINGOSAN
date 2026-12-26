@@ -2915,3 +2915,15 @@ body{
 #google_translate_element{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 .goog-te-banner-frame,.goog-te-balloon-frame{display:none!important}
 body{top:0!important}
+
+
+/* EL BINGOSAN · ACCESO AL JUEGO RASPA Y GANA */
+.raspa-access{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:760px;margin:20px auto;padding:19px 20px;border:1px solid rgba(230,189,98,.7);border-radius:16px;background:radial-gradient(ellipse at 15% 0,rgba(214,173,82,.2),transparent 55%),linear-gradient(130deg,#17130b,#090b0a 72%);box-shadow:0 8px 28px rgba(0,0,0,.35),0 0 20px rgba(214,173,82,.1)}
+.raspa-access-copy{min-width:0}
+.raspa-access-kicker{color:#e6bd62;font-size:10px;font-weight:900;letter-spacing:1.5px}
+.raspa-access h2{margin:5px 0;color:#ffe29a;font-size:clamp(19px,4vw,25px);letter-spacing:1px}
+.raspa-access p{margin:0;color:#d4d0c7;font-size:13px;line-height:1.45}
+.raspa-access-button{display:flex;align-items:center;justify-content:center;gap:10px;flex:0 0 auto;min-height:48px;padding:12px 17px;border:1px solid #ffe29a;border-radius:10px;background:linear-gradient(120deg,#9b6b19,#f8dc8b,#b88935);color:#17120a;text-decoration:none;font-size:12px;font-weight:1000;letter-spacing:.5px;box-shadow:0 0 18px rgba(214,173,82,.2);transition:transform .2s,filter .2s}
+.raspa-access-button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+@media(max-width:560px){.raspa-access{align-items:stretch;flex-direction:column;gap:13px;margin:16px 0;padding:15px}.raspa-access-button{width:100%;box-sizing:border-box}}
+@media(prefers-reduced-motion:reduce){.raspa-access-button{transition:none}}
