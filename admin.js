@@ -137,6 +137,54 @@ document.addEventListener("DOMContentLoaded", () => {
     }catch(error){feed.innerHTML=`<div class="empty">${esc(error.message)}</div>`;}
   }
 
+  let scratchGameActive = false;
+
+  async function loadScratchWinners() {
+    const feed = $("scratchWinnersFeed");
+    if (!feed) return;
+    feed.innerHTML = '<div class="empty">Cargando ganadores...</div>';
+    try {
+      const response = await fetch("/api/raspa-admin", { headers: auth(), cache: "no-store" });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "No se pudieron cargar los ganadores.");
+      scratchGameActive = !!data.active;
+      $("scratchGameStatus").textContent = scratchGameActive
+        ? "🟢 Juego habilitado: se aceptan nuevas jugadas."
+        : "🔴 Juego pausado: hay un ganador o fue pausado por administración.";
+      $("toggleScratchGame").textContent = scratchGameActive ? "Pausar el juego" : "Habilitar próximo juego";
+      const claims = Array.isArray(data.claims) ? data.claims : [];
+      feed.innerHTML = claims.length ? claims.map(x => {
+        const nums = (() => { try { return JSON.parse(x.numbers).join(" · "); } catch (_) { return esc(x.numbers); } })();
+        const choice = x.choice === "vip" ? "Un mes de Grupo VIP" : "Retirar 2.000 CUP";
+        return '<article class="forecast"><span class="tag">RECLAMACIÓN #' + esc(x.id) + '</span><span class="tag">' + esc(x.status) + '</span><h3>' + esc(choice) + '</h3><div class="numbers">' + esc(nums) + '</div><p class="meta">Fecha: ' + esc(new Date(x.created_at.replace(" ", "T") + "Z").toLocaleString("es-ES")) + '</p></article>';
+      }).join("") : '<div class="empty">Todavía no hay ganadores registrados.</div>';
+    } catch (error) {
+      feed.innerHTML = '<div class="empty">' + esc(error.message) + '</div>';
+    }
+  }
+
+  $("refreshScratchWinners")?.addEventListener("click", loadScratchWinners);
+  $("toggleScratchGame")?.addEventListener("click", async () => {
+    const action = scratchGameActive ? "pausar" : "activar";
+    if (!confirm(action === "activar" ? "¿Habilitar un nuevo ciclo de Raspa y Gana?" : "¿Pausar las nuevas jugadas?")) return;
+    const button = $("toggleScratchGame");
+    button.disabled = true;
+    try {
+      const response = await fetch("/api/raspa-admin", {
+        method: "PUT",
+        headers: { ...auth(), "Content-Type": "application/json" },
+        body: JSON.stringify({ action })
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "No se pudo cambiar el estado del juego.");
+      await loadScratchWinners();
+    } catch (error) {
+      $("scratchGameStatus").textContent = error.message;
+    } finally {
+      button.disabled = false;
+    }
+  });
+
   async function loadMembers() {
     const feed = $("membersFeed");
     feed.innerHTML = '<div class="empty">Cargando miembros VIP...</div>';
@@ -207,6 +255,7 @@ document.addEventListener("DOMContentLoaded", () => {
       await loadDailyPickAdmin();
       await loadMembers();
       await loadResults();
+      await loadScratchWinners();
       resetForm();
       resetResultForm();
 
