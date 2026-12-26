@@ -75,7 +75,7 @@
   </div>
 </section>
 
-<section id="pushOptInBanner" class="push-optin" style="display:none;" aria-live="polite">
+<section id="pushOptInBanner" class="push-optin" style="display:flex;" aria-live="polite">
   <div class="push-optin-copy">
     <strong>🔔 ¡NO TE PIERDAS NINGÚN AVISO DE EL BINGOSAN!</strong>
     <span id="pushOptInMessage">Activa las notificaciones y recibe nuevos resultados, pronósticos y anuncios.</span>
@@ -916,7 +916,7 @@
     const esIOS = /iphone|ipad|ipod/i.test(ua) ||
       (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
-    if (pushOptInBanner && !esIOS) {
+    if (pushOptInBanner) {
       const actualizaAviso = () => {
         const permiso = OneSignal.Notifications.permission;
         const suscrito = OneSignal.User &&
@@ -943,6 +943,21 @@
 
       actualizaAviso();
       pushOptInButton.addEventListener("click", async () => {
+        const esWebAppPush = window.navigator.standalone === true ||
+          window.matchMedia("(display-mode: standalone)").matches ||
+          window.matchMedia("(display-mode: fullscreen)").matches;
+        if (esIOS && !esWebAppPush) {
+          pushOptInMessage.textContent = "🍎 En iPhone/iPad, primero añade EL BINGOSAN a la pantalla de inicio desde Compartir y ábrelo desde su icono. Después podrás activar las notificaciones.";
+          pushOptInButton.textContent = "AÑADIR A PANTALLA DE INICIO";
+          pushOptInButton.disabled = false;
+          return;
+        }
+        if (!("Notification" in window)) {
+          pushOptInMessage.textContent = "Este navegador no admite notificaciones web. Prueba con un navegador compatible.";
+          pushOptInButton.textContent = "NAVEGADOR NO COMPATIBLE";
+          pushOptInButton.disabled = true;
+          return;
+        }
         if (Notification.permission === "denied") {
           pushOptInMessage.textContent = "Abre los permisos del sitio desde el candado junto a la dirección de EL BINGOSAN y permite las notificaciones.";
           return;
