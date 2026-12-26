@@ -115,53 +115,6 @@
     <button class="tab" data-state="New York">New York</button>
   </nav>
 
-  <!-- RELOJES DE SORTEOS · FLORIDA, GEORGIA Y NEW YORK -->
-  <section class="draw-countdowns" id="drawCountdowns" aria-labelledby="drawCountdownsTitle">
-    <div class="draw-countdowns-head">
-      <span class="eyebrow">⏱️ CUENTA REGRESIVA EN VIVO</span>
-      <h2 id="drawCountdownsTitle">RELOJ DE SORTEOS</h2>
-      <p>Próximos sorteos de Florida, Georgia y New York</p>
-      <small>Horarios oficiales en hora del Este de Estados Unidos (ET)</small>
-    </div>
-    <div class="draw-state-group">
-      <h3><span>🌴</span> FLORIDA · PICK 3</h3>
-      <div class="draw-clock-grid">
-        <article class="draw-clock" data-draw-state="Florida" data-draw-name="Mediodía" data-draw-time="13:30">
-          <span class="draw-clock-label">MEDIODÍA</span><strong class="draw-clock-time">--:--:--</strong><small>1:30 PM ET</small>
-        </article>
-        <article class="draw-clock" data-draw-state="Florida" data-draw-name="Noche" data-draw-time="21:45">
-          <span class="draw-clock-label">NOCHE</span><strong class="draw-clock-time">--:--:--</strong><small>9:45 PM ET</small>
-        </article>
-      </div>
-    </div>
-    <div class="draw-state-group">
-      <h3><span>🍑</span> GEORGIA · CASH 3</h3>
-      <div class="draw-clock-grid">
-        <article class="draw-clock" data-draw-state="Georgia" data-draw-name="Mediodía" data-draw-time="12:29">
-          <span class="draw-clock-label">MEDIODÍA</span><strong class="draw-clock-time">--:--:--</strong><small>12:29 PM ET</small>
-        </article>
-        <article class="draw-clock" data-draw-state="Georgia" data-draw-name="Tarde" data-draw-time="18:59">
-          <span class="draw-clock-label">TARDE</span><strong class="draw-clock-time">--:--:--</strong><small>6:59 PM ET</small>
-        </article>
-        <article class="draw-clock" data-draw-state="Georgia" data-draw-name="Noche" data-draw-time="23:34">
-          <span class="draw-clock-label">NOCHE</span><strong class="draw-clock-time">--:--:--</strong><small>11:34 PM ET</small>
-        </article>
-      </div>
-    </div>
-    <div class="draw-state-group">
-      <h3><span>🗽</span> NEW YORK · NUMBERS</h3>
-      <div class="draw-clock-grid">
-        <article class="draw-clock" data-draw-state="New York" data-draw-name="Mediodía" data-draw-time="14:30">
-          <span class="draw-clock-label">MEDIODÍA</span><strong class="draw-clock-time">--:--:--</strong><small>2:30 PM ET</small>
-        </article>
-        <article class="draw-clock" data-draw-state="New York" data-draw-name="Noche" data-draw-time="22:30">
-          <span class="draw-clock-label">NOCHE</span><strong class="draw-clock-time">--:--:--</strong><small>10:30 PM ET</small>
-        </article>
-      </div>
-    </div>
-    <p class="draw-clock-note">Los contadores se actualizan automáticamente. Los horarios pueden estar sujetos a cambios de las loterías oficiales.</p>
-  </section>
-
   <!-- ACCESO AL JUEGO RASPA Y GANA -->
   <section class="raspa-access" id="raspaGameAccess" aria-label="Juego Raspa y Gana">
     <div class="raspa-access-copy">
@@ -1112,61 +1065,7 @@
   <script src="/language.js" defer></script>
   <script src="/welcome.js" defer></script>
 
-<script>
-/* RELOJES DE SORTEOS · Zona horaria oficial Eastern Time */
-(function(){
-  const root=document.getElementById("drawCountdowns");
-  if(!root) return;
-  const zone="America/New_York";
-  const formatter=new Intl.DateTimeFormat("en-US",{
-    timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit",
-    hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"
-  });
-  function partsAt(date){
-    const out={};
-    formatter.formatToParts(date).forEach(p=>{if(p.type!=="literal")out[p.type]=Number(p.value);});
-    return out;
-  }
-  function zonedToUtc(y,m,d,h,min){
-    let guess=Date.UTC(y,m-1,d,h,min,0);
-    for(let i=0;i<3;i++){
-      const p=partsAt(new Date(guess));
-      const represented=Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second);
-      guess+=Date.UTC(y,m-1,d,h,min,0)-represented;
-    }
-    return guess;
-  }
-  function nextDraw(now,hh,mm){
-    const p=partsAt(now);
-    const base=Date.UTC(p.year,p.month-1,p.day);
-    for(let day=0;day<8;day++){
-      const date=new Date(base+day*86400000);
-      const candidate=zonedToUtc(date.getUTCFullYear(),date.getUTCMonth()+1,date.getUTCDate(),hh,mm);
-      if(candidate>now.getTime()) return candidate;
-    }
-    return now.getTime()+86400000;
-  }
-  function pad(n){return String(n).padStart(2,"0");}
-  function update(){
-    const now=new Date();
-    root.querySelectorAll(".draw-clock").forEach(card=>{
-      const [hh,mm]=card.dataset.drawTime.split(":").map(Number);
-      const target=nextDraw(now,hh,mm);
-      const remaining=Math.max(0,Math.floor((target-now.getTime())/1000));
-      const hours=Math.floor(remaining/3600);
-      const minutes=Math.floor((remaining%3600)/60);
-      const seconds=remaining%60;
-      const clock=card.querySelector(".draw-clock-time");
-      if(clock) clock.textContent=pad(hours)+":"+pad(minutes)+":"+pad(seconds);
-      const dateLabel=card.querySelector(".draw-clock-next");
-      if(dateLabel) dateLabel.textContent=new Intl.DateTimeFormat("es",{timeZone:zone,weekday:"short",day:"2-digit",month:"short"}).format(new Date(target));
-    });
-  }
-  update();
-  window.setInterval(update,1000);
-  document.addEventListener("visibilitychange",()=>{if(!document.hidden)update();});
-})();
-</script>
+
 
 </body>
 </html>
