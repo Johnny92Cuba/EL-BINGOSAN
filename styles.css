@@ -2939,3 +2939,74 @@ body{top:0!important}
 @keyframes raspaAccessButton{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes raspaAccessShine{0%,28%{left:-60%}68%,100%{left:130%}}
 @media(prefers-reduced-motion:reduce){.raspa-access,.raspa-access:after,.raspa-access-button,.raspa-access-button:after{animation:none!important;transition:none!important}}
+
+
+/* TARJETAS DE PRONÓSTICO PÚBLICO · PRESENTACIÓN PREMIUM */
+.feed .forecast{
+  position:relative;
+  overflow:hidden;
+  padding:clamp(20px,3vw,28px);
+  border:1px solid rgba(224,185,91,.48);
+  border-radius:20px;
+  background:
+    radial-gradient(ellipse at 8% 0,rgba(35,195,230,.13),transparent 43%),
+    radial-gradient(ellipse at 95% 100%,rgba(214,173,82,.12),transparent 42%),
+    linear-gradient(145deg,#111b28 0%,#080d17 58%,#11100d 100%);
+  box-shadow:0 14px 34px rgba(0,0,0,.42),0 0 18px rgba(214,173,82,.08),inset 0 1px 0 rgba(255,255,255,.07);
+}
+.feed .forecast .public-forecast-label{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:fit-content;
+  max-width:100%;
+  margin:0 auto 15px;
+  padding:9px 17px;
+  border:1px solid rgba(230,195,106,.72);
+  border-radius:999px;
+  background:linear-gradient(110deg,rgba(116,78,23,.38),rgba(16,37,49,.9),rgba(116,78,23,.38));
+  color:#ffe6a0;
+  font-size:clamp(11px,2vw,14px);
+  font-weight:1000;
+  letter-spacing:1.35px;
+  text-align:center;
+  text-shadow:0 0 12px rgba(255,211,112,.35);
+  box-shadow:0 0 18px rgba(230,189,98,.12),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.feed .forecast .public-forecast-label span{color:#58e8ff;font-size:15px}
+.feed .forecast .tag{
+  display:table;
+  margin:0 auto 12px;
+  padding:6px 13px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.7px;
+}
+.feed .forecast h3{
+  margin:8px 0 14px;
+  color:#fff0c4;
+  font-size:clamp(18px,2.8vw,23px);
+  font-weight:1000;
+  line-height:1.35;
+  letter-spacing:.45px;
+  text-align:center;
+  text-shadow:0 2px 12px rgba(230,189,98,.22);
+}
+.feed .forecast .numbers{
+  border-color:rgba(230,189,98,.34);
+  border-radius:15px;
+  background:linear-gradient(120deg,rgba(4,20,31,.94),rgba(12,18,31,.96));
+  box-shadow:inset 0 0 22px rgba(42,207,255,.07),0 7px 20px rgba(0,0,0,.24);
+}
+.feed .forecast .meta{
+  margin:14px 0 0;
+  color:#b9c5d2;
+  font-size:12px;
+  text-align:center;
+}
+@media(max-width:520px){
+  .feed .forecast{padding:18px 14px;border-radius:17px}
+  .feed .forecast .public-forecast-label{padding:8px 12px;letter-spacing:1px}
+}
