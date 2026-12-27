@@ -3284,3 +3284,132 @@ button,a{-webkit-tap-highlight-color:rgba(255,211,112,.16)}
   }
 }
 
+/* EL BINGOSAN · ZONA VIP · EXPERIENCIA VISUAL PREMIUM */
+/* Exclusivo para /vip.html. Solo presentación: sin cambios de estructura o lógica. */
+.vip-page{
+  background:
+    radial-gradient(ellipse at 50% -12%,rgba(255,205,91,.19),transparent 43%),
+    radial-gradient(ellipse at 5% 35%,rgba(39,174,255,.10),transparent 35%),
+    radial-gradient(ellipse at 95% 70%,rgba(156,80,255,.08),transparent 38%),
+    #05070b;
+  background-attachment:fixed;
+}
+.vip-page::after{
+  content:"";
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(115deg,transparent 25%,rgba(255,222,145,.035) 48%,transparent 68%);
+  background-size:220% 100%;
+  animation:bingosanVipAmbientSweep 16s ease-in-out infinite;
+}
+@keyframes bingosanVipAmbientSweep{
+  0%,100%{background-position:130% 0}
+  50%{background-position:-130% 0}
+}
+.vip-page .vip-page-heading{
+  position:relative;
+  padding:12px 0 20px;
+}
+.vip-page .vip-page-heading h1{
+  text-shadow:0 0 12px rgba(255,220,125,.62),0 0 34px rgba(255,181,48,.28),0 5px 20px #000;
+}
+.vip-page .vip-page-heading h1 em{
+  background:linear-gradient(100deg,#b77a18,#fff2b0,#e2b84e,#fff7d4,#b77a18);
+  background-size:240% auto;
+  color:transparent;
+  -webkit-background-clip:text;background-clip:text;
+  animation:bingosanVipGoldText 6s linear infinite;
+}
+@keyframes bingosanVipGoldText{to{background-position:240% center}}
+.vip-page .vip-heading-line{
+  position:relative;
+  background:linear-gradient(90deg,transparent,#fff2b0,#d6ad52,#58dfff,transparent);
+  background-size:220% 100%;
+  animation:bingosanVipLine 6s linear infinite;
+  box-shadow:0 0 16px rgba(255,220,90,.8);
+}
+@keyframes bingosanVipLine{to{background-position:220% 0}}
+.vip-page .vip-payment-panel,
+.vip-page .vip-login-panel,
+.vip-page .vip-member-panel{
+  position:relative;isolation:isolate;overflow:hidden;
+  border:1px solid rgba(230,190,92,.55);
+  background:
+    radial-gradient(ellipse at 100% 0,rgba(255,204,91,.11),transparent 48%),
+    linear-gradient(145deg,rgba(23,25,31,.98),rgba(6,9,14,.98));
+  box-shadow:0 16px 42px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.055),0 0 24px rgba(222,177,77,.10);
+}
+.vip-page .vip-payment-panel::before,
+.vip-page .vip-login-panel::before,
+.vip-page .vip-member-panel::before{
+  content:"";position:absolute;z-index:-1;left:10%;right:10%;top:0;height:2px;
+  background:linear-gradient(90deg,transparent,#fff2b0,#d6ad52,#59dfff,transparent);
+  background-size:220% 100%;
+  animation:bingosanVipLine 7s linear infinite;
+}
+.vip-page .vip-payment-panel h2,
+.vip-page .vip-login-panel h2,
+.vip-page .vip-member-panel h2,
+.vip-page .vip-section-heading h2{
+  text-shadow:0 0 12px rgba(255,218,104,.32),0 0 24px rgba(255,178,45,.12);
+}
+.vip-page .vip-payment-notice{
+  position:relative;overflow:hidden;
+  border:1px solid rgba(220,181,91,.38);
+  border-radius:14px;
+  background:linear-gradient(120deg,rgba(214,173,82,.105),rgba(12,17,25,.82),rgba(38,91,119,.10));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 8px 22px rgba(0,0,0,.2);
+  transition:border-color .3s ease,box-shadow .3s ease,transform .3s ease;
+}
+.vip-page .vip-payment-notice:hover{
+  border-color:rgba(255,224,142,.78);
+  box-shadow:0 0 22px rgba(220,177,79,.16),inset 0 1px 0 rgba(255,255,255,.07);
+  transform:translateY(-2px);
+}
+.vip-page .vip-member-details{
+  border-top-color:rgba(220,181,91,.28);
+}
+.vip-page .vip-member-details strong{
+  color:#ffe8a4;
+  text-shadow:0 0 10px rgba(255,212,104,.18);
+}
+.vip-page .vip-section-heading{
+  position:relative;
+  padding:14px 16px;
+  border:1px solid rgba(218,178,86,.22);
+  border-radius:14px;
+  background:linear-gradient(100deg,rgba(214,173,82,.09),rgba(10,16,25,.7),rgba(37,120,155,.07));
+  box-shadow:0 8px 24px rgba(0,0,0,.2);
+}
+.vip-page .vip-section-mark{
+  text-shadow:0 0 12px rgba(255,213,70,.5),0 0 24px rgba(71,205,255,.16);
+}
+.vip-page .vip-feed .vip-forecast-card{
+  border-color:rgba(228,190,99,.65);
+  box-shadow:0 14px 34px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.05),0 0 18px rgba(214,173,82,.10);
+}
+.vip-page .vip-feed .vip-forecast-card:hover{
+  border-color:#ffe7a0;
+  box-shadow:0 18px 42px rgba(0,0,0,.52),0 0 28px rgba(255,213,74,.22),0 0 18px rgba(39,185,255,.08);
+}
+.vip-page .gold-btn,.vip-page .outline-btn{
+  box-shadow:0 5px 18px rgba(0,0,0,.28),0 0 16px rgba(255,204,83,.17);
+}
+.vip-page input:focus-visible,.vip-page button:focus-visible{
+  outline:2px solid #ffe6a0;outline-offset:3px;
+  box-shadow:0 0 0 5px rgba(255,211,112,.15),0 0 18px rgba(255,211,112,.25);
+}
+@media(max-width:640px){
+  .vip-page .vip-payment-panel,.vip-page .vip-login-panel,.vip-page .vip-member-panel{
+    box-shadow:0 10px 28px rgba(0,0,0,.4),0 0 15px rgba(220,177,79,.08);
+  }
+  .vip-page .vip-payment-notice:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .vip-page::after,.vip-page .vip-page-heading h1 em,
+  .vip-page .vip-heading-line,.vip-page .vip-payment-panel::before,
+  .vip-page .vip-login-panel::before,.vip-page .vip-member-panel::before{
+    animation:none!important;
+  }
+  .vip-page .vip-payment-notice{transition:none!important}
+}
+
