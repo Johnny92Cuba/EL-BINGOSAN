@@ -3079,3 +3079,208 @@ body{
     filter:none;
   }
 }
+
+/* EL BINGOSAN · CAPA VISUAL PREMIUM EXTRA — SOLO CSS */
+/* Capa visual adicional. No modifica HTML, JavaScript ni funciones. */
+
+body{
+  isolation:isolate;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.22;
+  background-image:
+    radial-gradient(2px 2px at 8% 18%,rgba(255,235,170,.9),transparent 70%),
+    radial-gradient(2px 2px at 22% 72%,rgba(80,205,255,.8),transparent 70%),
+    radial-gradient(1.5px 1.5px at 43% 36%,rgba(255,255,255,.9),transparent 70%),
+    radial-gradient(2px 2px at 67% 15%,rgba(255,194,75,.9),transparent 70%),
+    radial-gradient(1.5px 1.5px at 82% 68%,rgba(125,160,255,.9),transparent 70%),
+    radial-gradient(2px 2px at 94% 42%,rgba(255,225,150,.9),transparent 70%);
+  background-size:260px 260px,320px 320px,210px 210px,360px 360px,280px 280px,400px 400px;
+  animation:bingosanAtmosphereDrift 42s linear infinite;
+}
+@keyframes bingosanAtmosphereDrift{
+  from{background-position:0 0,0 0,0 0,0 0,0 0,0 0}
+  to{background-position:260px 520px,-320px 640px,210px -420px,-360px 720px,280px -560px,-400px 800px}
+}
+
+/* Cabecera: cristal oscuro y filo dorado vivo */
+.top{
+  background:linear-gradient(105deg,rgba(3,5,11,.97),rgba(19,16,10,.94),rgba(3,5,11,.97));
+  border-bottom-color:rgba(255,215,125,.48);
+  box-shadow:0 8px 28px rgba(0,0,0,.38),0 1px 18px rgba(230,183,82,.12);
+}
+.top::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:-1px;
+  height:2px;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,#55dfff 18%,#fff0b0 38%,#d9a83f 58%,#55dfff 82%,transparent);
+  background-size:220% 100%;
+  animation:bingosanGoldSweepV2 7s linear infinite;
+}
+@keyframes bingosanGoldSweepV2{
+  from{background-position:100% 0}
+  to{background-position:-120% 0}
+}
+.brand{
+  text-shadow:0 0 10px rgba(255,255,255,.2),0 0 24px rgba(255,203,92,.22);
+}
+.brand span{
+  text-shadow:0 0 8px rgba(255,215,120,.75),0 0 24px rgba(255,166,35,.35);
+}
+
+/* Portada: halo ambiental animado */
+.hero{
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(255,190,65,.12),transparent 52%),
+    radial-gradient(ellipse at 8% 48%,rgba(31,177,255,.10),transparent 42%),
+    radial-gradient(ellipse at 94% 58%,rgba(180,70,255,.09),transparent 42%);
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:min(780px,110vw);
+  aspect-ratio:1;
+  left:50%;top:-75%;
+  transform:translateX(-50%);
+  border-radius:50%;
+  background:conic-gradient(from 0deg,transparent,rgba(255,209,105,.13),transparent,rgba(53,190,255,.12),transparent);
+  filter:blur(24px);
+  animation:bingosanHeroAuraV2 28s linear infinite;
+  pointer-events:none;
+}
+@keyframes bingosanHeroAuraV2{
+  to{transform:translateX(-50%) rotate(360deg)}
+}
+.hero h1{
+  text-shadow:0 3px 14px rgba(0,0,0,.8),0 0 22px rgba(255,198,76,.2);
+}
+.hero h1 em{
+  text-shadow:0 0 10px rgba(255,215,120,.65),0 0 30px rgba(255,174,44,.32);
+}
+
+/* Navegación: botones con brillo al pasar o tocar */
+.tab,.outline-btn,.gold-btn,.admin-link,
+.whatsapp-contact-btn,.raspa-access-button,.rifa-promo-toggle{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  transition:transform .25s ease,box-shadow .25s ease,filter .25s ease,border-color .25s ease;
+}
+.tab::after,.outline-btn::after,.gold-btn::after,
+.admin-link::after,.whatsapp-contact-btn::after,
+.raspa-access-button::after,.rifa-promo-toggle::after{
+  content:"";
+  position:absolute;
+  top:-70%;bottom:-70%;left:-125%;
+  width:42%;
+  transform:skewX(-22deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);
+  transition:left .7s ease;
+  pointer-events:none;
+  z-index:-1;
+}
+.tab:hover::after,.outline-btn:hover::after,.gold-btn:hover::after,
+.admin-link:hover::after,.whatsapp-contact-btn:hover::after,
+.raspa-access-button:hover::after,.rifa-promo-toggle:hover::after{
+  left:145%;
+}
+.tab.active,.gold-btn{
+  box-shadow:0 0 12px rgba(255,205,93,.22),0 0 28px rgba(255,181,45,.13);
+}
+.tab.active:hover,.gold-btn:hover,.admin-link:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.1);
+  box-shadow:0 0 18px rgba(255,211,112,.42),0 0 34px rgba(255,175,45,.2);
+}
+.tab:active,.outline-btn:active,.gold-btn:active,
+.admin-link:active,.whatsapp-contact-btn:active{
+  transform:translateY(1px) scale(.985);
+}
+
+/* Pronósticos: reflejo móvil y profundidad */
+.forecast{
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(40,160,220,.08),transparent 48%),
+    linear-gradient(145deg,rgba(24,28,37,.98),rgba(7,10,16,.98));
+  box-shadow:0 14px 34px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.045);
+}
+.forecast::after{
+  content:"";
+  position:absolute;
+  top:-35%;bottom:-35%;left:-125%;
+  width:55%;
+  transform:skewX(-24deg);
+  background:linear-gradient(90deg,transparent,rgba(255,226,153,.075),rgba(93,210,255,.055),transparent);
+  pointer-events:none;
+  transition:left .9s ease;
+}
+.forecast:hover::after{left:150%}
+.forecast:hover{
+  transform:translateY(-6px) scale(1.008);
+  box-shadow:0 18px 40px rgba(0,0,0,.48),0 0 24px rgba(220,177,79,.16),0 0 18px rgba(39,185,255,.08);
+}
+
+/* Paneles existentes: resplandor suave sin cambiar sus dimensiones */
+.panel,.vip-forecast-card,.daily-pick-panel,.welcome-card,
+.raspa-access,.rifa-promo-panel,.zelle-donation-panel,
+.push-optin,.visit-counter{
+  box-shadow:0 12px 30px rgba(0,0,0,.28),0 0 18px rgba(220,177,79,.075);
+  transition:box-shadow .3s ease,border-color .3s ease,filter .3s ease;
+}
+.panel:hover,.vip-forecast-card:hover,.daily-pick-panel:hover,
+.welcome-card:hover,.raspa-access:hover,.rifa-promo-panel:hover,
+.zelle-donation-panel:hover,.visit-counter:hover{
+  box-shadow:0 14px 34px rgba(0,0,0,.4),0 0 24px rgba(220,177,79,.15);
+}
+
+/* Títulos y cifras: reflejo dorado sutil */
+.section-head h2,.vip-banner h2,.panel h2,.panel h3{
+  text-shadow:0 0 14px rgba(255,205,105,.16);
+}
+.visit-counter strong,.stat-number,.daily-pick-value{
+  text-shadow:0 0 12px rgba(255,213,116,.35);
+}
+
+/* Enfoque accesible y tactil */
+button:focus-visible,a:focus-visible,
+input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid #ffe6a0;
+  outline-offset:3px;
+  box-shadow:0 0 0 5px rgba(255,211,112,.16);
+}
+button,a{-webkit-tap-highlight-color:rgba(255,211,112,.16)}
+
+/* Móvil: efectos ligeros y sin hover pegado */
+@media(max-width:640px){
+  body::before{opacity:.14;animation-duration:60s}
+  .hero::before{opacity:.65}
+  .forecast:hover,.panel:hover,.vip-forecast-card:hover{
+    transform:none;
+  }
+}
+
+/* Respetar la preferencia del dispositivo por menos movimiento */
+@media(prefers-reduced-motion:reduce){
+  body::before,.top::after,.hero::before{
+    animation:none!important;
+  }
+  .tab,.outline-btn,.gold-btn,.admin-link,
+  .forecast,.panel,.vip-forecast-card{
+    transition:none!important;
+  }
+  .tab::after,.outline-btn::after,.gold-btn::after,
+  .admin-link::after,.forecast::after{
+    display:none!important;
+  }
+}
+
