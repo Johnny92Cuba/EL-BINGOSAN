@@ -363,7 +363,7 @@
     <span class="vip-mark">💬</span>
   </section>
 
-  <!-- DONACIONES POR ZELLE -->
+  <!-- APOYA A EL BINGOSAN: TRANSFERENCIA BANCARIA -->
   <section class="vip-banner zelle-support-banner" style="margin-top:20px;">
     <div class="zelle-support-copy">
       <span class="eyebrow">💛 GRACIAS POR TU APOYO</span>
@@ -376,15 +376,12 @@
         <img src="/assets/Apoya%20a%20El%20Bingosan%20al%20Atardecer.png" alt="Imagen de apoyo a EL BINGOSAN al atardecer" loading="eager">
       </div>
       <div class="zelle-donation-panel">
-        <div class="zelle-brand">
-          <span class="zelle-brand-mark" aria-hidden="true">Z</span>
-          <span>Zelle</span>
-        </div>
-        <p class="zelle-panel-title">DONACIONES POR ZELLE</p>
-        <p class="zelle-phone">+1 786 448 8328</p>
-        <button id="copyZelle" type="button" class="zelle-copy-button">▢ COPIAR ZELLE</button>
-        <p id="zelleMessage" class="zelle-copy-message" aria-live="polite">Copia el número y úsalo en tu aplicación bancaria con Zelle.</p>
-        <p class="zelle-thanks">¡Gracias por tu apoyo! 💗</p>
+        <p class="zelle-panel-title">DONACIONES POR TRANSFERENCIA</p>
+        <p>Banco: <strong>Metropolitano</strong></p>
+        <p>Titular: <strong>Neyet Ruiz</strong></p>
+        <p>Cuenta CUP: <strong>9205 9598 7566 7793</strong></p>
+        <p>Número para confirmar la transferencia: <strong>53700644</strong></p>
+        <p class="zelle-thanks">¡Gracias por tu apoyo! 💛</p>
       </div>
     </div>
   </section>
@@ -779,19 +776,6 @@
     // Volver a comprobar cuando el usuario regrese a la aplicación.
     document.addEventListener("visibilitychange", comprobarActualizacionPWA);
   }
-
-  // COPIAR NÚMERO ZELLE
-  const botonZelle = document.getElementById("copyZelle");
-  const mensajeZelle = document.getElementById("zelleMessage");
-
-  botonZelle.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText("+17864488328");
-      mensajeZelle.textContent = "¡Número Zelle copiado! Gracias por apoyar EL BINGOSAN.";
-    } catch (error) {
-      mensajeZelle.textContent = "No se pudo copiar automáticamente. Copia el número: +1 786 448 8328";
-    }
-  });
 
   // INSTALACIÓN PWA: BOTÓN DISPONIBLE TAMBIÉN CUANDO EL NAVEGADOR NO OFRECE PROMPT
   let instalacionPendiente = null;
