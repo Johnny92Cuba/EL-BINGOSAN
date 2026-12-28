@@ -3504,3 +3504,61 @@ button,a{-webkit-tap-highlight-color:rgba(255,211,112,.16)}
 @media(prefers-reduced-motion:reduce){
   .zelle-support-banner::before{animation:none!important}
 }
+
+
+/* APOYO BINGOSAN — CENTRADO Y CON ANCHO CONTROLADO */
+section.zelle-support-banner{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:min(100% - 32px,760px)!important;
+  max-width:760px!important;
+  box-sizing:border-box!important;
+  margin:24px auto!important;
+  padding:22px clamp(16px,3vw,28px)!important;
+  gap:14px!important;
+}
+section.zelle-support-banner .zelle-support-copy{
+  width:100%!important;
+  max-width:620px!important;
+  margin:0 auto!important;
+  text-align:center!important;
+}
+section.zelle-support-banner .zelle-support-copy p{
+  max-width:540px;
+  margin:8px auto 0!important;
+}
+section.zelle-support-banner .zelle-showcase{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  max-width:540px!important;
+  margin:0 auto!important;
+  gap:0!important;
+}
+section.zelle-support-banner .zelle-donation-panel{
+  width:100%!important;
+  max-width:540px!important;
+  margin:0 auto!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:620px){
+  section.zelle-support-banner{
+    width:calc(100% - 24px)!important;
+    max-width:480px!important;
+    margin:18px auto!important;
+    padding:17px 13px!important;
+    gap:11px!important;
+  }
+  section.zelle-support-banner .zelle-support-copy h2{
+    font-size:clamp(20px,6vw,27px)!important;
+  }
+  section.zelle-support-banner .zelle-showcase,
+  section.zelle-support-banner .zelle-donation-panel{
+    width:100%!important;
+    max-width:100%!important;
+  }
+}
